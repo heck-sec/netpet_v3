@@ -1,0 +1,149 @@
+{
+  "version": "1.0",
+  "updated": "2025-12-18",
+  "description": "Surveillance device detection signatures for Flock Off and rights protection",
+  
+  "categories": {
+    "alpr": {
+      "name": "Automatic License Plate Readers",
+      "threat_level": "high",
+      "description": "Cameras that capture and store license plate data"
+    },
+    "bodycam": {
+      "name": "Body Cameras",
+      "threat_level": "medium",
+      "description": "Wearable cameras used by law enforcement"
+    },
+    "gunshot": {
+      "name": "Gunshot Detection",
+      "threat_level": "medium",
+      "description": "Acoustic sensors for detecting gunfire"
+    },
+    "tracking": {
+      "name": "Tracking Devices",
+      "threat_level": "high",
+      "description": "GPS trackers, AirTags, Tiles, etc."
+    },
+    "stingray": {
+      "name": "Cell Site Simulators",
+      "threat_level": "critical",
+      "description": "IMSI catchers that intercept cell communications"
+    }
+  },
+
+  "signatures": {
+    "flock_safety": {
+      "company": "Flock Safety",
+      "category": "alpr",
+      "products": ["Falcon", "Sparrow", "Raven", "Condor"],
+      "detection": {
+        "wifi_ssid_patterns": ["Flock*", "FLOCK*", "Falcon*", "FALCON*", "FS-*"],
+        "mac_oui_prefixes": ["B0:B2:1C", "DC:A6:32"],
+        "ble_device_names": ["Flock*", "Falcon*", "FS-*", "Sparrow*"],
+        "ble_service_uuids": [],
+        "hostname_patterns": ["flock-*", "falcon-*"]
+      },
+      "notes": "Uses Raspberry Pi in some units (DC:A6:32 OUI)"
+    },
+    
+    "axon": {
+      "company": "Axon Enterprise (Taser)",
+      "category": "bodycam",
+      "products": ["Body 3", "Body 4", "Fleet 3", "Signal Sidearm"],
+      "detection": {
+        "wifi_ssid_patterns": [],
+        "mac_oui_prefixes": [],
+        "ble_device_names": ["AXON*", "Axon*", "Taser*", "Signal*", "AB3-*", "AB4-*"],
+        "ble_service_uuids": ["0000fff0-0000-1000-8000-00805f9b34fb"],
+        "ble_company_id": null
+      },
+      "notes": "Body cameras broadcast BLE for pairing with Signal devices"
+    },
+    
+    "shotspotter": {
+      "company": "SoundThinking (ShotSpotter)",
+      "category": "gunshot",
+      "products": ["ShotSpotter", "ResourceRouter"],
+      "detection": {
+        "wifi_ssid_patterns": ["SST-*", "ShotSpotter*"],
+        "mac_oui_prefixes": [],
+        "rf_frequencies": [902000000, 928000000],
+        "notes": "Uses 900MHz ISM band for sensor network"
+      }
+    },
+    
+    "apple_airtag": {
+      "company": "Apple",
+      "category": "tracking",
+      "products": ["AirTag"],
+      "detection": {
+        "ble_company_id": 76,
+        "ble_adv_type": "findmy",
+        "ble_payload_patterns": ["1eff4c00121900"],
+        "notes": "Rotates MAC but has identifiable advertisement pattern"
+      }
+    },
+    
+    "tile_tracker": {
+      "company": "Tile",
+      "category": "tracking",
+      "products": ["Mate", "Pro", "Slim", "Sticker"],
+      "detection": {
+        "ble_device_names": ["Tile*"],
+        "ble_service_uuids": ["0000feed-0000-1000-8000-00805f9b34fb"],
+        "ble_company_id": 272
+      }
+    },
+
+    "skimmer": {
+      "company": "Unknown (Criminal)",
+      "category": "tracking",
+      "products": ["HC-05", "HC-06", "HC-03"],
+      "detection": {
+        "ble_device_names": ["HC-05", "HC-06", "HC-03", "JDY-*"],
+        "ble_service_uuids": [],
+        "notes": "Common Bluetooth serial modules used in ATM/gas pump skimmers"
+      },
+      "threat_level": "critical"
+    },
+    
+    "vigilant": {
+      "company": "Vigilant Solutions (Motorola)",
+      "category": "alpr",
+      "products": ["Mobile ALPR", "Fixed ALPR"],
+      "detection": {
+        "wifi_ssid_patterns": ["Vigilant*", "VS-*"],
+        "mac_oui_prefixes": [],
+        "notes": "Now owned by Motorola Solutions"
+      }
+    }
+  },
+
+  "rf_signatures": {
+    "key_fob_315": {
+      "frequency": 315000000,
+      "modulation": "ASK_OOK",
+      "category": "automotive",
+      "description": "US car key fobs, garage doors"
+    },
+    "key_fob_433": {
+      "frequency": 433920000,
+      "modulation": "ASK_OOK", 
+      "category": "iot",
+      "description": "EU/generic wireless devices, doorbells"
+    },
+    "lora_915": {
+      "frequency": 915000000,
+      "modulation": "LORA",
+      "category": "mesh",
+      "description": "US LoRa, Meshtastic devices"
+    },
+    "tpms": {
+      "frequency": 315000000,
+      "modulation": "FSK",
+      "category": "automotive",
+      "description": "Tire pressure monitoring systems"
+    }
+  }
+}
+

@@ -1,0 +1,24 @@
+{
+  "name": "Cyberpunk",
+  "description": "Neon-lit cyberpunk aesthetic with glowing accents",
+  "author": "HeckSec",
+  "version": "2.0",
+  "colors": {
+    "bg-primary": "#0a0e27",
+    "bg-secondary": "#1a1f3a",
+    "bg-tertiary": "#0f1729",
+    "accent-primary": "#00ff9f",
+    "accent-secondary": "#00d4ff",
+    "accent-danger": "#ff0055",
+    "text-primary": "#e0e0e0",
+    "text-secondary": "#a0a0a0",
+    "text-accent": "#00ff9f",
+    "border-color": "#00ff9f"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true
+  }
+}
+

@@ -1,0 +1,19 @@
+[Unit]
+Description=NetPet Database API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/netpet/scripts
+Environment="NETPET_API_KEY=netpet_ritual_key_2025"
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/usr/bin/python3 /opt/netpet/scripts/netpet_api.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/netpet/logs/api.log
+StandardError=append:/opt/netpet/logs/api_error.log
+
+[Install]
+WantedBy=multi-user.target
+

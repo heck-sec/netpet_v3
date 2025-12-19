@@ -1,0 +1,13 @@
+[Unit]
+Description=NetPet Health Check Timer
+Requires=netpet-health.service
+
+[Timer]
+# Run every 5 minutes
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
+

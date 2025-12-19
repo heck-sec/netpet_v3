@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""
+NetPet Journal System
+Track daily work progress and project updates
+"""
+
+import sqlite3
+import json
+from typing import Dict, List, Optional
+from datetime import datetime, timedelta
+
+
+class Journal:
+    """Manages daily journal entries and project logs"""
+
+    def __init__(self, db_path: str = "/opt/netpet/db/grimoire.db"):
+        self.db_path = db_path
+
+    @staticmethod
+    def parse_projects(project_str: str) -> List[str]:
+        """
+        Parse project string into list of projects
+
+        Supports formats:
+        - "netpet" → ["NETPET"]
+        - "[netpet]" → ["NETPET"]
+        - "netpet,lumino" → ["NETPET", "LUMINO"]
+        - "[netpet, lumino]" → ["NETPET", "LUMINO"]
+
+        Args:
+            project_str: Project string to parse
+
+        Returns:
+            List of uppercase project names
+        """
+        if not project_str:
+            return []
+
+        # Remove brackets if present
+        project_str = project_str.strip()
+        if project_str.startswith('[') and project_str.endswith(']'):
+            project_str = project_str[1:-1]
+
+        # Split by comma and clean up
+        projects = [p.strip().upper() for p in project_str.split(',') if p.strip()]
+        return projects
+    
+    def get_connection(self):
+        """Get database connection"""
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        return conn
+    
+    def add_entry(self, content: str, project: Optional[str] = None,
+                    tags: Optional[List[str]] = None, entry_type: str = "note",
+                    device: str = "potato") -> int:
+        """
+        Add a journal entry
+
+        Args:
+            content: Entry content
+            project: Optional project name (stored as UPPERCASE)
+            tags: Optional list of tags
+            entry_type: Type of entry (note, task, achievement, issue)
+            device: Device identifier
+
+        Returns:
+            Entry ID
+        """
+        conn = self.get_connection()
+        cursor = conn.cursor()
+
+        # Normalize project to UPPERCASE
+        if project:
+            project = project.upper()
+
+        cursor.execute("""
+            INSERT INTO journal_entries (
+                content, project, tags, entry_type, device, created_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, (
+            content,
+            project,
+            json.dumps(tags or []),
+            entry_type,
+            device,
+            datetime.now().isoformat()
+        ))
+
+        entry_id = cursor.lastrowid
+        conn.commit()
+        conn.close()
+
+        return entry_id
+    
+    def get_entries(self, date: Optional[datetime] = None,
+                    project: Optional[str] = None,
+                    limit: int = 50) -> List[Dict]:
+        """
+        Get journal entries
+        
+        Args:
+            date: Filter by date (default: today)
+            project: Filter by project
+            limit: Maximum entries to return
+        
+        Returns:
+            List of entries
+        """
+        conn = self.get_connection()
+        cursor = conn.cursor()
+        
+        query = "SELECT * FROM journal_entries WHERE 1=1"
+        params = []
+        
+        if date:
+            start = date.replace(hour=0, minute=0, second=0, microsecond=0)
+            end = start + timedelta(days=1)
+            query += " AND created_at >= ? AND created_at < ?"
+            params.extend([start.isoformat(), end.isoformat()])
+        
+        if project:
+            query += " AND project = ?"
+            params.append(project)
+        
+        query += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        
+        cursor.execute(query, params)
+        entries = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        # Parse JSON fields
+        for entry in entries:
+            try:
+                entry['tags'] = json.loads(entry['tags']) if entry['tags'] else []
+            except (json.JSONDecodeError, ValueError):
+                entry['tags'] = []
+            
+        return entries
+    
+    def get_daily_summary(self, date: Optional[datetime] = None) -> Dict:
+        """
+        Get summary of entries for a day
+        
+        Args:
+            date: Date to summarize (default: today)
+        
+        Returns:
+            Summary dictionary
+        """
+        if date is None:
+            date = datetime.now()
+        
+        entries = self.get_entries(date=date, limit=1000)
+        
+        # Group by type
+        by_type = {}
+        by_project = {}
+        
+        for entry in entries:
+            entry_type = entry['entry_type']
+            project = entry['project'] or 'general'
+            
+            if entry_type not in by_type:
+                by_type[entry_type] = []
+            by_type[entry_type].append(entry)
+            
+            if project not in by_project:
+                by_project[project] = []
+            by_project[project].append(entry)
+        
+        return {
+            'date': date.date().isoformat(),
+            'total_entries': len(entries),
+            'by_type': {k: len(v) for k, v in by_type.items()},
+            'by_project': {k: len(v) for k, v in by_project.items()},
+            'entries': entries
+        }
+    
+    def get_project_progress(self, project: str, days: int = 7) -> Dict:
+        """
+        Get progress for a project over time
+        
+        Args:
+            project: Project name
+            days: Number of days to look back
+        
+        Returns:
+            Progress summary
+        """
+        start_date = datetime.now() - timedelta(days=days)
+        
+        conn = self.get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            SELECT * FROM journal_entries
+            WHERE project = ? AND created_at >= ?
+            ORDER BY created_at DESC
+        """, (project, start_date.isoformat()))
+        
+        entries = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        # Parse JSON fields
+        for entry in entries:
+            entry['tags'] = json.loads(entry['tags']) if entry['tags'] else []
+        
+        # Count by type
+        by_type = {}
+        for entry in entries:
+            entry_type = entry['entry_type']
+            by_type[entry_type] = by_type.get(entry_type, 0) + 1
+        
+        return {
+            'project': project,
+            'days': days,
+            'total_entries': len(entries),
+            'by_type': by_type,
+            'recent_entries': entries[:10]
+        }
+    
+    def search_entries(self, query: str, limit: int = 50) -> List[Dict]:
+        """
+        Search journal entries
+        
+        Args:
+            query: Search query
+            limit: Maximum results
+        
+        Returns:
+            Matching entries
+        """
+        conn = self.get_connection()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            SELECT * FROM journal_entries
+            WHERE content LIKE ? OR project LIKE ?
+            ORDER BY created_at DESC
+            LIMIT ?
+        """, (f'%{query}%', f'%{query}%', limit))
+        
+        entries = [dict(row) for row in cursor.fetchall()]
+        conn.close()
+        
+        # Parse JSON fields
+        for entry in entries:
+            entry['tags'] = json.loads(entry['tags']) if entry['tags'] else []
+        
+        return entries
+    
+    def format_daily_summary(self, summary: Dict) -> str:
+        """
+        Format daily summary for display
+        
+        Args:
+            summary: Summary dictionary
+        
+        Returns:
+            Formatted string
+        """
+        text = f"📔 <b>Daily Journal Summary</b>\n"
+        text += f"📅 {summary['date']}\n\n"
+        
+        text += f"📊 <b>Total Entries:</b> {summary['total_entries']}\n\n"
+        
+        if summary['by_type']:
+            text += "<b>By Type:</b>\n"
+            for entry_type, count in summary['by_type'].items():
+                emoji = {
+                    'note': '📝',
+                    'task': '✅',
+                    'achievement': '🏆',
+                    'issue': '⚠️'
+                }.get(entry_type, '•')
+                text += f"{emoji} {entry_type.title()}: {count}\n"
+            text += "\n"
+        
+        if summary['by_project']:
+            text += "<b>By Project:</b>\n"
+            for project, count in summary['by_project'].items():
+                text += f"• {project}: {count} entries\n"
+            text += "\n"
+        
+        # Show recent entries
+        if summary['entries']:
+            text += "<b>Recent Entries:</b>\n"
+            for entry in summary['entries'][:5]:
+                content = entry['content'][:100]
+                if len(entry['content']) > 100:
+                    content += "..."
+                text += f"• {content}\n"
+        
+        return text
+
+
+# =====================================================
+#  CLI INTERFACE
+# =====================================================
+if __name__ == "__main__":
+    import sys
+    import argparse
+    
+    parser = argparse.ArgumentParser(description='NetPet Journal')
+    parser.add_argument('action', choices=['add', 'list', 'summary', 'search'], help='Action')
+    parser.add_argument('--content', help='Entry content')
+    parser.add_argument('--project', help='Project name')
+    parser.add_argument('--type', default='note', help='Entry type')
+    parser.add_argument('--query', help='Search query')
+    parser.add_argument('--db', default='/opt/netpet/db/grimoire.db', help='Database path')
+    
+    args = parser.parse_args()
+    
+    journal = Journal(args.db)
+    
+    if args.action == 'add':
+        if not args.content:
+            print("Error: --content required")
+            sys.exit(1)
+        entry_id = journal.add_entry(args.content, args.project, entry_type=args.type)
+        print(f"Added entry {entry_id}")
+    
+    elif args.action == 'list':
+        entries = journal.get_entries(project=args.project)
+        for entry in entries:
+            print(f"[{entry['created_at']}] {entry['content']}")
+    
+    elif args.action == 'summary':
+        summary = journal.get_daily_summary()
+        print(journal.format_daily_summary(summary))
+    
+    elif args.action == 'search':
+        if not args.query:
+            print("Error: --query required")
+            sys.exit(1)
+        entries = journal.search_entries(args.query)
+        for entry in entries:
+            print(f"[{entry['created_at']}] {entry['content']}")

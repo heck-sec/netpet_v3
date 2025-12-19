@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""
+NetPet Investigation Suite
+Distributed, AI-powered, multi-protocol penetration testing framework
+The real-life Watch Dogs ctOS
+"""
+
+import sqlite3
+import json
+import subprocess
+import requests
+from typing import Dict, List, Optional, Tuple
+from datetime import datetime
+from pathlib import Path
+
+# Import existing handlers
+try:
+    from core.protocol_handlers.wifi_handler import WiFiHandler
+    from core.protocol_handlers.ble_handler import BLEHandler
+    from core.capture_manager import CaptureManager
+    from core.scanner_manager import ScannerManager
+    HANDLERS_AVAILABLE = True
+except ImportError:
+    HANDLERS_AVAILABLE = False
+
+
+class InvestigationSuite:
+    """Orchestrates distributed pen testing attacks"""
+    
+    def __init__(self, db_path: str = "/opt/netpet/db/grimoire.db"):
+        self.db_path = db_path
+        self.captures_dir = Path("/opt/netpet/captures")
+        self.captures_dir.mkdir(exist_ok=True)
+        
+        # Initialize handlers
+        if HANDLERS_AVAILABLE:
+            self.wifi = WiFiHandler(db_path)
+            self.ble = BLEHandler(db_path)
+            self.capture_mgr = CaptureManager(db_path)
+            self.scanner_mgr = ScannerManager(db_path)
+    
+    def get_connection(self):
+        """Get database connection"""
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        return conn
+    
+    def resolve_target(self, identifier: str) -> Optional[Dict]:
+        """
+        Resolve UID or MAC to device info
+        
+        Args:
+            identifier: UID (e.g., 'e10d') or MAC (e.g., 'aa:bb:cc:dd:ee:ff')
+        
+        Returns:
+            Device dict or None
+        """
+        conn = self.get_connection()
+        
+        # Check if it's a UID (4 chars, alphanumeric)
+        if len(identifier) == 4 and identifier.isalnum():
+            cursor = conn.execute("""
+                SELECT * FROM devices WHERE UPPER(uid) = UPPER(?)
+            """, (identifier,))
+        else:
+            # Assume it's a MAC address
+            cursor = conn.execute("""
+                SELECT * FROM devices WHERE UPPER(mac) = UPPER(?)
+            """, (identifier,))
+        
+        device = cursor.fetchone()
+        conn.close()
+        
+        return dict(device) if device else None
+    
+    def parse_flags(self, flags: str) -> Dict[str, bool]:
+        """
+        Parse investigation flags
+        
+        Flags:
+            -d: Deauth attack
+            -w: WiFi pcap
+            -b: BLE pcap
+            -r: RF analysis (Flipper)
+            -p: Port scan
+            -v: Vulnerability scan
+            -a: Save all captures
+        
+        Returns:
+            Dict of enabled flags
+        """
+        return {
+            'deauth': 'd' in flags,
+            'wifi_pcap': 'w' in flags,
+            'ble_pcap': 'b' in flags,
+            'rf_analysis': 'r' in flags,
+            'port_scan': 'p' in flags,
+            'vuln_scan': 'v' in flags,
+            'save_all': 'a' in flags
+        }
+    
+    def investigate(self, identifier: str, flags: str = "", duration: int = 60) -> Dict:
+        """
+        Main investigation orchestrator
+        
+        Args:
+            identifier: UID or MAC address
+            flags: Investigation flags (e.g., "-dwb")
+            duration: Capture duration in seconds
+        
+        Returns:
+            Investigation results dict
+        """
+        # Resolve target
+        device = self.resolve_target(identifier)
+        if not device:
+            return {
+                'success': False,
+                'error': f'Device not found: {identifier}'
+            }
+        
+        # Parse flags
+        options = self.parse_flags(flags)
+        
+        # Create investigation record
+        investigation_id = self._create_investigation(device, options)
+        
+        results = {
+            'success': True,
+            'investigation_id': investigation_id,
+            'device': {
+                'uid': device['uid'],
+                'mac': device['mac'],
+                'vendor': device['vendor'],
+                'hostname': device['hostname'],
+                'ip': device.get('ip', 'unknown')
+            },
+            'recon': {},
+            'captures': {},
+            'analysis': {}
+        }
+        
+        # Execute reconnaissance (always)
+        results['recon'] = self._execute_recon(device, options)
+        
+        # Execute captures if requested
+        if options['wifi_pcap'] or options['ble_pcap']:
+            results['captures'] = self._execute_captures(device, options, duration)
+        
+        # Execute port/vuln scans if requested
+        if options['port_scan'] or options['vuln_scan']:
+            results['analysis']['network'] = self._execute_network_scan(device, options)
+
+        # Update investigation status
+        self._update_investigation(investigation_id, 'complete', results)
+
+        return results
+
+    def _create_investigation(self, device: Dict, options: Dict) -> int:
+        """Create investigation record in database"""
+        conn = self.get_connection()
+
+        investigation_type = 'passive'
+        if options['deauth'] or options['wifi_pcap'] or options['ble_pcap']:
+            investigation_type = 'active'
+
+        cursor = conn.execute("""
+            INSERT INTO investigations
+            (device_id, mac, investigation_type, status, priority, created_at)
+            VALUES (?, ?, ?, 'in_progress', 50, datetime('now'))
+        """, (device['id'], device['mac'], investigation_type))
+
+        investigation_id = cursor.lastrowid
+        conn.commit()
+        conn.close()
+
+        return investigation_id
+
+    def _update_investigation(self, investigation_id: int, status: str, results: Dict):
+        """Update investigation with results"""
+        conn = self.get_connection()
+
+        findings = json.dumps(results, indent=2)
+
+        conn.execute("""
+            UPDATE investigations
+            SET status = ?,
+                findings = ?,
+                completed_at = datetime('now')
+            WHERE id = ?
+        """, (status, findings, investigation_id))
+
+        conn.commit()
+        conn.close()
+
+    def _execute_recon(self, device: Dict, options: Dict) -> Dict:
+        """Execute basic reconnaissance"""
+        recon = {
+            'wifi': None,
+            'ble': None,
+            'timestamp': datetime.now().isoformat()
+        }
+
+        if not HANDLERS_AVAILABLE:
+            return recon
+
+        # WiFi scan
+        try:
+            wifi_results = self.wifi.scan(target_mac=device['mac'])
+            if wifi_results:
+                recon['wifi'] = wifi_results[0] if wifi_results else None
+        except Exception as e:
+            recon['wifi'] = {'error': str(e)}
+
+        # BLE scan
+        try:
+            if self.ble.check_available():
+                ble_results = self.ble.scan(duration=10, target_mac=device['mac'])
+                if ble_results:
+                    recon['ble'] = ble_results[0] if ble_results else None
+        except Exception as e:
+            recon['ble'] = {'error': str(e)}
+
+        return recon
+
+    def _execute_captures(self, device: Dict, options: Dict, duration: int) -> Dict:
+        """Execute packet captures"""
+        captures = {}
+
+        if not HANDLERS_AVAILABLE:
+            return captures
+
+        # Deauth first if requested
+        if options['deauth']:
+            captures['deauth'] = self._execute_deauth(device)
+
+        # WiFi pcap
+        if options['wifi_pcap']:
+            try:
+                capture_id = self.capture_mgr.start_capture(
+                    device['mac'],
+                    capture_type='wifi',
+                    duration=duration,
+                    triggered_by='investigation'
+                )
+                captures['wifi_pcap'] = {
+                    'capture_id': capture_id,
+                    'duration': duration,
+                    'status': 'started'
+                }
+            except Exception as e:
+                captures['wifi_pcap'] = {'error': str(e)}
+
+        # BLE pcap
+        if options['ble_pcap']:
+            try:
+                capture_id = self.capture_mgr.start_capture(
+                    device['mac'],
+                    capture_type='ble',
+                    duration=duration,
+                    triggered_by='investigation'
+                )
+                captures['ble_pcap'] = {
+                    'capture_id': capture_id,
+                    'duration': duration,
+                    'status': 'started'
+                }
+            except Exception as e:
+                captures['ble_pcap'] = {'error': str(e)}
+
+        return captures
+
+    def _execute_deauth(self, device: Dict) -> Dict:
+        """Execute deauth attack"""
+        # TODO: Implement deauth - needs AP MAC
+        return {
+            'status': 'not_implemented',
+            'message': 'Deauth requires AP MAC address'
+        }
+
+    def _execute_network_scan(self, device: Dict, options: Dict) -> Dict:
+        """Execute nmap port/vulnerability scan"""
+        if not device.get('ip') or device['ip'] == 'unknown':
+            return {'error': 'No IP address available'}
+
+        results = {}
+
+        # Port scan
+        if options['port_scan']:
+            results['ports'] = self._nmap_port_scan(device['ip'])
+
+        # Vulnerability scan
+        if options['vuln_scan']:
+            results['vulnerabilities'] = self._nmap_vuln_scan(device['ip'])
+
+        return results
+
+    def _nmap_port_scan(self, ip: str) -> Dict:
+        """Quick nmap port scan"""
+        try:
+            cmd = ['nmap', '-T4', '-F', '--open', ip]
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+
+            return {
+                'status': 'complete',
+                'output': result.stdout,
+                'open_ports': self._parse_nmap_ports(result.stdout)
+            }
+        except Exception as e:
+            return {'error': str(e)}
+
+    def _nmap_vuln_scan(self, ip: str) -> Dict:
+        """
+        Nmap vulnerability scan with scripts
+        NOTE: This can take 5-10 minutes! Use -v flag only when you have time.
+        """
+        try:
+            # Full vuln scan - NO TIMEOUT, let it run!
+            # Using faster timing and limiting scripts to common vulns
+            cmd = [
+                'nmap',
+                '-sV',           # Version detection
+                '-T4',           # Faster timing
+                '--script', 'vuln,exploit',  # Vuln and exploit scripts
+                '--max-retries', '1',        # Don't retry too much
+                '--host-timeout', '600s',    # 10 min per host max
+                ip
+            ]
+
+            # NO TIMEOUT - let it run as long as needed (up to host-timeout)
+            result = subprocess.run(cmd, capture_output=True, text=True)
+
+            return {
+                'status': 'complete',
+                'output': result.stdout,
+                'note': 'Full vulnerability scan completed'
+            }
+        except Exception as e:
+            return {
+                'error': str(e),
+                'note': 'Scan failed - this can happen if target is unreachable'
+            }
+
+    def _parse_nmap_ports(self, output: str) -> List[int]:
+        """Parse open ports from nmap output"""
+        ports = []
+        for line in output.split('\n'):
+            if '/tcp' in line and 'open' in line:
+                try:
+                    port = int(line.split('/')[0])
+                    ports.append(port)
+                except:
+                    pass
+        return ports

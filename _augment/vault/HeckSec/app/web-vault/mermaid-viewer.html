@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mermaid Schema Viewer - HeckSec v3.7</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/kanban.css">
+  <style>
+    :root {
+      --color-bg-primary: #0a0e27;
+      --color-bg-secondary: #0f1429;
+      --color-bg-tertiary: #1a1f3a;
+      --color-accent: #00ff9f;
+      --color-text-primary: #e0e0e0;
+      --color-text-secondary: #a0a0a0;
+      --color-border: #2a2f4a;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      height: 100vh;
+      gap: 0;
+    }
+
+    .sidebar {
+      background: var(--color-bg-secondary);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .sidebar-header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.5rem;
+      color: var(--color-accent);
+    }
+
+    .sidebar-header p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+    }
+
+    .input-section {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .input-section h3 {
+      margin: 0 0 1rem 0;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-secondary);
+    }
+
+    .input-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.5rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--color-accent);
+      color: var(--color-bg-primary);
+      border-color: var(--color-accent);
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 0.75rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-primary);
+      font-family: 'Courier New', monospace;
+      font-size: 0.75rem;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 4px;
+      color: var(--color-bg-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+    }
+
+    .btn:hover {
+      background: #00cc7f;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-border);
+    }
+
+    .schema-meta {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .schema-meta input {
+      width: 100%;
+      padding: 0.5rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-input-container {
+      position: relative;
+    }
+
+    .tag-suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 10;
+      display: none;
+    }
+
+    .tag-suggestions.show {
+      display: block;
+    }
+
+    .tag-suggestion {
+      padding: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .tag-suggestion:hover {
+      background: var(--color-border);
+    }
+
+    .tags-display {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.75rem;
+      background: rgba(0, 255, 159, 0.1);
+      border: 1px solid var(--color-accent);
+      border-radius: 12px;
+      font-size: 0.75rem;
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag .remove {
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    .tag .remove:hover {
+      opacity: 1;
+    }
+
+    .viewer {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .viewer-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .viewer-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      padding: 0.5rem 1rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      color: var(--color-text-primary);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--color-border);
+      border-color: var(--color-accent);
+    }
+
+    .diagram-container {
+      flex: 1;
+      padding: 2rem;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diagram-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--color-text-secondary);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--color-text-primary);
+    }
+
+    .error {
+      padding: 1rem;
+      background: rgba(235, 87, 87, 0.1);
+      border: 1px solid #eb5757;
+      border-radius: 4px;
+      color: #eb5757;
+      margin: 1rem;
+    }
+
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        max-height: 50vh;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h1>🎨 Schema Viewer</h1>
+        <p>Visualize database schemas with Mermaid</p>
+      </div>
+
+      <div class="input-section">
+        <h3>Input Source</h3>
+        <div class="input-tabs">
+          <button class="tab-btn active" data-tab="supabase">Supabase JSON</button>
+          <button class="tab-btn" data-tab="postgresql">PostgreSQL</button>
+          <button class="tab-btn" data-tab="mermaid">Mermaid</button>
+        </div>
+
+        <textarea id="input-text" placeholder="Paste your schema here..."></textarea>
+        <button class="btn" id="render-btn">🎨 Render Diagram</button>
+      </div>
+
+      <div class="schema-meta">
+        <h3>Schema Details</h3>
+        <input type="text" id="schema-name" placeholder="Schema name (e.g., 'Lumino Database')">
+        <input type="text" id="schema-description" placeholder="Description (optional)">
+        
+        <div class="tag-input-container">
+          <input type="text" id="tag-input" placeholder="Add tags (e.g., 'lumino-api', 'production')">
+          <div class="tag-suggestions" id="tag-suggestions"></div>
+        </div>
+        
+        <div class="tags-display" id="tags-display"></div>
+
+        <button class="btn btn-secondary" id="save-btn">💾 Save Schema</button>
+      </div>
+    </div>
+
+    <!-- Viewer -->
+    <div class="viewer">
+      <div class="viewer-header">
+        <h2>Diagram Preview</h2>
+        <div class="viewer-actions">
+          <button class="icon-btn" id="export-mmd-btn">📄 Export .mmd</button>
+          <button class="icon-btn" id="export-png-btn">🖼️ Export PNG</button>
+          <button class="icon-btn" id="fullscreen-btn">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="diagram-container" id="diagram-container">
+        <div class="empty-state">
+          <h3>No diagram yet</h3>
+          <p>Paste a schema and click "Render Diagram" to visualize it</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabaseToMermaid, postgresqlToMermaid, renderMermaid, exportMermaidFile, exportMermaidPNG, saveSchema } from './features/mermaid-schema.js';
+    import { addTags, searchTags, getTags } from './features/tagging.js';
+
+    let currentTab = 'supabase';
+    let currentMermaidCode = '';
+    let currentTags = [];
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTab = btn.dataset.tab;
+        updatePlaceholder();
+      });
+    });
+
+    function updatePlaceholder() {
+      const textarea = document.getElementById('input-text');
+      const placeholders = {
+        supabase: 'Paste Supabase JSON schema here...\n\nExample:\n{\n  "tables": [\n    {\n      "name": "users",\n      "columns": [...]\n    }\n  ]\n}',
+        postgresql: 'Paste PostgreSQL CREATE TABLE statements here...\n\nExample:\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  email VARCHAR(255) NOT NULL\n);',
+        mermaid: 'Paste Mermaid ER diagram code here...\n\nExample:\nerDiagram\n  users {\n    int id PK\n    varchar email\n  }'
+      };
+      textarea.placeholder = placeholders[currentTab];
+    }
+
+    // Render diagram
+    document.getElementById('render-btn').addEventListener('click', async () => {
+      const input = document.getElementById('input-text').value.trim();
+      if (!input) return;
+
+      try {
+        let mermaidCode;
+        
+        if (currentTab === 'supabase') {
+          const schema = JSON.parse(input);
+          mermaidCode = supabaseToMermaid(schema);
+        } else if (currentTab === 'postgresql') {
+          mermaidCode = postgresqlToMermaid(input);
+        } else {
+          mermaidCode = input;
+        }
+
+        currentMermaidCode = mermaidCode;
+        const container = document.getElementById('diagram-container');
+        await renderMermaid(mermaidCode, container);
+      } catch (error) {
+        console.error('Render error:', error);
+        document.getElementById('diagram-container').innerHTML = `
+          <div class="error">
+            <strong>Error:</strong> ${error.message}
+          </div>
+        `;
+      }
+    });
+
+    // Tag input with suggestions
+    const tagInput = document.getElementById('tag-input');
+    const tagSuggestions = document.getElementById('tag-suggestions');
+    const tagsDisplay = document.getElementById('tags-display');
+
+    tagInput.addEventListener('input', async (e) => {
+      const value = e.target.value.trim();
+      if (value.length < 2) {
+        tagSuggestions.classList.remove('show');
+        return;
+      }
+
+      const suggestions = await searchTags(value);
+      if (suggestions.length > 0) {
+        tagSuggestions.innerHTML = suggestions.map(s => `
+          <div class="tag-suggestion" data-tag="${s.tag}">
+            ${s.tag} <span style="opacity: 0.5">(${s.count})</span>
+          </div>
+        `).join('');
+        tagSuggestions.classList.add('show');
+      } else {
+        tagSuggestions.classList.remove('show');
+      }
+    });
+
+    tagInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addTag(tagInput.value.trim());
+        tagInput.value = '';
+        tagSuggestions.classList.remove('show');
+      }
+    });
+
+    tagSuggestions.addEventListener('click', (e) => {
+      const suggestion = e.target.closest('.tag-suggestion');
+      if (suggestion) {
+        addTag(suggestion.dataset.tag);
+        tagInput.value = '';
+        tagSuggestions.classList.remove('show');
+      }
+    });
+
+    function addTag(tag) {
+      if (!tag || currentTags.includes(tag)) return;
+      currentTags.push(tag);
+      renderTags();
+    }
+
+    function removeTag(tag) {
+      currentTags = currentTags.filter(t => t !== tag);
+      renderTags();
+    }
+
+    function renderTags() {
+      tagsDisplay.innerHTML = currentTags.map(tag => `
+        <div class="tag">
+          ${tag}
+          <span class="remove" data-tag="${tag}">×</span>
+        </div>
+      `).join('');
+
+      tagsDisplay.querySelectorAll('.remove').forEach(btn => {
+        btn.addEventListener('click', () => removeTag(btn.dataset.tag));
+      });
+    }
+
+    // Save schema
+    document.getElementById('save-btn').addEventListener('click', async () => {
+      const name = document.getElementById('schema-name').value.trim();
+      if (!name || !currentMermaidCode) {
+        alert('Please provide a schema name and render a diagram first');
+        return;
+      }
+
+      try {
+        const schema = await saveSchema({
+          name,
+          description: document.getElementById('schema-description').value.trim(),
+          mermaidCode: currentMermaidCode,
+          sourceType: currentTab,
+          sourceData: document.getElementById('input-text').value,
+          tags: currentTags
+        });
+
+        alert('Schema saved successfully!');
+      } catch (error) {
+        alert('Failed to save schema: ' + error.message);
+      }
+    });
+
+    // Export functions
+    document.getElementById('export-mmd-btn').addEventListener('click', () => {
+      if (!currentMermaidCode) return;
+      const name = document.getElementById('schema-name').value.trim() || 'schema';
+      exportMermaidFile(currentMermaidCode, `${name}.mmd`);
+    });
+
+    document.getElementById('export-png-btn').addEventListener('click', async () => {
+      if (!currentMermaidCode) return;
+      const name = document.getElementById('schema-name').value.trim() || 'schema';
+      const container = document.getElementById('diagram-container');
+      await exportMermaidPNG(container, `${name}.png`);
+    });
+
+    document.getElementById('fullscreen-btn').addEventListener('click', () => {
+      const container = document.getElementById('diagram-container');
+      if (container.requestFullscreen) {
+        container.requestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
+

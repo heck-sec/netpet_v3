@@ -1,0 +1,356 @@
+/**
+ * HeckSec v3 - Kanban Board Styles
+ * 
+ * Cyberpunk-themed Kanban board for Linear integration
+ */
+
+/* ============================================================================
+   Kanban Board Container
+   ============================================================================ */
+
+.kanban-board {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  overflow-x: auto;
+  min-height: 600px;
+  background: var(--color-bg-secondary, #0a0e27);
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #1a1f3a);
+}
+
+/* ============================================================================
+   Kanban Columns
+   ============================================================================ */
+
+.kanban-column {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-tertiary, #0f1429);
+  border-radius: 8px;
+  border: 1px solid var(--color-border, #1a1f3a);
+  max-height: calc(100vh - 200px);
+}
+
+.kanban-column-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--color-border, #1a1f3a);
+  border-top: 3px solid var(--color-accent, #00ff9f);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-bg-quaternary, #141829);
+  border-radius: 8px 8px 0 0;
+}
+
+.kanban-column-header h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary, #e0e0e0);
+}
+
+.kanban-column-header .issue-count {
+  background: var(--color-bg-accent, #1a1f3a);
+  color: var(--color-text-secondary, #a0a0a0);
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   Issues Container
+   ============================================================================ */
+
+.kanban-issues {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.kanban-issues::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kanban-issues::-webkit-scrollbar-track {
+  background: var(--color-bg-tertiary, #0f1429);
+}
+
+.kanban-issues::-webkit-scrollbar-thumb {
+  background: var(--color-border, #1a1f3a);
+  border-radius: 3px;
+}
+
+.kanban-issues::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent, #00ff9f);
+}
+
+/* ============================================================================
+   Issue Cards
+   ============================================================================ */
+
+.kanban-card {
+  background: var(--color-bg-card, #1a1f3a);
+  border: 1px solid var(--color-border, #2a2f4a);
+  border-radius: 6px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.kanban-card:hover {
+  border-color: var(--color-accent, #00ff9f);
+  box-shadow: 0 4px 12px rgba(0, 255, 159, 0.1);
+  transform: translateY(-2px);
+}
+
+.kanban-card.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.issue-identifier {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-tertiary, #808080);
+  font-family: var(--font-mono, 'Courier New', monospace);
+}
+
+.priority-icon {
+  font-size: 1rem;
+}
+
+/* Card Title */
+.card-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #e0e0e0);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  word-wrap: break-word;
+}
+
+/* Card Labels */
+.card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-labels .label {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+}
+
+/* Card Assignee */
+.card-assignee {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border, #2a2f4a);
+}
+
+.assignee-name {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, #a0a0a0);
+}
+
+/* Card Estimate */
+.card-estimate {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.estimate-points {
+  font-size: 0.75rem;
+  color: var(--color-accent, #00ff9f);
+  font-weight: 600;
+  background: rgba(0, 255, 159, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   Drag and Drop States
+   ============================================================================ */
+
+.kanban-column.drag-over {
+  background: rgba(0, 255, 159, 0.05);
+  border-color: var(--color-accent, #00ff9f);
+}
+
+.kanban-card.drag-placeholder {
+  border: 2px dashed var(--color-accent, #00ff9f);
+  background: transparent;
+  opacity: 0.5;
+}
+
+/* ============================================================================
+   Empty State
+   ============================================================================ */
+
+.kanban-issues:empty::after {
+  content: 'No issues';
+  display: block;
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-text-tertiary, #808080);
+  font-size: 0.875rem;
+}
+
+/* ============================================================================
+   Responsive Design
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  .kanban-board {
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .kanban-column {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kanban-board {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+  
+  .kanban-column {
+    flex: 1 1 auto;
+    max-height: 400px;
+  }
+}
+
+/* ============================================================================
+   Loading State
+   ============================================================================ */
+
+.kanban-board.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.kanban-board.loading::after {
+  content: 'Loading...';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg-primary, #0a0e27);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-accent, #00ff9f);
+  color: var(--color-accent, #00ff9f);
+  font-weight: 600;
+  z-index: 10;
+}
+
+/* ============================================================================
+   Animations
+   ============================================================================ */
+
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kanban-card {
+  animation: card-appear 0.3s ease;
+}
+
+/* ============================================================================
+   Cyberpunk Glow Effects
+   ============================================================================ */
+
+.kanban-column-header {
+  position: relative;
+}
+
+.kanban-column-header::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    var(--color-accent, #00ff9f) 0%, 
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+.kanban-card:hover::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  background: linear-gradient(135deg, 
+    var(--color-accent, #00ff9f) 0%, 
+    transparent 50%
+  );
+  opacity: 0.1;
+  border-radius: 6px;
+  z-index: -1;
+}
+
+/* ============================================================================
+   Dark Mode Overrides
+   ============================================================================ */
+
+[data-theme="dark"] .kanban-board {
+  background: #000;
+  border-color: #1a1a1a;
+}
+
+[data-theme="dark"] .kanban-column {
+  background: #0a0a0a;
+  border-color: #1a1a1a;
+}
+
+[data-theme="dark"] .kanban-card {
+  background: #111;
+  border-color: #222;
+}
+
+[data-theme="dark"] .kanban-card:hover {
+  border-color: var(--color-accent, #00ff9f);
+  box-shadow: 0 4px 12px rgba(0, 255, 159, 0.2);
+}
+

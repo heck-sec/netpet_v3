@@ -1,0 +1,24 @@
+{
+  "name": "Matrix",
+  "description": "Classic green-on-black terminal aesthetic",
+  "author": "HeckSec",
+  "version": "2.0",
+  "colors": {
+    "bg-primary": "#000000",
+    "bg-secondary": "#0d0d0d",
+    "bg-tertiary": "#050505",
+    "accent-primary": "#00ff41",
+    "accent-secondary": "#00aa2b",
+    "accent-danger": "#ff0000",
+    "text-primary": "#00ff41",
+    "text-secondary": "#00aa2b",
+    "text-accent": "#00ff41",
+    "border-color": "#00ff41"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true
+  }
+}
+

@@ -1,0 +1,692 @@
+#!/usr/bin/env python3
+"""
+NetPet Telegram Bot Handler - Enhanced Version
+Handles commands: /devices, /scan, /trust, /block, /investigate, /info, /stats
+"""
+
+import os
+import sys
+import sqlite3
+import json
+import subprocess
+from datetime import datetime
+from typing import List, Dict, Optional
+import requests
+
+# =====================================================
+#  CONFIGURATION
+# =====================================================
+DB_PATH = "/opt/netpet/db/grimoire.db"
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+
+if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+    print("❌ TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set")
+    sys.exit(1)
+
+# =====================================================
+#  DATABASE FUNCTIONS
+# =====================================================
+def get_db_connection():
+    """Get database connection"""
+    try:
+        return sqlite3.connect(DB_PATH)
+    except Exception as e:
+        print(f"❌ Database connection error: {e}")
+        return None
+
+def get_unknown_devices(limit=10, offset=0) -> List[Dict]:
+    """Get unknown devices that need review"""
+    conn = get_db_connection()
+    if not conn:
+        return []
+    
+    cursor = conn.cursor()
+    
+    cursor.execute("""
+        SELECT 
+            d.id,
+            d.mac,
+            d.ip,
+            d.vendor,
+            d.hostname,
+            d.first_seen,
+            d.last_seen,
+            COUNT(s.id) as sighting_count
+        FROM devices d
+        LEFT JOIN sightings s ON d.id = s.device_id
+        WHERE d.classification = 'unknown'
+        GROUP BY d.id
+        ORDER BY d.last_seen DESC
+        LIMIT ? OFFSET ?
+    """, (limit, offset))
+    
+    devices = []
+    for row in cursor.fetchall():
+        devices.append({
+            "id": row[0],
+            "mac": row[1],
+            "ip": row[2],
+            "vendor": row[3],
+            "hostname": row[4],
+            "first_seen": row[5],
+            "last_seen": row[6],
+            "sighting_count": row[7]
+        })
+    
+    conn.close()
+    return devices
+
+def get_all_devices(classification=None, limit=50, offset=0) -> List[Dict]:
+    """Get all devices, optionally filtered by classification"""
+    conn = get_db_connection()
+    if not conn:
+        return []
+    
+    cursor = conn.cursor()
+    
+    if classification:
+        cursor.execute("""
+            SELECT id, mac, ip, vendor, hostname, classification, label, last_seen
+            FROM devices
+            WHERE classification = ?
+            ORDER BY last_seen DESC
+            LIMIT ? OFFSET ?
+        """, (classification, limit, offset))
+    else:
+        cursor.execute("""
+            SELECT id, mac, ip, vendor, hostname, classification, label, last_seen
+            FROM devices
+            ORDER BY last_seen DESC
+            LIMIT ? OFFSET ?
+        """, (limit, offset))
+    
+    devices = []
+    for row in cursor.fetchall():
+        devices.append({
+            "id": row[0],
+            "mac": row[1],
+            "ip": row[2],
+            "vendor": row[3],
+            "hostname": row[4],
+            "classification": row[5],
+            "label": row[6] if len(row) > 6 else None,
+            "last_seen": row[7] if len(row) > 7 else row[6]
+        })
+    
+    conn.close()
+    return devices
+
+def get_device_count(classification=None) -> int:
+    """Get total device count"""
+    conn = get_db_connection()
+    if not conn:
+        return 0
+    
+    cursor = conn.cursor()
+    
+    if classification:
+        cursor.execute("SELECT COUNT(*) FROM devices WHERE classification = ?", (classification,))
+    else:
+        cursor.execute("SELECT COUNT(*) FROM devices")
+    
+    count = cursor.fetchone()[0]
+    conn.close()
+    return count
+
+def get_device_details(mac: str) -> Optional[Dict]:
+    """Get detailed information about a specific device"""
+    conn = get_db_connection()
+    if not conn:
+        return None
+    
+    cursor = conn.cursor()
+    
+    # Get device info
+    cursor.execute("""
+        SELECT id, mac, ip, vendor, hostname, classification, label, 
+               first_seen, last_seen, oui
+        FROM devices
+        WHERE UPPER(mac) = UPPER(?)
+    """, (mac,))
+    
+    device_row = cursor.fetchone()
+    if not device_row:
+        conn.close()
+        return None
+    
+    device = {
+        "id": device_row[0],
+        "mac": device_row[1],
+        "ip": device_row[2],
+        "vendor": device_row[3],
+        "hostname": device_row[4],
+        "classification": device_row[5],
+        "label": device_row[6],
+        "first_seen": device_row[7],
+        "last_seen": device_row[8],
+        "oui": device_row[9] if len(device_row) > 9 else None
+    }
+    
+    # Get sighting count
+    cursor.execute("""
+        SELECT COUNT(*), MIN(seen_at), MAX(seen_at)
+        FROM sightings
+        WHERE device_id = ?
+    """, (device["id"],))
+    
+    sighting_row = cursor.fetchone()
+    if sighting_row:
+        device["sighting_count"] = sighting_row[0]
+        device["first_sighting"] = sighting_row[1]
+        device["last_sighting"] = sighting_row[2]
+    
+    # Get recent actions
+    cursor.execute("""
+        SELECT action, actor, created_at
+        FROM actions
+        WHERE device_id = ?
+        ORDER BY created_at DESC
+        LIMIT 5
+    """, (device["id"],))
+    
+    device["recent_actions"] = []
+    for action_row in cursor.fetchall():
+        device["recent_actions"].append({
+            "action": action_row[0],
+            "actor": action_row[1],
+            "timestamp": action_row[2]
+        })
+    
+    conn.close()
+    return device
+
+def get_network_stats() -> Dict:
+    """Get overall network statistics"""
+    conn = get_db_connection()
+    if not conn:
+        return {}
+    
+    cursor = conn.cursor()
+    
+    stats = {}
+    
+    # Total devices
+    cursor.execute("SELECT COUNT(*) FROM devices")
+    stats["total_devices"] = cursor.fetchone()[0]
+    
+    # By classification
+    for classification in ['unknown', 'trusted', 'blocked']:
+        cursor.execute("SELECT COUNT(*) FROM devices WHERE classification = ?", (classification,))
+        stats[f"{classification}_count"] = cursor.fetchone()[0]
+    
+    # Recent activity (last 24 hours)
+    cursor.execute("""
+        SELECT COUNT(DISTINCT device_id)
+        FROM sightings
+        WHERE seen_at > datetime('now', '-24 hours')
+    """)
+    stats["active_24h"] = cursor.fetchone()[0]
+    
+    # Pending investigations
+    cursor.execute("SELECT COUNT(*) FROM review_queue WHERE status = 'pending'")
+    stats["pending_investigations"] = cursor.fetchone()[0]
+    
+    conn.close()
+    return stats
+
+def trust_device(mac: str, label: Optional[str] = None) -> bool:
+    """Mark device as trusted"""
+    conn = get_db_connection()
+    if not conn:
+        return False
+    
+    cursor = conn.cursor()
+    
+    try:
+        cursor.execute("""
+            UPDATE devices
+            SET classification = 'trusted', label = ?
+            WHERE UPPER(mac) = UPPER(?)
+        """, (label, mac))
+        
+        if cursor.rowcount == 0:
+            conn.close()
+            return False
+        
+        device_id = cursor.execute("SELECT id FROM devices WHERE UPPER(mac) = UPPER(?)", (mac,)).fetchone()
+        
+        if device_id:
+            cursor.execute("""
+                INSERT INTO actions (device_id, mac, action, actor, created_at)
+                VALUES (?, ?, 'trust', 'telegram_user', CURRENT_TIMESTAMP)
+            """, (device_id[0], mac))
+        
+        conn.commit()
+        conn.close()
+        return True
+    except Exception as e:
+        print(f"❌ Error trusting device: {e}")
+        conn.close()
+        return False
+
+def block_device(mac: str) -> bool:
+    """Mark device as blocked"""
+    conn = get_db_connection()
+    if not conn:
+        return False
+    
+    cursor = conn.cursor()
+    
+    try:
+        cursor.execute("""
+            UPDATE devices
+            SET classification = 'blocked'
+            WHERE UPPER(mac) = UPPER(?)
+        """, (mac,))
+        
+        if cursor.rowcount == 0:
+            conn.close()
+            return False
+        
+        device_id = cursor.execute("SELECT id FROM devices WHERE UPPER(mac) = UPPER(?)", (mac,)).fetchone()
+        
+        if device_id:
+            cursor.execute("""
+                INSERT INTO actions (device_id, mac, action, actor, created_at)
+                VALUES (?, ?, 'block', 'telegram_user', CURRENT_TIMESTAMP)
+            """, (device_id[0], mac))
+        
+        conn.commit()
+        conn.close()
+        return True
+    except Exception as e:
+        print(f"❌ Error blocking device: {e}")
+        conn.close()
+        return False
+
+def enqueue_for_investigation(mac: str) -> tuple[bool, str]:
+    """Add device to investigation queue - returns (success, message)"""
+    conn = get_db_connection()
+    if not conn:
+        return False, "Database connection failed"
+    
+    cursor = conn.cursor()
+    
+    try:
+        # Check if device exists
+        device = cursor.execute("SELECT id FROM devices WHERE UPPER(mac) = UPPER(?)", (mac,)).fetchone()
+        
+        if not device:
+            conn.close()
+            return False, "Device not found"
+        
+        device_id = device[0]
+        
+        # Check if already in queue
+        existing = cursor.execute("""
+            SELECT status FROM review_queue 
+            WHERE device_id = ? AND status != 'done'
+        """, (device_id,)).fetchone()
+        
+        if existing:
+            status = existing[0]
+            conn.close()
+            return False, f"Already in queue (status: {status})"
+        
+        # Add to queue
+        cursor.execute("""
+            INSERT INTO review_queue (device_id, mac, priority, status, enqueued_at)
+            VALUES (?, ?, 50, 'pending', CURRENT_TIMESTAMP)
+        """, (device_id, mac))
+        
+        cursor.execute("""
+            INSERT INTO actions (device_id, mac, action, actor, created_at)
+            VALUES (?, ?, 'investigate', 'telegram_user', CURRENT_TIMESTAMP)
+        """, (device_id, mac))
+        
+        conn.commit()
+        conn.close()
+        return True, "Queued for investigation"
+    except Exception as e:
+        error_msg = str(e)
+        print(f"❌ Error enqueueing device: {error_msg}")
+        conn.close()
+        return False, f"Database error: {error_msg}"
+
+# =====================================================
+#  TELEGRAM FUNCTIONS
+# =====================================================
+def send_telegram_message(text: str, parse_mode: str = "HTML"):
+    """Send message to Telegram"""
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
+    
+    # Telegram has a 4096 character limit
+    if len(text) > 4000:
+        # Split into chunks
+        chunks = [text[i:i+4000] for i in range(0, len(text), 4000)]
+        for chunk in chunks:
+            payload = {
+                "chat_id": TELEGRAM_CHAT_ID,
+                "text": chunk,
+                "parse_mode": parse_mode
+            }
+            try:
+                response = requests.post(url, json=payload, timeout=10)
+                response.raise_for_status()
+            except Exception as e:
+                print(f"❌ Failed to send Telegram message: {e}")
+                return False
+        return True
+    else:
+        payload = {
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": text,
+            "parse_mode": parse_mode
+        }
+        
+        try:
+            response = requests.post(url, json=payload, timeout=10)
+            response.raise_for_status()
+            return True
+        except Exception as e:
+            print(f"❌ Failed to send Telegram message: {e}")
+            return False
+
+# =====================================================
+#  COMMAND HANDLERS
+# =====================================================
+def handle_devices_command(args: List[str]):
+    """Handle /devices command with pagination"""
+    
+    page = 1
+    per_page = 15
+    
+    # Parse arguments
+    classification = None
+    if args:
+        if args[0] in ['unknown', 'trusted', 'blocked', 'all']:
+            classification = args[0] if args[0] != 'all' else None
+            if len(args) > 1 and args[1].isdigit():
+                page = int(args[1])
+        elif args[0].isdigit():
+            page = int(args[0])
+    
+    offset = (page - 1) * per_page
+    
+    # Get devices
+    if classification == 'unknown' or (classification is None and args and args[0] != 'all'):
+        devices = get_unknown_devices(limit=per_page, offset=offset)
+        title = "📱 Unknown Devices (Need Review)"
+        total_count = get_device_count('unknown')
+    else:
+        devices = get_all_devices(classification=classification, limit=per_page, offset=offset)
+        if classification:
+            title = f"📱 {classification.upper()} Devices"
+            total_count = get_device_count(classification)
+        else:
+            title = "📱 All Devices"
+            total_count = get_device_count()
+    
+    if not devices:
+        send_telegram_message(f"{title}\n\n✅ No devices found")
+        return
+    
+    total_pages = (total_count + per_page - 1) // per_page
+    
+    message = f"<b>{title}</b>\n"
+    message += f"<i>Page {page} of {total_pages} (Total: {total_count})</i>\n\n"
+    
+    for i, device in enumerate(devices, 1 + offset):
+        vendor = device.get('vendor', 'Unknown')
+        hostname = device.get('hostname', 'unknown')
+        ip = device.get('ip', 'N/A')
+        mac = device['mac']
+        label = device.get('label', '')
+        classification_str = device.get('classification', 'unknown')
+        last_seen = device.get('last_seen', 'N/A')
+        
+        # Format device entry
+        display_name = label if label else hostname
+        status_emoji = {
+            'trusted': '✅',
+            'blocked': '⛔',
+            'unknown': '❓'
+        }.get(classification_str, '❓')
+        
+        message += f"{i}. {status_emoji} <code>{mac}</code>\n"
+        if label:
+            message += f"   <b>{label}</b>\n"
+        message += f"   {vendor} | {display_name} ({ip})\n"
+        message += f"   Last: {last_seen}\n\n"
+    
+    # Navigation
+    if total_pages > 1:
+        message += f"\n<i>Navigation:</i>\n"
+        if page < total_pages:
+            next_cmd = f"/devices {args[0] if args else 'unknown'} {page + 1}"
+            message += f"Next page: <code>{next_cmd}</code>\n"
+    
+    message += "\n<i>Commands:</i>\n"
+    message += "<code>/info &lt;mac&gt;</code> - Detailed info\n"
+    message += "<code>/trust &lt;mac&gt; [label]</code> - Mark as trusted\n"
+    message += "<code>/block &lt;mac&gt;</code> - Block device\n"
+    message += "<code>/investigate &lt;mac&gt;</code> - Deep scan\n"
+    
+    send_telegram_message(message)
+
+def handle_info_command(args: List[str]):
+    """Handle /info <mac> command - show detailed device information"""
+    if not args:
+        send_telegram_message("❌ Usage: /info &lt;mac&gt;")
+        return
+    
+    mac = args[0].upper()
+    device = get_device_details(mac)
+    
+    if not device:
+        send_telegram_message(f"❌ Device <code>{mac}</code> not found")
+        return
+    
+    # Build detailed message
+    classification = device['classification']
+    status_emoji = {
+        'trusted': '✅',
+        'blocked': '⛔',
+        'unknown': '❓'
+    }.get(classification, '❓')
+    
+    message = f"<b>{status_emoji} Device Information</b>\n\n"
+    message += f"<b>MAC:</b> <code>{device['mac']}</code>\n"
+    message += f"<b>IP:</b> {device['ip']}\n"
+    message += f"<b>Vendor:</b> {device['vendor']}\n"
+    message += f"<b>Hostname:</b> {device['hostname']}\n"
+    
+    if device['label']:
+        message += f"<b>Label:</b> {device['label']}\n"
+    
+    message += f"<b>Classification:</b> {classification}\n"
+    message += f"<b>OUI:</b> {device.get('oui', 'N/A')}\n\n"
+    
+    message += f"<b>Timeline:</b>\n"
+    message += f"First seen: {device['first_seen']}\n"
+    message += f"Last seen: {device['last_seen']}\n"
+    message += f"Total sightings: {device.get('sighting_count', 0)}\n\n"
+    
+    if device['recent_actions']:
+        message += f"<b>Recent Actions:</b>\n"
+        for action in device['recent_actions'][:3]:
+            message += f"• {action['action']} by {action['actor']} ({action['timestamp']})\n"
+    
+    message += "\n<i>Actions:</i>\n"
+    if classification == 'unknown':
+        message += "<code>/trust " + mac + " My Device</code>\n"
+        message += "<code>/block " + mac + "</code>\n"
+        message += "<code>/investigate " + mac + "</code>\n"
+    elif classification == 'trusted':
+        message += "<code>/block " + mac + "</code>\n"
+    elif classification == 'blocked':
+        message += "<code>/trust " + mac + "</code>\n"
+    
+    send_telegram_message(message)
+
+def handle_stats_command():
+    """Handle /stats command - show network statistics"""
+    stats = get_network_stats()
+    
+    if not stats:
+        send_telegram_message("❌ Unable to retrieve statistics")
+        return
+    
+    message = "<b>📊 Network Statistics</b>\n\n"
+    message += f"<b>Total Devices:</b> {stats.get('total_devices', 0)}\n"
+    message += f"✅ Trusted: {stats.get('trusted_count', 0)}\n"
+    message += f"❓ Unknown: {stats.get('unknown_count', 0)}\n"
+    message += f"⛔ Blocked: {stats.get('blocked_count', 0)}\n\n"
+    message += f"<b>Activity:</b>\n"
+    message += f"Active (24h): {stats.get('active_24h', 0)}\n"
+    message += f"Pending investigations: {stats.get('pending_investigations', 0)}\n"
+    
+    send_telegram_message(message)
+
+def handle_scan_command():
+    """Handle /scan command - trigger immediate scan"""
+    send_telegram_message("🔍 Starting network scan...")
+    
+    try:
+        # Determine which device we're on
+        hostname = subprocess.check_output(['hostname'], text=True).strip()
+        
+        if 'pizero' in hostname:
+            script = '/opt/netpet/scripts/pizero_scanner.sh'
+        else:
+            script = '/opt/netpet/scripts/lepotato_scanner.sh'
+        
+        result = subprocess.run([script], capture_output=True, text=True, timeout=60)
+        
+        if result.returncode == 0:
+            send_telegram_message("✅ Scan complete! Use /devices to see results.")
+        else:
+            send_telegram_message(f"❌ Scan failed:\n<code>{result.stderr}</code>")
+    
+    except Exception as e:
+        send_telegram_message(f"❌ Error running scan: {e}")
+
+def handle_trust_command(args: List[str]):
+    """Handle /trust <mac> [label] command"""
+    if not args:
+        send_telegram_message("❌ Usage: /trust &lt;mac&gt; [label]")
+        return
+    
+    mac = args[0].upper()
+    label = " ".join(args[1:]) if len(args) > 1 else None
+    
+    if trust_device(mac, label):
+        msg = f"✅ Device <code>{mac}</code> marked as trusted"
+        if label:
+            msg += f" with label: <b>{label}</b>"
+        send_telegram_message(msg)
+    else:
+        send_telegram_message(f"❌ Failed to trust device <code>{mac}</code>. Make sure the MAC address is correct.")
+
+def handle_block_command(args: List[str]):
+    """Handle /block <mac> command"""
+    if not args:
+        send_telegram_message("❌ Usage: /block &lt;mac&gt;")
+        return
+    
+    mac = args[0].upper()
+    
+    if block_device(mac):
+        send_telegram_message(f"⛔ Device <code>{mac}</code> blocked")
+    else:
+        send_telegram_message(f"❌ Failed to block device <code>{mac}</code>. Make sure the MAC address is correct.")
+
+def handle_investigate_command(args: List[str]):
+    """Handle /investigate <mac> command"""
+    if not args:
+        send_telegram_message("❌ Usage: /investigate &lt;mac&gt;")
+        return
+    
+    mac = args[0].upper()
+    
+    success, message = enqueue_for_investigation(mac)
+    
+    if success:
+        send_telegram_message(f"🔍 Device <code>{mac}</code> {message}")
+    else:
+        send_telegram_message(f"❌ Failed to enqueue device <code>{mac}</code>\nReason: {message}")
+
+def handle_help_command():
+    """Handle /help command"""
+    message = """<b>🤖 NetPet Bot Commands</b>
+
+<b>Device Management:</b>
+/devices - Show unknown devices
+/devices unknown - Show unknown devices
+/devices trusted - Show YOUR devices
+/devices blocked - Show blocked devices
+/devices all - Show ALL devices
+/devices [type] [page] - Pagination
+
+<b>Information:</b>
+/info &lt;mac&gt; - Detailed device info
+/stats - Network statistics
+
+<b>Actions:</b>
+/scan - Force immediate network scan
+/trust &lt;mac&gt; [label] - Mark as trusted
+/block &lt;mac&gt; - Block device
+/investigate &lt;mac&gt; - Queue for AI investigation
+
+<b>Examples:</b>
+<code>/info AA:BB:CC:DD:EE:FF</code>
+<code>/trust AA:BB:CC:DD:EE:FF My iPhone</code>
+<code>/devices trusted</code>
+<code>/devices unknown 2</code> (page 2)
+"""
+    send_telegram_message(message)
+
+# =====================================================
+#  MAIN COMMAND ROUTER
+# =====================================================
+def process_command(command_text: str):
+    """Process incoming command"""
+    parts = command_text.strip().split()
+    
+    if not parts:
+        return
+    
+    command = parts[0].lower()
+    args = parts[1:]
+    
+    if command == '/devices':
+        handle_devices_command(args)
+    elif command == '/info':
+        handle_info_command(args)
+    elif command == '/stats':
+        handle_stats_command()
+    elif command == '/scan':
+        handle_scan_command()
+    elif command == '/trust':
+        handle_trust_command(args)
+    elif command == '/block':
+        handle_block_command(args)
+    elif command == '/investigate':
+        handle_investigate_command(args)
+    elif command == '/help' or command == '/start':
+        handle_help_command()
+    else:
+        send_telegram_message(f"❌ Unknown command: {command}\nUse /help for available commands")
+
+# =====================================================
+#  MAIN
+# =====================================================
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: telegram_bot.py '<command>'")
+        print("Example: telegram_bot.py '/devices'")
+        sys.exit(1)
+    
+    command = " ".join(sys.argv[1:])
+    process_command(command)

@@ -1,0 +1,189 @@
+{
+  "version": "1.0",
+  "updated": "2025-12-18",
+  "description": "Hierarchical device category tree for /find and /target commands",
+  
+  "categories": {
+    "surveillance": {
+      "emoji": "👁️",
+      "description": "Surveillance and monitoring devices",
+      "threat_level": "high",
+      "children": {
+        "alpr": {
+          "emoji": "📷",
+          "description": "License plate readers (Flock, Vigilant)",
+          "signatures_ref": "flock_safety,vigilant"
+        },
+        "bodycam": {
+          "emoji": "📹",
+          "description": "Body cameras (Axon, Motorola)",
+          "signatures_ref": "axon"
+        },
+        "drone": {
+          "emoji": "🚁",
+          "description": "Surveillance drones (DJI, Skydio)"
+        },
+        "tracking": {
+          "emoji": "📍",
+          "description": "GPS trackers, AirTags, Tiles",
+          "signatures_ref": "apple_airtag,tile_tracker"
+        },
+        "skimmer": {
+          "emoji": "💳",
+          "description": "Credit card skimmers",
+          "signatures_ref": "skimmer"
+        }
+      }
+    },
+    
+    "infrastructure": {
+      "emoji": "🏛️",
+      "description": "PUBLIC infrastructure (not your devices)",
+      "children": {
+        "traffic": {
+          "emoji": "🚦",
+          "description": "Traffic lights, sensors, signals"
+        },
+        "utility": {
+          "emoji": "⚡",
+          "description": "Smart meters, utility sensors"
+        },
+        "public_wifi": {
+          "emoji": "📶",
+          "description": "City WiFi, public hotspots"
+        }
+      }
+    },
+    
+    "personal": {
+      "emoji": "👤",
+      "description": "Personal devices",
+      "trust_default": "allowlist",
+      "children": {
+        "phone": {
+          "emoji": "📱",
+          "description": "Smartphones",
+          "signatures_ref": "device_signatures:phone"
+        },
+        "laptop": {
+          "emoji": "💻",
+          "description": "Laptops and notebooks",
+          "signatures_ref": "device_signatures:laptop"
+        },
+        "tablet": {
+          "emoji": "📲",
+          "description": "Tablets and iPads"
+        },
+        "wearable": {
+          "emoji": "⌚",
+          "description": "Watches, fitness trackers"
+        },
+        "audio": {
+          "emoji": "🎧",
+          "description": "Headphones, speakers, earbuds"
+        }
+      }
+    },
+    
+    "iot": {
+      "emoji": "🔌",
+      "description": "Internet of Things devices",
+      "children": {
+        "smart_home": {
+          "emoji": "🏠",
+          "description": "Alexa, Google Home, Hue"
+        },
+        "camera": {
+          "emoji": "📷",
+          "description": "Security cameras, doorbells"
+        },
+        "appliance": {
+          "emoji": "🧊",
+          "description": "Smart fridge, washer, etc."
+        },
+        "sensor": {
+          "emoji": "🌡️",
+          "description": "Temperature, motion, door sensors"
+        }
+      }
+    },
+    
+    "network": {
+      "emoji": "🌐",
+      "description": "YOUR network equipment",
+      "trust_default": "personal",
+      "children": {
+        "router": {
+          "emoji": "📡",
+          "description": "Home routers"
+        },
+        "access_point": {
+          "emoji": "📶",
+          "description": "WiFi access points"
+        },
+        "switch": {
+          "emoji": "🔀",
+          "description": "Network switches"
+        },
+        "mesh": {
+          "emoji": "🕸️",
+          "description": "Mesh WiFi (Eero, Google)"
+        }
+      }
+    },
+    
+    "pentest": {
+      "emoji": "🔓",
+      "description": "Security research tools",
+      "trust_default": "friend",
+      "children": {
+        "flipper": {
+          "emoji": "🐬",
+          "description": "Flipper Zero"
+        },
+        "sdr": {
+          "emoji": "📻",
+          "description": "Software Defined Radio (HackRF, YS1)"
+        },
+        "wifi": {
+          "emoji": "🍍",
+          "description": "WiFi Pineapple, Alfa adapters"
+        },
+        "ble": {
+          "emoji": "🔵",
+          "description": "BLE sniffers, NRF devices"
+        }
+      }
+    },
+    
+    "gaming": {
+      "emoji": "🎮",
+      "description": "Gaming devices",
+      "children": {
+        "console": {
+          "emoji": "🕹️",
+          "description": "PlayStation, Xbox, Nintendo"
+        },
+        "handheld": {
+          "emoji": "📱",
+          "description": "Steam Deck, Nintendo Switch"
+        },
+        "vr": {
+          "emoji": "🥽",
+          "description": "VR headsets (Quest, PSVR)"
+        }
+      }
+    }
+  },
+  
+  "aliases": {
+    "cam": "surveillance/alpr",
+    "flock": "surveillance/alpr",
+    "cop": "surveillance/bodycam",
+    "tracker": "surveillance/tracking",
+    "airtag": "surveillance/tracking",
+    "phone": "personal/phone",
+    "laptop": "personal/laptop"
+  }
+}
+

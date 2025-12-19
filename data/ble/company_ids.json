@@ -1,0 +1,4133 @@
+{
+  "_meta": {
+    "source": "Bluetooth SIG Assigned Numbers",
+    "count": 1135,
+    "updated": "2024-12-05"
+  },
+  "companies": {
+    "0": {
+      "name": "Ericsson Technology Licensing"
+    },
+    "1": {
+      "name": "Nokia Mobile Phones",
+      "short_name": "Nokia"
+    },
+    "2": {
+      "name": "Intel Corp.",
+      "short_name": "Intel"
+    },
+    "3": {
+      "name": "IBM Corp.",
+      "short_name": "IBM"
+    },
+    "4": {
+      "name": "Toshiba Corp.",
+      "short_name": "Toshiba"
+    },
+    "5": {
+      "name": "3Com"
+    },
+    "6": {
+      "name": "Microsoft",
+      "emoji": "\ud83e\ude9f",
+      "device_types": [
+        "laptop",
+        "gaming",
+        "controller"
+      ],
+      "short_name": "Microsoft"
+    },
+    "7": {
+      "name": "Lucent"
+    },
+    "8": {
+      "name": "Motorola"
+    },
+    "9": {
+      "name": "Infineon Technologies AG",
+      "short_name": "Infineon Technologies"
+    },
+    "10": {
+      "name": "Cambridge Silicon Radio"
+    },
+    "11": {
+      "name": "Silicon Wave"
+    },
+    "12": {
+      "name": "Digianswer A/S"
+    },
+    "13": {
+      "name": "Texas Instruments Inc.",
+      "short_name": "Texas Instruments"
+    },
+    "14": {
+      "name": "Parthus Technologies Inc.",
+      "short_name": "Parthus Technologies"
+    },
+    "15": {
+      "name": "Broadcom Corporation",
+      "short_name": "Broadcom"
+    },
+    "16": {
+      "name": "Mitel Semiconductor"
+    },
+    "17": {
+      "name": "Widcomm, Inc.",
+      "short_name": "Widcomm"
+    },
+    "18": {
+      "name": "Zeevo, Inc.",
+      "short_name": "Zeevo"
+    },
+    "19": {
+      "name": "Atmel Corporation"
+    },
+    "20": {
+      "name": "Mitsubishi Electric Corporation"
+    },
+    "21": {
+      "name": "RTX Telecom A/S"
+    },
+    "22": {
+      "name": "KC Technology Inc.",
+      "short_name": "KC Technology"
+    },
+    "23": {
+      "name": "Newlogic"
+    },
+    "24": {
+      "name": "Transilica, Inc.",
+      "short_name": "Transilica"
+    },
+    "25": {
+      "name": "Rohde & Schwarz GmbH & Co. KG"
+    },
+    "26": {
+      "name": "TTPCom Limited"
+    },
+    "27": {
+      "name": "Signia Technologies, Inc.",
+      "short_name": "Signia Technologies"
+    },
+    "28": {
+      "name": "Conexant Systems Inc.",
+      "short_name": "Conexant Systems"
+    },
+    "29": {
+      "name": "Qualcomm",
+      "short_name": "Qualcomm"
+    },
+    "30": {
+      "name": "Inventel"
+    },
+    "31": {
+      "name": "AVM Berlin"
+    },
+    "32": {
+      "name": "BandSpeed, Inc.",
+      "short_name": "BandSpeed"
+    },
+    "33": {
+      "name": "Mansella Ltd",
+      "short_name": "Mansella"
+    },
+    "34": {
+      "name": "NEC Corporation"
+    },
+    "35": {
+      "name": "WavePlus Technology Co., Ltd.",
+      "short_name": "WavePlus Technology Co."
+    },
+    "36": {
+      "name": "Alcatel"
+    },
+    "37": {
+      "name": "NXP Semiconductors (formerly Philips Semiconductors)"
+    },
+    "38": {
+      "name": "C Technologies"
+    },
+    "39": {
+      "name": "Open Interface"
+    },
+    "40": {
+      "name": "R F Micro Devices"
+    },
+    "41": {
+      "name": "Hitachi Ltd",
+      "short_name": "Hitachi"
+    },
+    "42": {
+      "name": "Symbol Technologies, Inc.",
+      "short_name": "Symbol Technologies"
+    },
+    "43": {
+      "name": "Tenovis"
+    },
+    "44": {
+      "name": "Macronix International Co. Ltd.",
+      "short_name": "Macronix International Co."
+    },
+    "45": {
+      "name": "GCT Semiconductor"
+    },
+    "46": {
+      "name": "Norwood Systems"
+    },
+    "47": {
+      "name": "MewTel Technology Inc.",
+      "short_name": "MewTel Technology"
+    },
+    "48": {
+      "name": "ST Microelectronics"
+    },
+    "49": {
+      "name": "Synopsys, Inc.",
+      "short_name": "Synopsys"
+    },
+    "50": {
+      "name": "Red-M (Communications) Ltd",
+      "short_name": "Red-M (Communications)"
+    },
+    "51": {
+      "name": "Commil Ltd",
+      "short_name": "Commil"
+    },
+    "52": {
+      "name": "Computer Access Technology Corporation (CATC)"
+    },
+    "53": {
+      "name": "Eclipse (HQ Espana) S.L."
+    },
+    "54": {
+      "name": "Renesas Electronics Corporation"
+    },
+    "55": {
+      "name": "Mobilian Corporation"
+    },
+    "56": {
+      "name": "Terax"
+    },
+    "57": {
+      "name": "Integrated System Solution Corp.",
+      "short_name": "Integrated System Solution"
+    },
+    "58": {
+      "name": "Matsushita Electric Industrial Co., Ltd.",
+      "short_name": "Matsushita Electric Industrial Co."
+    },
+    "59": {
+      "name": "Gennum Corporation"
+    },
+    "60": {
+      "name": "BlackBerry Limited (formerly Research In Motion)"
+    },
+    "61": {
+      "name": "IPextreme, Inc.",
+      "short_name": "IPextreme"
+    },
+    "62": {
+      "name": "Systems and Chips, Inc",
+      "short_name": "Systems and Chips"
+    },
+    "63": {
+      "name": "Bluetooth SIG, Inc",
+      "short_name": "Bluetooth SIG"
+    },
+    "64": {
+      "name": "Seiko Epson Corporation"
+    },
+    "65": {
+      "name": "Integrated Silicon Solution Taiwan, Inc.",
+      "short_name": "Integrated Silicon Solution Taiwan"
+    },
+    "66": {
+      "name": "CONWISE Technology Corporation Ltd",
+      "short_name": "CONWISE Technology Corporation"
+    },
+    "67": {
+      "name": "PARROT SA",
+      "short_name": "PARROT"
+    },
+    "68": {
+      "name": "Socket Mobile"
+    },
+    "69": {
+      "name": "Atheros Communications, Inc.",
+      "short_name": "Atheros Communications"
+    },
+    "70": {
+      "name": "MediaTek, Inc.",
+      "short_name": "MediaTek"
+    },
+    "71": {
+      "name": "Bluegiga"
+    },
+    "72": {
+      "name": "Marvell Technology Group Ltd.",
+      "short_name": "Marvell Technology Group"
+    },
+    "73": {
+      "name": "3DSP Corporation"
+    },
+    "74": {
+      "name": "Accel Semiconductor Ltd.",
+      "short_name": "Accel Semiconductor"
+    },
+    "75": {
+      "name": "Continental Automotive Systems"
+    },
+    "76": {
+      "name": "Apple, Inc.",
+      "emoji": "\ud83c\udf4e",
+      "device_types": [
+        "phone",
+        "tablet",
+        "laptop",
+        "audio",
+        "watch"
+      ],
+      "short_name": "Apple"
+    },
+    "77": {
+      "name": "Staccato Communications, Inc.",
+      "short_name": "Staccato Communications"
+    },
+    "78": {
+      "name": "Avago Technologies",
+      "emoji": "\ud83d\udd0a",
+      "device_types": [
+        "audio",
+        "car"
+      ]
+    },
+    "79": {
+      "name": "APT Ltd.",
+      "short_name": "APT"
+    },
+    "80": {
+      "name": "SiRF Technology, Inc.",
+      "short_name": "SiRF Technology"
+    },
+    "81": {
+      "name": "Tzero Technologies, Inc.",
+      "short_name": "Tzero Technologies"
+    },
+    "82": {
+      "name": "J&M Corporation"
+    },
+    "83": {
+      "name": "Free2move AB",
+      "short_name": "Free2move"
+    },
+    "84": {
+      "name": "3DiJoy Corporation"
+    },
+    "85": {
+      "name": "Plantronics, Inc.",
+      "emoji": "\ud83c\udfa7",
+      "device_types": [
+        "audio"
+      ],
+      "short_name": "Plantronics"
+    },
+    "86": {
+      "name": "Sony Ericsson Mobile Communications"
+    },
+    "87": {
+      "name": "Harman International Industries, Inc.",
+      "short_name": "Harman"
+    },
+    "88": {
+      "name": "Vizio, Inc.",
+      "emoji": "\ud83d\udcfa",
+      "device_types": [
+        "tv",
+        "audio"
+      ],
+      "short_name": "Vizio"
+    },
+    "89": {
+      "name": "Nordic Semiconductor ASA",
+      "emoji": "\ud83c\udfa7",
+      "device_types": [
+        "audio"
+      ],
+      "short_name": "Nordic Semiconductor A"
+    },
+    "90": {
+      "name": "EM Microelectronic-Marin SA",
+      "short_name": "EM Microelectronic-Marin"
+    },
+    "91": {
+      "name": "Ralink Technology Corporation"
+    },
+    "92": {
+      "name": "Belkin International, Inc.",
+      "short_name": "Belkin International"
+    },
+    "93": {
+      "name": "Realtek Semiconductor Corporation"
+    },
+    "94": {
+      "name": "Stonestreet One, LLC",
+      "short_name": "Stonestreet One"
+    },
+    "95": {
+      "name": "Wicentric, Inc.",
+      "short_name": "Wicentric"
+    },
+    "96": {
+      "name": "RivieraWaves S.A.S"
+    },
+    "97": {
+      "name": "RDA Microelectronics"
+    },
+    "98": {
+      "name": "Gibson Guitars"
+    },
+    "99": {
+      "name": "MiCommand Inc.",
+      "short_name": "MiCommand"
+    },
+    "100": {
+      "name": "Band XI International, LLC",
+      "short_name": "Band XI International"
+    },
+    "101": {
+      "name": "Hewlett-Packard Company"
+    },
+    "102": {
+      "name": "9Solutions Oy"
+    },
+    "103": {
+      "name": "GN Netcom A/S"
+    },
+    "104": {
+      "name": "General Motors"
+    },
+    "105": {
+      "name": "A&D Engineering, Inc.",
+      "short_name": "A&D Engineering"
+    },
+    "106": {
+      "name": "MindTree Ltd.",
+      "short_name": "MindTree"
+    },
+    "107": {
+      "name": "Polar Electro OY"
+    },
+    "108": {
+      "name": "Beautiful Enterprise Co., Ltd.",
+      "short_name": "Beautiful Enterprise Co."
+    },
+    "109": {
+      "name": "BriarTek, Inc",
+      "short_name": "BriarTek"
+    },
+    "110": {
+      "name": "Summit Data Communications, Inc.",
+      "short_name": "Summit Data Communications"
+    },
+    "111": {
+      "name": "Sound ID"
+    },
+    "112": {
+      "name": "Monster, LLC",
+      "short_name": "Monster"
+    },
+    "113": {
+      "name": "connectBlue AB",
+      "short_name": "connectBlue"
+    },
+    "114": {
+      "name": "ShangHai Super Smart Electronics Co. Ltd.",
+      "short_name": "ShangHai Super Smart Electronics Co."
+    },
+    "115": {
+      "name": "Group Sense Ltd.",
+      "short_name": "Group Sense"
+    },
+    "116": {
+      "name": "Zomm, LLC",
+      "short_name": "Zomm"
+    },
+    "117": {
+      "name": "Samsung Electronics Co. Ltd.",
+      "emoji": "\ud83d\udcf1",
+      "device_types": [
+        "phone",
+        "tv",
+        "audio",
+        "appliance"
+      ],
+      "short_name": "Samsung"
+    },
+    "118": {
+      "name": "Creative Technology Ltd.",
+      "short_name": "Creative Technology"
+    },
+    "119": {
+      "name": "Laird Technologies"
+    },
+    "120": {
+      "name": "Nike, Inc.",
+      "short_name": "Nike"
+    },
+    "121": {
+      "name": "lesswire AG",
+      "short_name": "lesswire"
+    },
+    "122": {
+      "name": "MStar Semiconductor, Inc.",
+      "short_name": "MStar Semiconductor"
+    },
+    "123": {
+      "name": "Hanlynn Technologies"
+    },
+    "124": {
+      "name": "A & R Cambridge"
+    },
+    "125": {
+      "name": "Seers Technology Co., Ltd.",
+      "short_name": "Seers Technology Co."
+    },
+    "126": {
+      "name": "Sports Tracking Technologies Ltd.",
+      "short_name": "Sports Tracking Technologies"
+    },
+    "127": {
+      "name": "Autonet Mobile"
+    },
+    "128": {
+      "name": "DeLorme Publishing Company, Inc.",
+      "short_name": "DeLorme Publishing Company"
+    },
+    "129": {
+      "name": "WuXi Vimicro"
+    },
+    "130": {
+      "name": "Sennheiser Communications A/S"
+    },
+    "131": {
+      "name": "TimeKeeping Systems, Inc.",
+      "short_name": "TimeKeeping Systems"
+    },
+    "132": {
+      "name": "Ludus Helsinki Ltd.",
+      "short_name": "Ludus Helsinki"
+    },
+    "133": {
+      "name": "BlueRadios, Inc.",
+      "short_name": "BlueRadios"
+    },
+    "134": {
+      "name": "Equinux AG",
+      "short_name": "Equinux"
+    },
+    "135": {
+      "name": "Garmin International, Inc.",
+      "emoji": "\u231a",
+      "device_types": [
+        "watch",
+        "fitness"
+      ],
+      "short_name": "Garmin"
+    },
+    "136": {
+      "name": "Ecotest"
+    },
+    "137": {
+      "name": "GN ReSound A/S"
+    },
+    "138": {
+      "name": "Jawbone"
+    },
+    "139": {
+      "name": "Topcon Positioning Systems, LLC",
+      "short_name": "Topcon Positioning Systems"
+    },
+    "140": {
+      "name": "Gimbal Inc. (formerly Qualcomm Labs, Inc. and Qualcomm Retail Solutions, Inc.)"
+    },
+    "141": {
+      "name": "Zscan Software"
+    },
+    "142": {
+      "name": "Quintic Corp",
+      "short_name": "Quintic"
+    },
+    "143": {
+      "name": "Telit Wireless Solutions GmbH (formerly Stollmann E+V GmbH)"
+    },
+    "144": {
+      "name": "Funai Electric Co., Ltd.",
+      "short_name": "Funai Electric Co."
+    },
+    "145": {
+      "name": "Advanced PANMOBIL systems GmbH & Co. KG"
+    },
+    "146": {
+      "name": "ThinkOptics, Inc.",
+      "short_name": "ThinkOptics"
+    },
+    "147": {
+      "name": "Universal Electronics, Inc.",
+      "short_name": "Universal Electronics"
+    },
+    "148": {
+      "name": "Airoha Technology Corp.",
+      "short_name": "Airoha Technology"
+    },
+    "149": {
+      "name": "NEC Lighting, Ltd.",
+      "short_name": "NEC Lighting"
+    },
+    "150": {
+      "name": "ODM Technology, Inc.",
+      "short_name": "ODM Technology"
+    },
+    "151": {
+      "name": "ConnecteDevice Ltd.",
+      "short_name": "ConnecteDevice"
+    },
+    "152": {
+      "name": "zero1.tv GmbH",
+      "short_name": "zero1.tv"
+    },
+    "153": {
+      "name": "i.Tech Dynamic Global Distribution Ltd.",
+      "short_name": "i.Tech Dynamic Global Distribution"
+    },
+    "154": {
+      "name": "Alpwise"
+    },
+    "155": {
+      "name": "Jiangsu Toppower Automotive Electronics Co., Ltd.",
+      "short_name": "Jiangsu Toppower Automotive Electronics Co."
+    },
+    "156": {
+      "name": "Colorfy, Inc.",
+      "short_name": "Colorfy"
+    },
+    "157": {
+      "name": "Geoforce Inc.",
+      "short_name": "Geoforce"
+    },
+    "158": {
+      "name": "Bose Corporation",
+      "short_name": "Bose"
+    },
+    "159": {
+      "name": "Suunto Oy"
+    },
+    "160": {
+      "name": "Kensington Computer Products Group"
+    },
+    "161": {
+      "name": "SR-Medizinelektronik"
+    },
+    "162": {
+      "name": "Vertu Corporation Limited"
+    },
+    "163": {
+      "name": "Meta Watch Ltd.",
+      "short_name": "Meta Watch"
+    },
+    "164": {
+      "name": "LINAK A/S"
+    },
+    "165": {
+      "name": "OTL Dynamics LLC",
+      "short_name": "OTL Dynamics"
+    },
+    "166": {
+      "name": "Panda Ocean Inc.",
+      "short_name": "Panda Ocean"
+    },
+    "167": {
+      "name": "Visteon Corporation"
+    },
+    "168": {
+      "name": "ARP Devices Limited"
+    },
+    "169": {
+      "name": "Magneti Marelli S.p.A"
+    },
+    "170": {
+      "name": "CAEN RFID srl"
+    },
+    "171": {
+      "name": "Ingenieur-Systemgruppe Zahn GmbH",
+      "short_name": "Ingenieur-Systemgruppe Zahn"
+    },
+    "172": {
+      "name": "Green Throttle Games"
+    },
+    "173": {
+      "name": "Peter Systemtechnik GmbH",
+      "short_name": "Peter Systemtechnik"
+    },
+    "174": {
+      "name": "Omegawave Oy"
+    },
+    "175": {
+      "name": "Cinetix"
+    },
+    "176": {
+      "name": "Passif Semiconductor Corp",
+      "short_name": "Passif Semiconductor"
+    },
+    "177": {
+      "name": "Saris Cycling Group, Inc",
+      "short_name": "Saris Cycling Group"
+    },
+    "178": {
+      "name": "Bekey A/S"
+    },
+    "179": {
+      "name": "Clarinox Technologies Pty. Ltd.",
+      "short_name": "Clarinox Technologies Pty."
+    },
+    "180": {
+      "name": "BDE Technology Co., Ltd.",
+      "short_name": "BDE Technology Co."
+    },
+    "181": {
+      "name": "Swirl Networks"
+    },
+    "182": {
+      "name": "Meso international"
+    },
+    "183": {
+      "name": "TreLab Ltd",
+      "short_name": "TreLab"
+    },
+    "184": {
+      "name": "Qualcomm Innovation Center, Inc. (QuIC)"
+    },
+    "185": {
+      "name": "Johnson Controls, Inc.",
+      "short_name": "Johnson Controls"
+    },
+    "186": {
+      "name": "Starkey Laboratories Inc.",
+      "short_name": "Starkey Laboratories"
+    },
+    "187": {
+      "name": "S-Power Electronics Limited"
+    },
+    "188": {
+      "name": "Ace Sensor Inc",
+      "short_name": "Ace Sensor"
+    },
+    "189": {
+      "name": "Aplix Corporation"
+    },
+    "190": {
+      "name": "AAMP of America"
+    },
+    "191": {
+      "name": "Stalmart Technology Limited"
+    },
+    "192": {
+      "name": "AMICCOM Electronics Corporation"
+    },
+    "193": {
+      "name": "Shenzhen Excelsecu Data Technology Co.,Ltd",
+      "short_name": "Shenzhen Excelsecu Data Technology Co."
+    },
+    "194": {
+      "name": "Geneq Inc.",
+      "short_name": "Geneq"
+    },
+    "195": {
+      "name": "adidas AG",
+      "short_name": "adidas"
+    },
+    "196": {
+      "name": "LG Electronics",
+      "short_name": "LG"
+    },
+    "197": {
+      "name": "Onset Computer Corporation"
+    },
+    "198": {
+      "name": "Selfly BV",
+      "short_name": "Selfly"
+    },
+    "199": {
+      "name": "Quuppa Oy."
+    },
+    "200": {
+      "name": "GeLo Inc",
+      "short_name": "GeLo"
+    },
+    "201": {
+      "name": "Evluma"
+    },
+    "202": {
+      "name": "MC10"
+    },
+    "203": {
+      "name": "Binauric SE"
+    },
+    "204": {
+      "name": "Beats Electronics"
+    },
+    "205": {
+      "name": "Microchip Technology Inc.",
+      "short_name": "Microchip Technology"
+    },
+    "206": {
+      "name": "Elgato Systems GmbH",
+      "short_name": "Elgato Systems"
+    },
+    "207": {
+      "name": "ARCHOS SA",
+      "short_name": "ARCHOS"
+    },
+    "208": {
+      "name": "Dexcom, Inc.",
+      "short_name": "Dexcom"
+    },
+    "209": {
+      "name": "Polar Electro Europe B.V.",
+      "short_name": "Polar Electro Europe"
+    },
+    "210": {
+      "name": "Dialog Semiconductor B.V.",
+      "short_name": "Dialog Semiconductor"
+    },
+    "211": {
+      "name": "Taixingbang Technology (HK) Co,. LTD.",
+      "short_name": "Taixingbang Technology (HK) Co,."
+    },
+    "212": {
+      "name": "Kawantech"
+    },
+    "213": {
+      "name": "Austco Communication Systems"
+    },
+    "214": {
+      "name": "Timex Group USA, Inc.",
+      "short_name": "Timex Group USA"
+    },
+    "215": {
+      "name": "Qualcomm Technologies, Inc.",
+      "short_name": "Qualcomm Technologies"
+    },
+    "216": {
+      "name": "Qualcomm Connected Experiences, Inc.",
+      "short_name": "Qualcomm Connected Experiences"
+    },
+    "217": {
+      "name": "Voyetra Turtle Beach"
+    },
+    "218": {
+      "name": "txtr GmbH",
+      "short_name": "txtr"
+    },
+    "219": {
+      "name": "Biosentronics"
+    },
+    "220": {
+      "name": "Procter & Gamble"
+    },
+    "221": {
+      "name": "Hosiden Corporation"
+    },
+    "222": {
+      "name": "Muzik LLC",
+      "short_name": "Muzik"
+    },
+    "223": {
+      "name": "Misfit Wearables Corp",
+      "short_name": "Misfit Wearables"
+    },
+    "224": {
+      "name": "Google",
+      "emoji": "\ud83d\udd35",
+      "device_types": [
+        "phone",
+        "smart_home",
+        "chromecast"
+      ],
+      "short_name": "Google"
+    },
+    "225": {
+      "name": "Danlers Ltd",
+      "short_name": "Danlers"
+    },
+    "226": {
+      "name": "Semilink Inc",
+      "short_name": "Semilink"
+    },
+    "227": {
+      "name": "inMusic Brands, Inc",
+      "short_name": "inMusic Brands"
+    },
+    "228": {
+      "name": "L.S. Research Inc.",
+      "short_name": "L.S. Research"
+    },
+    "229": {
+      "name": "Eden Software Consultants Ltd.",
+      "short_name": "Eden Software Consultants"
+    },
+    "230": {
+      "name": "Freshtemp"
+    },
+    "231": {
+      "name": "KS Technologies"
+    },
+    "232": {
+      "name": "ACTS Technologies"
+    },
+    "233": {
+      "name": "Vtrack Systems"
+    },
+    "234": {
+      "name": "Nielsen-Kellerman Company"
+    },
+    "235": {
+      "name": "Server Technology Inc.",
+      "short_name": "Server Technology"
+    },
+    "236": {
+      "name": "BioResarch Associates"
+    },
+    "237": {
+      "name": "Jolly Logic, LLC",
+      "short_name": "Jolly Logic"
+    },
+    "238": {
+      "name": "Above Average Outcomes, Inc.",
+      "short_name": "Above Average Outcomes"
+    },
+    "239": {
+      "name": "Bitsplitters GmbH",
+      "short_name": "Bitsplitters"
+    },
+    "240": {
+      "name": "PayPal, Inc.",
+      "short_name": "PayPal"
+    },
+    "241": {
+      "name": "Witron Technology Limited"
+    },
+    "242": {
+      "name": "Morse Project Inc.",
+      "short_name": "Morse Project"
+    },
+    "243": {
+      "name": "Kent Displays Inc.",
+      "short_name": "Kent Displays"
+    },
+    "244": {
+      "name": "Nautilus Inc.",
+      "short_name": "Nautilus"
+    },
+    "245": {
+      "name": "Smartifier Oy"
+    },
+    "246": {
+      "name": "Elcometer Limited"
+    },
+    "247": {
+      "name": "VSN Technologies, Inc.",
+      "short_name": "VSN Technologies"
+    },
+    "248": {
+      "name": "AceUni Corp., Ltd.",
+      "short_name": "AceUni Corp."
+    },
+    "249": {
+      "name": "StickNFind"
+    },
+    "250": {
+      "name": "Crystal Code AB",
+      "short_name": "Crystal Code"
+    },
+    "251": {
+      "name": "KOUKAAM a.s."
+    },
+    "252": {
+      "name": "Delphi Corporation"
+    },
+    "253": {
+      "name": "ValenceTech Limited"
+    },
+    "254": {
+      "name": "Stanley Black and Decker"
+    },
+    "255": {
+      "name": "Typo Products, LLC",
+      "short_name": "Typo Products"
+    },
+    "256": {
+      "name": "TomTom International BV",
+      "short_name": "TomTom International"
+    },
+    "257": {
+      "name": "Fugoo, Inc.",
+      "short_name": "Fugoo"
+    },
+    "258": {
+      "name": "Keiser Corporation"
+    },
+    "259": {
+      "name": "Bang & Olufsen S/A"
+    },
+    "260": {
+      "name": "PLUS Location Systems Pty Ltd",
+      "short_name": "PLUS Location Systems Pty"
+    },
+    "261": {
+      "name": "Ubiquitous Computing Technology Corporation"
+    },
+    "262": {
+      "name": "Innovative Yachtter Solutions"
+    },
+    "263": {
+      "name": "William Demant Holding A/S"
+    },
+    "264": {
+      "name": "Chicony Electronics Co., Ltd.",
+      "short_name": "Chicony Electronics Co."
+    },
+    "265": {
+      "name": "Atus BV",
+      "short_name": "Atus"
+    },
+    "266": {
+      "name": "Codegate Ltd",
+      "short_name": "Codegate"
+    },
+    "267": {
+      "name": "ERi, Inc",
+      "short_name": "ERi"
+    },
+    "268": {
+      "name": "Transducers Direct, LLC",
+      "short_name": "Transducers Direct"
+    },
+    "269": {
+      "name": "Fujitsu Ten LImited"
+    },
+    "270": {
+      "name": "Audi AG",
+      "short_name": "Audi"
+    },
+    "271": {
+      "name": "HiSilicon Technologies Col, Ltd.",
+      "short_name": "HiSilicon Technologies Col"
+    },
+    "272": {
+      "name": "Tile, Inc.",
+      "emoji": "📍",
+      "device_types": ["tracker"],
+      "category": "surveillance/tracking",
+      "short_name": "Tile"
+    },
+    "273": {
+      "name": "Steelseries ApS"
+    },
+    "274": {
+      "name": "Visybl Inc.",
+      "short_name": "Visybl"
+    },
+    "275": {
+      "name": "Openbrain Technologies, Co., Ltd.",
+      "short_name": "Openbrain Technologies, Co."
+    },
+    "276": {
+      "name": "Xensr"
+    },
+    "277": {
+      "name": "e.solutions"
+    },
+    "278": {
+      "name": "10AK Technologies"
+    },
+    "279": {
+      "name": "Wimoto Technologies Inc",
+      "short_name": "Wimoto Technologies"
+    },
+    "280": {
+      "name": "Radius Networks, Inc.",
+      "short_name": "Radius Networks"
+    },
+    "281": {
+      "name": "Wize Technology Co., Ltd.",
+      "short_name": "Wize Technology Co."
+    },
+    "282": {
+      "name": "Qualcomm Labs, Inc.",
+      "short_name": "Qualcomm Labs"
+    },
+    "283": {
+      "name": "Aruba Networks"
+    },
+    "284": {
+      "name": "Baidu"
+    },
+    "285": {
+      "name": "Arendi AG",
+      "short_name": "Arendi"
+    },
+    "286": {
+      "name": "Skoda Auto a.s."
+    },
+    "287": {
+      "name": "Volkwagon AG",
+      "short_name": "Volkwagon"
+    },
+    "288": {
+      "name": "Porsche AG",
+      "short_name": "Porsche"
+    },
+    "289": {
+      "name": "Sino Wealth Electronic Ltd.",
+      "short_name": "Sino Wealth Electronic"
+    },
+    "290": {
+      "name": "AirTurn, Inc.",
+      "short_name": "AirTurn"
+    },
+    "291": {
+      "name": "Kinsa, Inc",
+      "short_name": "Kinsa"
+    },
+    "292": {
+      "name": "HID Global"
+    },
+    "293": {
+      "name": "SEAT es"
+    },
+    "294": {
+      "name": "Promethean Ltd.",
+      "short_name": "Promethean"
+    },
+    "295": {
+      "name": "Salutica Allied Solutions"
+    },
+    "296": {
+      "name": "GPSI Group Pty Ltd",
+      "short_name": "GPSI Group Pty"
+    },
+    "297": {
+      "name": "Nimble Devices Oy"
+    },
+    "298": {
+      "name": "Changzhou Yongse Infotech Co., Ltd.",
+      "short_name": "Changzhou Yongse Infotech Co."
+    },
+    "299": {
+      "name": "SportIQ"
+    },
+    "300": {
+      "name": "TEMEC Instruments B.V.",
+      "short_name": "TEMEC Instruments"
+    },
+    "301": {
+      "name": "Sony Corporation",
+      "emoji": "\ud83c\udfae",
+      "device_types": [
+        "audio",
+        "gaming",
+        "camera"
+      ],
+      "short_name": "Sony"
+    },
+    "302": {
+      "name": "ASSA ABLOY"
+    },
+    "303": {
+      "name": "Clarion Co. Inc.",
+      "short_name": "Clarion Co."
+    },
+    "304": {
+      "name": "Warehouse Innovations"
+    },
+    "305": {
+      "name": "Cypress Semiconductor",
+      "emoji": "\ud83d\udcf1",
+      "device_types": [
+        "phone",
+        "watch"
+      ]
+    },
+    "306": {
+      "name": "MADS Inc",
+      "short_name": "MADS"
+    },
+    "307": {
+      "name": "Blue Maestro Limited"
+    },
+    "308": {
+      "name": "Resolution Products, Ltd.",
+      "short_name": "Resolution Products"
+    },
+    "309": {
+      "name": "Aireware LLC",
+      "short_name": "Aireware"
+    },
+    "310": {
+      "name": "Seed Labs, Inc. (formerly ETC sp. z.o.o.)"
+    },
+    "311": {
+      "name": "Prestigio Plaza Ltd.",
+      "short_name": "Prestigio Plaza"
+    },
+    "312": {
+      "name": "NTEO Inc.",
+      "short_name": "NTEO"
+    },
+    "313": {
+      "name": "Focus Systems Corporation"
+    },
+    "314": {
+      "name": "Tencent Holdings Ltd.",
+      "short_name": "Tencent Holdings"
+    },
+    "315": {
+      "name": "Allegion"
+    },
+    "316": {
+      "name": "Murata Manufacturing Co., Ltd.",
+      "short_name": "Murata Manufacturing Co."
+    },
+    "317": {
+      "name": "WirelessWERX"
+    },
+    "318": {
+      "name": "Nod, Inc.",
+      "short_name": "Nod"
+    },
+    "319": {
+      "name": "B&B Manufacturing Company"
+    },
+    "320": {
+      "name": "Alpine Electronics (China) Co., Ltd",
+      "short_name": "Alpine Electronics (China) Co."
+    },
+    "321": {
+      "name": "FedEx Services"
+    },
+    "322": {
+      "name": "Grape Systems Inc.",
+      "short_name": "Grape Systems"
+    },
+    "323": {
+      "name": "Bkon Connect"
+    },
+    "324": {
+      "name": "Lintech GmbH",
+      "short_name": "Lintech"
+    },
+    "325": {
+      "name": "Novatel Wireless"
+    },
+    "326": {
+      "name": "Ciright"
+    },
+    "327": {
+      "name": "Mighty Cast, Inc.",
+      "short_name": "Mighty Cast"
+    },
+    "328": {
+      "name": "Ambimat Electronics"
+    },
+    "329": {
+      "name": "Perytons Ltd.",
+      "short_name": "Perytons"
+    },
+    "330": {
+      "name": "Tivoli Audio, LLC",
+      "short_name": "Tivoli Audio"
+    },
+    "331": {
+      "name": "Master Lock"
+    },
+    "332": {
+      "name": "Mesh-Net Ltd",
+      "short_name": "Mesh-Net"
+    },
+    "333": {
+      "name": "HUIZHOU DESAY SV AUTOMOTIVE CO., LTD.",
+      "short_name": "HUIZHOU DESAY SV AUTOMOTIVE CO."
+    },
+    "334": {
+      "name": "Tangerine, Inc.",
+      "short_name": "Tangerine"
+    },
+    "335": {
+      "name": "B&W Group Ltd.",
+      "short_name": "B&W Group"
+    },
+    "336": {
+      "name": "Pioneer Corporation"
+    },
+    "337": {
+      "name": "OnBeep"
+    },
+    "338": {
+      "name": "Vernier Software & Technology"
+    },
+    "339": {
+      "name": "ROL Ergo"
+    },
+    "340": {
+      "name": "Pebble Technology"
+    },
+    "341": {
+      "name": "NETATMO"
+    },
+    "342": {
+      "name": "Accumulate AB",
+      "short_name": "Accumulate"
+    },
+    "343": {
+      "name": "Anhui Huami Information Technology Co., Ltd.",
+      "emoji": "\ud83d\udcf1",
+      "device_types": [
+        "phone",
+        "fitness",
+        "iot"
+      ],
+      "short_name": "Anhui Huami Information Technology Co."
+    },
+    "344": {
+      "name": "Inmite s.r.o."
+    },
+    "345": {
+      "name": "ChefSteps, Inc.",
+      "short_name": "ChefSteps"
+    },
+    "346": {
+      "name": "micas AG",
+      "short_name": "micas"
+    },
+    "347": {
+      "name": "Biomedical Research Ltd.",
+      "short_name": "Biomedical Research"
+    },
+    "348": {
+      "name": "Pitius Tec S.L."
+    },
+    "349": {
+      "name": "Estimote, Inc.",
+      "emoji": "\ud83d\uddb1\ufe0f",
+      "device_types": [
+        "peripheral",
+        "keyboard",
+        "mouse"
+      ],
+      "short_name": "Estimote"
+    },
+    "350": {
+      "name": "Unikey Technologies, Inc.",
+      "short_name": "Unikey Technologies"
+    },
+    "351": {
+      "name": "Timer Cap Co.",
+      "short_name": "Timer Cap"
+    },
+    "352": {
+      "name": "AwoX"
+    },
+    "353": {
+      "name": "yikes"
+    },
+    "354": {
+      "name": "MADSGlobalNZ Ltd.",
+      "short_name": "MADSGlobalNZ"
+    },
+    "355": {
+      "name": "PCH International"
+    },
+    "356": {
+      "name": "Qingdao Yeelink Information Technology Co., Ltd.",
+      "short_name": "Qingdao Yeelink Information Technology Co."
+    },
+    "357": {
+      "name": "Milwaukee Tool (Formally Milwaukee Electric Tools)"
+    },
+    "358": {
+      "name": "MISHIK Pte Ltd",
+      "short_name": "MISHIK Pte"
+    },
+    "359": {
+      "name": "Bayer HealthCare"
+    },
+    "360": {
+      "name": "Spicebox LLC",
+      "short_name": "Spicebox"
+    },
+    "361": {
+      "name": "emberlight"
+    },
+    "362": {
+      "name": "Cooper-Atkins Corporation"
+    },
+    "363": {
+      "name": "Qblinks"
+    },
+    "364": {
+      "name": "MYSPHERA"
+    },
+    "365": {
+      "name": "LifeScan Inc",
+      "short_name": "LifeScan"
+    },
+    "366": {
+      "name": "Volantic AB",
+      "short_name": "Volantic"
+    },
+    "367": {
+      "name": "Podo Labs, Inc",
+      "short_name": "Podo Labs"
+    },
+    "368": {
+      "name": "Roche Diabetes Care AG",
+      "short_name": "Roche Diabetes Care"
+    },
+    "369": {
+      "name": "Amazon Fulfillment Service",
+      "emoji": "\ud83d\udd0a",
+      "device_types": [
+        "smart_home",
+        "echo"
+      ]
+    },
+    "370": {
+      "name": "Connovate Technology Private Limited"
+    },
+    "371": {
+      "name": "Kocomojo, LLC",
+      "short_name": "Kocomojo"
+    },
+    "372": {
+      "name": "EveryKey LLC",
+      "short_name": "EveryKey"
+    },
+    "373": {
+      "name": "Dynamic Controls"
+    },
+    "374": {
+      "name": "SentriLock"
+    },
+    "375": {
+      "name": "I-SYST inc.",
+      "short_name": "I-SYST"
+    },
+    "376": {
+      "name": "CASIO COMPUTER CO., LTD.",
+      "short_name": "CASIO COMPUTER CO."
+    },
+    "377": {
+      "name": "LAPIS Semiconductor Co., Ltd.",
+      "short_name": "LAPIS Semiconductor Co."
+    },
+    "378": {
+      "name": "Telemonitor, Inc.",
+      "short_name": "Telemonitor"
+    },
+    "379": {
+      "name": "taskit GmbH",
+      "short_name": "taskit"
+    },
+    "380": {
+      "name": "Daimler AG",
+      "short_name": "Daimler"
+    },
+    "381": {
+      "name": "BatAndCat"
+    },
+    "382": {
+      "name": "BluDotz Ltd",
+      "short_name": "BluDotz"
+    },
+    "383": {
+      "name": "XTel ApS"
+    },
+    "384": {
+      "name": "Gigaset Communications GmbH",
+      "short_name": "Gigaset Communications"
+    },
+    "385": {
+      "name": "Gecko Health Innovations, Inc.",
+      "short_name": "Gecko Health Innovations"
+    },
+    "386": {
+      "name": "HOP Ubiquitous"
+    },
+    "387": {
+      "name": "Walt Disney"
+    },
+    "388": {
+      "name": "Nectar"
+    },
+    "389": {
+      "name": "bel'apps LLC",
+      "short_name": "bel'apps"
+    },
+    "390": {
+      "name": "CORE Lighting Ltd",
+      "short_name": "CORE Lighting"
+    },
+    "391": {
+      "name": "Seraphim Sense Ltd",
+      "short_name": "Seraphim Sense"
+    },
+    "392": {
+      "name": "Unico RBC"
+    },
+    "393": {
+      "name": "Physical Enterprises Inc.",
+      "short_name": "Physical Enterprises"
+    },
+    "394": {
+      "name": "Able Trend Technology Limited"
+    },
+    "395": {
+      "name": "Konica Minolta, Inc.",
+      "short_name": "Konica Minolta"
+    },
+    "396": {
+      "name": "Wilo SE"
+    },
+    "397": {
+      "name": "Extron Design Services"
+    },
+    "398": {
+      "name": "Fitbit, Inc.",
+      "short_name": "Fitbit"
+    },
+    "399": {
+      "name": "Fireflies Systems"
+    },
+    "400": {
+      "name": "Intelletto Technologies Inc.",
+      "short_name": "Intelletto Technologies"
+    },
+    "401": {
+      "name": "FDK CORPORATION"
+    },
+    "402": {
+      "name": "Cloudleaf, Inc",
+      "short_name": "Cloudleaf"
+    },
+    "403": {
+      "name": "Maveric Automation LLC",
+      "short_name": "Maveric Automation"
+    },
+    "404": {
+      "name": "Acoustic Stream Corporation"
+    },
+    "405": {
+      "name": "Zuli"
+    },
+    "406": {
+      "name": "Paxton Access Ltd",
+      "short_name": "Paxton Access"
+    },
+    "407": {
+      "name": "WiSilica Inc.",
+      "short_name": "WiSilica"
+    },
+    "408": {
+      "name": "VENGIT Korltolt Felelssg Trsasg"
+    },
+    "409": {
+      "name": "SALTO SYSTEMS S.L."
+    },
+    "410": {
+      "name": "TRON Forum (formerly T-Engine Forum)"
+    },
+    "411": {
+      "name": "CUBETECH s.r.o."
+    },
+    "412": {
+      "name": "Cokiya Incorporated"
+    },
+    "413": {
+      "name": "CVS Health"
+    },
+    "414": {
+      "name": "Ceruus"
+    },
+    "415": {
+      "name": "Strainstall Ltd",
+      "short_name": "Strainstall"
+    },
+    "416": {
+      "name": "Channel Enterprises (HK) Ltd.",
+      "short_name": "Channel Enterprises (HK)"
+    },
+    "417": {
+      "name": "FIAMM"
+    },
+    "418": {
+      "name": "GIGALANE.CO.,LTD",
+      "short_name": "GIGALANE.CO."
+    },
+    "419": {
+      "name": "EROAD"
+    },
+    "420": {
+      "name": "Mine Safety Appliances"
+    },
+    "421": {
+      "name": "Icon Health and Fitness"
+    },
+    "422": {
+      "name": "Asandoo GmbH",
+      "short_name": "Asandoo"
+    },
+    "423": {
+      "name": "ENERGOUS CORPORATION"
+    },
+    "424": {
+      "name": "Taobao"
+    },
+    "425": {
+      "name": "Canon Inc.",
+      "short_name": "Canon"
+    },
+    "426": {
+      "name": "Geophysical Technology Inc.",
+      "short_name": "Geophysical Technology"
+    },
+    "427": {
+      "name": "Facebook, Inc.",
+      "short_name": "Facebook"
+    },
+    "428": {
+      "name": "Nipro Diagnostics, Inc.",
+      "short_name": "Nipro Diagnostics"
+    },
+    "429": {
+      "name": "FlightSafety International"
+    },
+    "430": {
+      "name": "Earlens Corporation"
+    },
+    "431": {
+      "name": "Sunrise Micro Devices, Inc.",
+      "short_name": "Sunrise Micro Devices"
+    },
+    "432": {
+      "name": "Star Micronics Co., Ltd.",
+      "short_name": "Star Micronics Co."
+    },
+    "433": {
+      "name": "Netizens Sp. z o.o."
+    },
+    "434": {
+      "name": "Nymi Inc.",
+      "short_name": "Nymi"
+    },
+    "435": {
+      "name": "Nytec, Inc.",
+      "short_name": "Nytec"
+    },
+    "436": {
+      "name": "Trineo Sp. z o.o."
+    },
+    "437": {
+      "name": "Nest Labs Inc.",
+      "short_name": "Nest Labs"
+    },
+    "438": {
+      "name": "LM Technologies Ltd",
+      "short_name": "LM Technologies"
+    },
+    "439": {
+      "name": "General Electric Company"
+    },
+    "440": {
+      "name": "i+D3 S.L."
+    },
+    "441": {
+      "name": "HANA Micron"
+    },
+    "442": {
+      "name": "Stages Cycling LLC",
+      "short_name": "Stages Cycling"
+    },
+    "443": {
+      "name": "Cochlear Bone Anchored Solutions AB",
+      "short_name": "Cochlear Bone Anchored Solutions"
+    },
+    "444": {
+      "name": "SenionLab AB",
+      "short_name": "SenionLab"
+    },
+    "445": {
+      "name": "Syszone Co., Ltd",
+      "short_name": "Syszone Co."
+    },
+    "446": {
+      "name": "Pulsate Mobile Ltd.",
+      "short_name": "Pulsate Mobile"
+    },
+    "447": {
+      "name": "Hong Kong HunterSun Electronic Limited"
+    },
+    "448": {
+      "name": "pironex GmbH",
+      "short_name": "pironex"
+    },
+    "449": {
+      "name": "BRADATECH Corp.",
+      "short_name": "BRADATECH"
+    },
+    "450": {
+      "name": "Transenergooil AG",
+      "short_name": "Transenergooil"
+    },
+    "451": {
+      "name": "Bunch"
+    },
+    "452": {
+      "name": "DME Microelectronics"
+    },
+    "453": {
+      "name": "Bitcraze AB",
+      "short_name": "Bitcraze"
+    },
+    "454": {
+      "name": "HASWARE Inc.",
+      "short_name": "HASWARE"
+    },
+    "455": {
+      "name": "Abiogenix Inc.",
+      "short_name": "Abiogenix"
+    },
+    "456": {
+      "name": "Poly-Control ApS"
+    },
+    "457": {
+      "name": "Avi-on"
+    },
+    "458": {
+      "name": "Laerdal Medical AS"
+    },
+    "459": {
+      "name": "Fetch My Pet"
+    },
+    "460": {
+      "name": "Sam Labs Ltd.",
+      "short_name": "Sam Labs"
+    },
+    "461": {
+      "name": "Chengdu Synwing Technology Ltd",
+      "short_name": "Chengdu Synwing Technology"
+    },
+    "462": {
+      "name": "HOUWA SYSTEM DESIGN, k.k."
+    },
+    "463": {
+      "name": "BSH"
+    },
+    "464": {
+      "name": "Primus Inter Pares Ltd",
+      "short_name": "Primus Inter Pares"
+    },
+    "465": {
+      "name": "August Home, Inc",
+      "short_name": "August Home"
+    },
+    "466": {
+      "name": "Gill Electronics"
+    },
+    "467": {
+      "name": "Sky Wave Design"
+    },
+    "468": {
+      "name": "Newlab S.r.l."
+    },
+    "469": {
+      "name": "ELAD srl"
+    },
+    "470": {
+      "name": "G-wearables inc.",
+      "short_name": "G-wearables"
+    },
+    "471": {
+      "name": "Squadrone Systems Inc.",
+      "short_name": "Squadrone Systems"
+    },
+    "472": {
+      "name": "Code Corporation"
+    },
+    "473": {
+      "name": "Savant Systems LLC",
+      "short_name": "Savant Systems"
+    },
+    "474": {
+      "name": "Logitech International SA",
+      "short_name": "Logitech"
+    },
+    "475": {
+      "name": "Innblue Consulting"
+    },
+    "476": {
+      "name": "iParking Ltd.",
+      "short_name": "iParking"
+    },
+    "477": {
+      "name": "Koninklijke Philips Electronics N.V."
+    },
+    "478": {
+      "name": "Minelab Electronics Pty Limited"
+    },
+    "479": {
+      "name": "Bison Group Ltd.",
+      "short_name": "Bison Group"
+    },
+    "480": {
+      "name": "Widex A/S"
+    },
+    "481": {
+      "name": "Jolla Ltd",
+      "short_name": "Jolla"
+    },
+    "482": {
+      "name": "Lectronix, Inc.",
+      "short_name": "Lectronix"
+    },
+    "483": {
+      "name": "Caterpillar Inc",
+      "short_name": "Caterpillar"
+    },
+    "484": {
+      "name": "Freedom Innovations"
+    },
+    "485": {
+      "name": "Dynamic Devices Ltd",
+      "short_name": "Dynamic Devices"
+    },
+    "486": {
+      "name": "Technology Solutions (UK) Ltd",
+      "short_name": "Technology Solutions (UK)"
+    },
+    "487": {
+      "name": "IPS Group Inc.",
+      "short_name": "IPS Group"
+    },
+    "488": {
+      "name": "STIR"
+    },
+    "489": {
+      "name": "Sano, Inc.",
+      "short_name": "Sano"
+    },
+    "490": {
+      "name": "Advanced Application Design, Inc.",
+      "short_name": "Advanced Application Design"
+    },
+    "491": {
+      "name": "AutoMap LLC",
+      "short_name": "AutoMap"
+    },
+    "492": {
+      "name": "Spreadtrum Communications Shanghai Ltd",
+      "short_name": "Spreadtrum Communications Shanghai"
+    },
+    "493": {
+      "name": "CuteCircuit LTD",
+      "short_name": "CuteCircuit"
+    },
+    "494": {
+      "name": "Valeo Service"
+    },
+    "495": {
+      "name": "Fullpower Technologies, Inc.",
+      "short_name": "Fullpower Technologies"
+    },
+    "496": {
+      "name": "KloudNation"
+    },
+    "497": {
+      "name": "Zebra Technologies Corporation"
+    },
+    "498": {
+      "name": "Itron, Inc.",
+      "short_name": "Itron"
+    },
+    "499": {
+      "name": "The University of Tokyo"
+    },
+    "500": {
+      "name": "UTC Fire and Security"
+    },
+    "501": {
+      "name": "Cool Webthings Limited"
+    },
+    "502": {
+      "name": "DJO Global"
+    },
+    "503": {
+      "name": "Gelliner Limited"
+    },
+    "504": {
+      "name": "Anyka (Guangzhou) Microelectronics Technology Co, LTD",
+      "short_name": "Anyka (Guangzhou) Microelectronics Technology Co"
+    },
+    "505": {
+      "name": "Medtronic Inc.",
+      "short_name": "Medtronic"
+    },
+    "506": {
+      "name": "Gozio Inc.",
+      "short_name": "Gozio"
+    },
+    "507": {
+      "name": "Form Lifting, LLC",
+      "short_name": "Form Lifting"
+    },
+    "508": {
+      "name": "Wahoo Fitness, LLC",
+      "short_name": "Wahoo Fitness"
+    },
+    "509": {
+      "name": "Kontakt Micro-Location Sp. z o.o."
+    },
+    "510": {
+      "name": "Radio Systems Corporation"
+    },
+    "511": {
+      "name": "Freescale Semiconductor, Inc.",
+      "short_name": "Freescale Semiconductor"
+    },
+    "512": {
+      "name": "Verifone Systems Pte Ltd. Taiwan Branch"
+    },
+    "513": {
+      "name": "AR Timing"
+    },
+    "514": {
+      "name": "Rigado LLC",
+      "short_name": "Rigado"
+    },
+    "515": {
+      "name": "Kemppi Oy"
+    },
+    "516": {
+      "name": "Tapcentive Inc.",
+      "short_name": "Tapcentive"
+    },
+    "517": {
+      "name": "Smartbotics Inc.",
+      "short_name": "Smartbotics"
+    },
+    "518": {
+      "name": "Otter Products, LLC",
+      "short_name": "Otter Products"
+    },
+    "519": {
+      "name": "STEMP Inc.",
+      "short_name": "STEMP"
+    },
+    "520": {
+      "name": "LumiGeek LLC",
+      "short_name": "LumiGeek"
+    },
+    "521": {
+      "name": "InvisionHeart Inc.",
+      "short_name": "InvisionHeart"
+    },
+    "522": {
+      "name": "Macnica Inc.",
+      "short_name": "Macnica"
+    },
+    "523": {
+      "name": "Jaguar Land Rover Limited"
+    },
+    "524": {
+      "name": "CoroWare Technologies, Inc",
+      "short_name": "CoroWare Technologies"
+    },
+    "525": {
+      "name": "Simplo Technology Co., LTD",
+      "short_name": "Simplo Technology Co."
+    },
+    "526": {
+      "name": "Omron Healthcare Co., LTD",
+      "short_name": "Omron Healthcare Co."
+    },
+    "527": {
+      "name": "Comodule GMBH",
+      "short_name": "Comodule"
+    },
+    "528": {
+      "name": "ikeGPS"
+    },
+    "529": {
+      "name": "Telink Semiconductor Co. Ltd",
+      "short_name": "Telink Semiconductor Co."
+    },
+    "530": {
+      "name": "Interplan Co., Ltd",
+      "short_name": "Interplan Co."
+    },
+    "531": {
+      "name": "Wyler AG",
+      "short_name": "Wyler"
+    },
+    "532": {
+      "name": "IK Multimedia Production srl"
+    },
+    "533": {
+      "name": "Lukoton Experience Oy"
+    },
+    "534": {
+      "name": "MTI Ltd",
+      "short_name": "MTI"
+    },
+    "535": {
+      "name": "Tech4home, Lda"
+    },
+    "536": {
+      "name": "Hiotech AB",
+      "short_name": "Hiotech"
+    },
+    "537": {
+      "name": "DOTT Limited"
+    },
+    "538": {
+      "name": "Blue Speck Labs, LLC",
+      "short_name": "Blue Speck Labs"
+    },
+    "539": {
+      "name": "Cisco Systems, Inc",
+      "short_name": "Cisco Systems"
+    },
+    "540": {
+      "name": "Mobicomm Inc",
+      "short_name": "Mobicomm"
+    },
+    "541": {
+      "name": "Edamic"
+    },
+    "542": {
+      "name": "Goodnet, Ltd",
+      "short_name": "Goodnet"
+    },
+    "543": {
+      "name": "Luster Leaf Products Inc",
+      "short_name": "Luster Leaf Products"
+    },
+    "544": {
+      "name": "Manus Machina BV",
+      "short_name": "Manus Machina"
+    },
+    "545": {
+      "name": "Mobiquity Networks Inc",
+      "short_name": "Mobiquity Networks"
+    },
+    "546": {
+      "name": "Praxis Dynamics"
+    },
+    "547": {
+      "name": "Philip Morris Products S.A.",
+      "short_name": "Philip Morris Products"
+    },
+    "548": {
+      "name": "Comarch SA",
+      "short_name": "Comarch"
+    },
+    "549": {
+      "name": "Nestl Nespresso S.A.",
+      "short_name": "Nestl Nespresso"
+    },
+    "550": {
+      "name": "Merlinia A/S"
+    },
+    "551": {
+      "name": "LifeBEAM Technologies"
+    },
+    "552": {
+      "name": "Twocanoes Labs, LLC",
+      "short_name": "Twocanoes Labs"
+    },
+    "553": {
+      "name": "Muoverti Limited"
+    },
+    "554": {
+      "name": "Stamer Musikanlagen GMBH",
+      "short_name": "Stamer Musikanlagen"
+    },
+    "555": {
+      "name": "Tesla Motors"
+    },
+    "556": {
+      "name": "Pharynks Corporation"
+    },
+    "557": {
+      "name": "Lupine"
+    },
+    "558": {
+      "name": "Siemens AG",
+      "short_name": "Siemens"
+    },
+    "559": {
+      "name": "Huami (Shanghai) Culture Communication CO., LTD",
+      "short_name": "Huami (Shanghai) Culture Communication CO."
+    },
+    "560": {
+      "name": "Foster Electric Company, Ltd",
+      "short_name": "Foster Electric Company"
+    },
+    "561": {
+      "name": "ETA SA",
+      "short_name": "ETA"
+    },
+    "562": {
+      "name": "x-Senso Solutions Kft"
+    },
+    "563": {
+      "name": "Shenzhen SuLong Communication Ltd",
+      "short_name": "Shenzhen SuLong Communication"
+    },
+    "564": {
+      "name": "FengFan (BeiJing) Technology Co, Ltd",
+      "short_name": "FengFan (BeiJing) Technology Co"
+    },
+    "565": {
+      "name": "Qrio Inc",
+      "short_name": "Qrio"
+    },
+    "566": {
+      "name": "Pitpatpet Ltd",
+      "short_name": "Pitpatpet"
+    },
+    "567": {
+      "name": "MSHeli s.r.l."
+    },
+    "568": {
+      "name": "Trakm8 Ltd",
+      "short_name": "Trakm8"
+    },
+    "569": {
+      "name": "JIN CO, Ltd",
+      "short_name": "JIN CO"
+    },
+    "570": {
+      "name": "Alatech Tehnology"
+    },
+    "571": {
+      "name": "Beijing CarePulse Electronic Technology Co, Ltd",
+      "short_name": "Beijing CarePulse Electronic Technology Co"
+    },
+    "572": {
+      "name": "Awarepoint"
+    },
+    "573": {
+      "name": "ViCentra B.V.",
+      "short_name": "ViCentra"
+    },
+    "574": {
+      "name": "Raven Industries"
+    },
+    "575": {
+      "name": "WaveWare Technologies Inc.",
+      "short_name": "WaveWare Technologies"
+    },
+    "576": {
+      "name": "Argenox Technologies"
+    },
+    "577": {
+      "name": "Bragi GmbH",
+      "short_name": "Bragi"
+    },
+    "578": {
+      "name": "16Lab Inc",
+      "short_name": "16Lab"
+    },
+    "579": {
+      "name": "Masimo Corp",
+      "short_name": "Masimo"
+    },
+    "580": {
+      "name": "Iotera Inc",
+      "short_name": "Iotera"
+    },
+    "581": {
+      "name": "Endress+Hauser"
+    },
+    "582": {
+      "name": "ACKme Networks, Inc.",
+      "short_name": "ACKme Networks"
+    },
+    "583": {
+      "name": "FiftyThree Inc.",
+      "short_name": "FiftyThree"
+    },
+    "584": {
+      "name": "Parker Hannifin Corp",
+      "short_name": "Parker Hannifin"
+    },
+    "585": {
+      "name": "Transcranial Ltd",
+      "short_name": "Transcranial"
+    },
+    "586": {
+      "name": "Uwatec AG",
+      "short_name": "Uwatec"
+    },
+    "587": {
+      "name": "Orlan LLC",
+      "short_name": "Orlan"
+    },
+    "588": {
+      "name": "Blue Clover Devices"
+    },
+    "589": {
+      "name": "M-Way Solutions GmbH",
+      "short_name": "M-Way Solutions"
+    },
+    "590": {
+      "name": "Microtronics Engineering GmbH",
+      "short_name": "Microtronics Engineering"
+    },
+    "591": {
+      "name": "Schneider Schreibgerte GmbH",
+      "short_name": "Schneider Schreibgerte"
+    },
+    "592": {
+      "name": "Sapphire Circuits LLC",
+      "short_name": "Sapphire Circuits"
+    },
+    "593": {
+      "name": "Lumo Bodytech Inc.",
+      "short_name": "Lumo Bodytech"
+    },
+    "594": {
+      "name": "UKC Technosolution"
+    },
+    "595": {
+      "name": "Xicato Inc.",
+      "short_name": "Xicato"
+    },
+    "596": {
+      "name": "Playbrush"
+    },
+    "597": {
+      "name": "Dai Nippon Printing Co., Ltd.",
+      "short_name": "Dai Nippon Printing Co."
+    },
+    "598": {
+      "name": "G24 Power Limited"
+    },
+    "599": {
+      "name": "AdBabble Local Commerce Inc.",
+      "short_name": "AdBabble Local Commerce"
+    },
+    "600": {
+      "name": "Devialet SA",
+      "short_name": "Devialet"
+    },
+    "601": {
+      "name": "ALTYOR"
+    },
+    "602": {
+      "name": "University of Applied Sciences Valais/Haute Ecole Valaisanne"
+    },
+    "603": {
+      "name": "Five Interactive, LLC dba Zendo"
+    },
+    "604": {
+      "name": "NetEaseHangzhouNetwork co.Ltd.",
+      "short_name": "NetEaseHangzhouNetwork co."
+    },
+    "605": {
+      "name": "Lexmark International Inc.",
+      "short_name": "Lexmark International"
+    },
+    "606": {
+      "name": "Fluke Corporation"
+    },
+    "607": {
+      "name": "Yardarm Technologies"
+    },
+    "608": {
+      "name": "SensaRx"
+    },
+    "609": {
+      "name": "SECVRE GmbH",
+      "short_name": "SECVRE"
+    },
+    "610": {
+      "name": "Glacial Ridge Technologies"
+    },
+    "611": {
+      "name": "Identiv, Inc.",
+      "short_name": "Identiv"
+    },
+    "612": {
+      "name": "DDS, Inc.",
+      "short_name": "DDS"
+    },
+    "613": {
+      "name": "SMK Corporation"
+    },
+    "614": {
+      "name": "Schawbel Technologies LLC",
+      "short_name": "Schawbel Technologies"
+    },
+    "615": {
+      "name": "XMI Systems SA",
+      "short_name": "XMI Systems"
+    },
+    "616": {
+      "name": "Cerevo"
+    },
+    "617": {
+      "name": "Torrox GmbH & Co KG"
+    },
+    "618": {
+      "name": "Gemalto"
+    },
+    "619": {
+      "name": "DEKA Research & Development Corp.",
+      "short_name": "DEKA Research & Development"
+    },
+    "620": {
+      "name": "Domster Tadeusz Szydlowski"
+    },
+    "621": {
+      "name": "Technogym SPA"
+    },
+    "622": {
+      "name": "FLEURBAEY BVBA"
+    },
+    "623": {
+      "name": "Aptcode Solutions"
+    },
+    "624": {
+      "name": "LSI ADL Technology"
+    },
+    "625": {
+      "name": "Animas Corp",
+      "short_name": "Animas"
+    },
+    "626": {
+      "name": "Alps Electric Co., Ltd.",
+      "short_name": "Alps Electric Co."
+    },
+    "627": {
+      "name": "OCEASOFT"
+    },
+    "628": {
+      "name": "Motsai Research"
+    },
+    "629": {
+      "name": "Geotab",
+      "short_name": "Geot"
+    },
+    "630": {
+      "name": "E.G.O. Elektro-Gertebau GmbH",
+      "short_name": "E.G.O. Elektro-Gertebau"
+    },
+    "631": {
+      "name": "bewhere inc",
+      "short_name": "bewhere"
+    },
+    "632": {
+      "name": "Johnson Outdoors Inc",
+      "short_name": "Johnson Outdoors"
+    },
+    "633": {
+      "name": "steute Schaltgerate GmbH & Co. KG"
+    },
+    "634": {
+      "name": "Ekomini inc.",
+      "short_name": "Ekomini"
+    },
+    "635": {
+      "name": "DEFA AS"
+    },
+    "636": {
+      "name": "Aseptika Ltd",
+      "short_name": "Aseptika"
+    },
+    "637": {
+      "name": "HUAWEI Technologies Co., Ltd. ( )"
+    },
+    "638": {
+      "name": "HabitAware, LLC",
+      "short_name": "HabitAware"
+    },
+    "639": {
+      "name": "ruwido austria gmbh",
+      "short_name": "ruwido austria"
+    },
+    "640": {
+      "name": "ITEC corporation"
+    },
+    "641": {
+      "name": "StoneL"
+    },
+    "642": {
+      "name": "Sonova AG",
+      "short_name": "Sonova"
+    },
+    "643": {
+      "name": "Maven Machines, Inc.",
+      "short_name": "Maven Machines"
+    },
+    "644": {
+      "name": "Synapse Electronics"
+    },
+    "645": {
+      "name": "Standard Innovation Inc.",
+      "short_name": "Standard Innovation"
+    },
+    "646": {
+      "name": "RF Code, Inc.",
+      "short_name": "RF Code"
+    },
+    "647": {
+      "name": "Wally Ventures S.L."
+    },
+    "648": {
+      "name": "Willowbank Electronics Ltd",
+      "short_name": "Willowbank Electronics"
+    },
+    "649": {
+      "name": "SK Telecom"
+    },
+    "650": {
+      "name": "Jetro AS"
+    },
+    "651": {
+      "name": "Code Gears LTD",
+      "short_name": "Code Gears"
+    },
+    "652": {
+      "name": "NANOLINK APS"
+    },
+    "653": {
+      "name": "IF, LLC",
+      "short_name": "IF"
+    },
+    "654": {
+      "name": "RF Digital Corp",
+      "short_name": "RF Digital"
+    },
+    "655": {
+      "name": "Church & Dwight Co., Inc",
+      "short_name": "Church & Dwight Co."
+    },
+    "656": {
+      "name": "Multibit Oy"
+    },
+    "657": {
+      "name": "CliniCloud Inc",
+      "short_name": "CliniCloud"
+    },
+    "658": {
+      "name": "SwiftSensors"
+    },
+    "659": {
+      "name": "Blue Bite"
+    },
+    "660": {
+      "name": "ELIAS GmbH",
+      "short_name": "ELIAS"
+    },
+    "661": {
+      "name": "Sivantos GmbH",
+      "short_name": "Sivantos"
+    },
+    "662": {
+      "name": "Petzl"
+    },
+    "663": {
+      "name": "storm power ltd",
+      "short_name": "storm power"
+    },
+    "664": {
+      "name": "EISST Ltd",
+      "short_name": "EISST"
+    },
+    "665": {
+      "name": "Inexess Technology Simma KG"
+    },
+    "666": {
+      "name": "Currant, Inc.",
+      "short_name": "Currant"
+    },
+    "667": {
+      "name": "C2 Development, Inc.",
+      "short_name": "C2 Development"
+    },
+    "668": {
+      "name": "Blue Sky Scientific, LLC",
+      "short_name": "Blue Sky Scientific"
+    },
+    "669": {
+      "name": "ALOTTAZS LABS, LLC",
+      "short_name": "ALOTTAZS LABS"
+    },
+    "670": {
+      "name": "Kupson spol. s r.o."
+    },
+    "671": {
+      "name": "Areus Engineering GmbH",
+      "short_name": "Areus Engineering"
+    },
+    "672": {
+      "name": "Impossible Camera GmbH",
+      "short_name": "Impossible Camera"
+    },
+    "673": {
+      "name": "InventureTrack Systems"
+    },
+    "674": {
+      "name": "LockedUp"
+    },
+    "675": {
+      "name": "Itude"
+    },
+    "676": {
+      "name": "Pacific Lock Company"
+    },
+    "677": {
+      "name": "Tendyron Corporation ( )"
+    },
+    "678": {
+      "name": "Robert Bosch GmbH",
+      "short_name": "Robert Bosch"
+    },
+    "679": {
+      "name": "Illuxtron international B.V.",
+      "short_name": "Illuxtron international"
+    },
+    "680": {
+      "name": "miSport Ltd.",
+      "short_name": "miSport"
+    },
+    "681": {
+      "name": "Chargelib"
+    },
+    "682": {
+      "name": "Doppler Lab",
+      "short_name": "Doppler L"
+    },
+    "683": {
+      "name": "BBPOS Limited"
+    },
+    "684": {
+      "name": "RTB Elektronik GmbH & Co. KG"
+    },
+    "685": {
+      "name": "Rx Networks, Inc.",
+      "short_name": "Rx Networks"
+    },
+    "686": {
+      "name": "WeatherFlow, Inc.",
+      "short_name": "WeatherFlow"
+    },
+    "687": {
+      "name": "Technicolor USA Inc.",
+      "short_name": "Technicolor USA"
+    },
+    "688": {
+      "name": "Bestechnic(Shanghai),Ltd",
+      "short_name": "Bestechnic(Shanghai)"
+    },
+    "689": {
+      "name": "Raden Inc",
+      "short_name": "Raden"
+    },
+    "690": {
+      "name": "JouZen Oy"
+    },
+    "691": {
+      "name": "CLABER S.P.A."
+    },
+    "692": {
+      "name": "Hyginex, Inc.",
+      "short_name": "Hyginex"
+    },
+    "693": {
+      "name": "HANSHIN ELECTRIC RAILWAY CO.,LTD.",
+      "short_name": "HANSHIN ELECTRIC RAILWAY CO."
+    },
+    "694": {
+      "name": "Schneider Electric"
+    },
+    "695": {
+      "name": "Oort Technologies LLC",
+      "short_name": "Oort Technologies"
+    },
+    "696": {
+      "name": "Chrono Therapeutics"
+    },
+    "697": {
+      "name": "Rinnai Corporation"
+    },
+    "698": {
+      "name": "Swissprime Technologies AG",
+      "short_name": "Swissprime Technologies"
+    },
+    "699": {
+      "name": "Koha.,Co.Ltd",
+      "short_name": "Koha.,Co."
+    },
+    "700": {
+      "name": "Genevac Ltd",
+      "short_name": "Genevac"
+    },
+    "701": {
+      "name": "Chemtronics"
+    },
+    "702": {
+      "name": "Seguro Technology Sp. z o.o."
+    },
+    "703": {
+      "name": "Redbird Flight Simulations"
+    },
+    "704": {
+      "name": "Dash Robotics"
+    },
+    "705": {
+      "name": "LINE Corporation"
+    },
+    "706": {
+      "name": "Guillemot Corporation"
+    },
+    "707": {
+      "name": "Techtronic Power Tools Technology Limited"
+    },
+    "708": {
+      "name": "Wilson Sporting Goods"
+    },
+    "709": {
+      "name": "Lenovo (Singapore) Pte Ltd. ( )"
+    },
+    "710": {
+      "name": "Ayatan Sensors"
+    },
+    "711": {
+      "name": "Electronics Tomorrow Limited"
+    },
+    "712": {
+      "name": "VASCO Data Security International, Inc.",
+      "short_name": "VASCO Data Security International"
+    },
+    "713": {
+      "name": "PayRange Inc.",
+      "short_name": "PayRange"
+    },
+    "714": {
+      "name": "ABOV Semiconductor"
+    },
+    "715": {
+      "name": "AINA-Wireless Inc.",
+      "short_name": "AINA-Wireless"
+    },
+    "716": {
+      "name": "Eijkelkamp Soil & Water"
+    },
+    "717": {
+      "name": "BMA ergonomics b.v.",
+      "short_name": "BMA ergonomics"
+    },
+    "718": {
+      "name": "Teva Branded Pharmaceutical Products R&D, Inc.",
+      "short_name": "Teva Branded Pharmaceutical Products R&D"
+    },
+    "719": {
+      "name": "Anima"
+    },
+    "720": {
+      "name": "3M"
+    },
+    "721": {
+      "name": "Empatica Srl"
+    },
+    "722": {
+      "name": "Afero, Inc.",
+      "short_name": "Afero"
+    },
+    "723": {
+      "name": "Powercast Corporation"
+    },
+    "724": {
+      "name": "Secuyou ApS"
+    },
+    "725": {
+      "name": "OMRON Corporation"
+    },
+    "726": {
+      "name": "Send Solutions"
+    },
+    "727": {
+      "name": "NIPPON SYSTEMWARE CO.,LTD.",
+      "short_name": "NIPPON SYSTEMWARE CO."
+    },
+    "728": {
+      "name": "Neosfar"
+    },
+    "729": {
+      "name": "Fliegl Agrartechnik GmbH",
+      "short_name": "Fliegl Agrartechnik"
+    },
+    "730": {
+      "name": "Gilvader"
+    },
+    "731": {
+      "name": "Digi International Inc (R)"
+    },
+    "732": {
+      "name": "DeWalch Technologies, Inc.",
+      "short_name": "DeWalch Technologies"
+    },
+    "733": {
+      "name": "Flint Rehabilitation Devices, LLC",
+      "short_name": "Flint Rehabilitation Devices"
+    },
+    "734": {
+      "name": "Samsung SDS Co., Ltd.",
+      "short_name": "Samsung SDS Co."
+    },
+    "735": {
+      "name": "Blur Product Development"
+    },
+    "736": {
+      "name": "University of Michigan"
+    },
+    "737": {
+      "name": "Victron Energy BV",
+      "short_name": "Victron Energy"
+    },
+    "738": {
+      "name": "NTT docomo"
+    },
+    "739": {
+      "name": "Carmanah Technologies Corp.",
+      "short_name": "Carmanah Technologies"
+    },
+    "740": {
+      "name": "Bytestorm Ltd.",
+      "short_name": "Bytestorm"
+    },
+    "741": {
+      "name": "Espressif Incorporated ( () )",
+      "emoji": "\ud83d\udcf1",
+      "device_types": [
+        "phone",
+        "iot"
+      ]
+    },
+    "742": {
+      "name": "Unwire"
+    },
+    "743": {
+      "name": "Connected Yard, Inc.",
+      "short_name": "Connected Yard"
+    },
+    "744": {
+      "name": "American Music Environments"
+    },
+    "745": {
+      "name": "Sensogram Technologies, Inc.",
+      "short_name": "Sensogram Technologies"
+    },
+    "746": {
+      "name": "Fujitsu Limited"
+    },
+    "747": {
+      "name": "Ardic Technology"
+    },
+    "748": {
+      "name": "Delta Systems, Inc",
+      "short_name": "Delta Systems"
+    },
+    "749": {
+      "name": "HTC Corporation"
+    },
+    "750": {
+      "name": "Citizen Holdings Co., Ltd.",
+      "short_name": "Citizen Holdings Co."
+    },
+    "751": {
+      "name": "SMART-INNOVATION.inc",
+      "short_name": "SMART-INNOVATION."
+    },
+    "752": {
+      "name": "Blackrat Software"
+    },
+    "753": {
+      "name": "The Idea Cave, LLC",
+      "short_name": "The Idea Cave"
+    },
+    "754": {
+      "name": "GoPro, Inc.",
+      "short_name": "GoPro"
+    },
+    "755": {
+      "name": "AuthAir, Inc",
+      "short_name": "AuthAir"
+    },
+    "756": {
+      "name": "Vensi, Inc.",
+      "short_name": "Vensi"
+    },
+    "757": {
+      "name": "Indagem Tech LLC",
+      "short_name": "Indagem Tech"
+    },
+    "758": {
+      "name": "Intemo Technologies"
+    },
+    "759": {
+      "name": "DreamVisions co., Ltd.",
+      "short_name": "DreamVisions co."
+    },
+    "760": {
+      "name": "Runteq Oy Ltd",
+      "short_name": "Runteq Oy"
+    },
+    "761": {
+      "name": "IMAGINATION TECHNOLOGIES LTD",
+      "short_name": "IMAGINATION TECHNOLOGIES"
+    },
+    "762": {
+      "name": "CoSTAR TEchnologies"
+    },
+    "763": {
+      "name": "Clarius Mobile Health Corp.",
+      "short_name": "Clarius Mobile Health"
+    },
+    "764": {
+      "name": "Shanghai Frequen Microelectronics Co., Ltd.",
+      "short_name": "Shanghai Frequen Microelectronics Co."
+    },
+    "765": {
+      "name": "Uwanna, Inc.",
+      "short_name": "Uwanna"
+    },
+    "766": {
+      "name": "Lierda Science & Technology Group Co., Ltd.",
+      "short_name": "Lierda Science & Technology Group Co."
+    },
+    "767": {
+      "name": "Silicon Laboratories"
+    },
+    "768": {
+      "name": "World Moto Inc.",
+      "short_name": "World Moto"
+    },
+    "769": {
+      "name": "Giatec Scientific Inc.",
+      "short_name": "Giatec Scientific"
+    },
+    "770": {
+      "name": "Loop Devices, Inc",
+      "short_name": "Loop Devices"
+    },
+    "771": {
+      "name": "IACA electronique"
+    },
+    "772": {
+      "name": "Martians Inc",
+      "short_name": "Martians"
+    },
+    "773": {
+      "name": "Swipp ApS"
+    },
+    "774": {
+      "name": "Life Laboratory Inc.",
+      "short_name": "Life Laboratory"
+    },
+    "775": {
+      "name": "FUJI INDUSTRIAL CO.,LTD.",
+      "short_name": "FUJI INDUSTRIAL CO."
+    },
+    "776": {
+      "name": "Surefire, LLC",
+      "short_name": "Surefire"
+    },
+    "777": {
+      "name": "Dolby Labs"
+    },
+    "778": {
+      "name": "Ellisys"
+    },
+    "779": {
+      "name": "Magnitude Lighting Converters"
+    },
+    "780": {
+      "name": "Hilti AG",
+      "short_name": "Hilti"
+    },
+    "781": {
+      "name": "Devdata S.r.l."
+    },
+    "782": {
+      "name": "Deviceworx"
+    },
+    "783": {
+      "name": "Shortcut Labs"
+    },
+    "784": {
+      "name": "SGL Italia S.r.l."
+    },
+    "785": {
+      "name": "PEEQ DATA"
+    },
+    "786": {
+      "name": "Ducere Technologies Pvt Ltd",
+      "short_name": "Ducere Technologies Pvt"
+    },
+    "787": {
+      "name": "DiveNav, Inc.",
+      "short_name": "DiveNav"
+    },
+    "788": {
+      "name": "RIIG AI Sp. z o.o."
+    },
+    "789": {
+      "name": "Thermo Fisher Scientific"
+    },
+    "790": {
+      "name": "AG Measurematics Pvt. Ltd.",
+      "short_name": "AG Measurematics Pvt."
+    },
+    "791": {
+      "name": "CHUO Electronics CO., LTD.",
+      "short_name": "CHUO Electronics CO."
+    },
+    "792": {
+      "name": "Aspenta International"
+    },
+    "793": {
+      "name": "Eugster Frismag AG",
+      "short_name": "Eugster Frismag"
+    },
+    "794": {
+      "name": "Amber wireless GmbH",
+      "short_name": "Amber wireless"
+    },
+    "795": {
+      "name": "HQ Inc",
+      "short_name": "HQ"
+    },
+    "796": {
+      "name": "Lab Sensor Solutions"
+    },
+    "797": {
+      "name": "Enterlab ApS"
+    },
+    "798": {
+      "name": "Eyefi, Inc.",
+      "short_name": "Eyefi"
+    },
+    "799": {
+      "name": "MetaSystem S.p.A."
+    },
+    "800": {
+      "name": "SONO ELECTRONICS. CO., LTD",
+      "short_name": "SONO ELECTRONICS. CO."
+    },
+    "801": {
+      "name": "Jewelbots"
+    },
+    "802": {
+      "name": "Compumedics Limited"
+    },
+    "803": {
+      "name": "Rotor Bike Components"
+    },
+    "804": {
+      "name": "Astro, Inc.",
+      "short_name": "Astro"
+    },
+    "805": {
+      "name": "Amotus Solutions"
+    },
+    "806": {
+      "name": "Healthwear Technologies (Changzhou)Ltd",
+      "short_name": "Healthwear Technologies (Changzhou)"
+    },
+    "807": {
+      "name": "Essex Electronics"
+    },
+    "808": {
+      "name": "Grundfos A/S"
+    },
+    "809": {
+      "name": "Eargo, Inc.",
+      "short_name": "Eargo"
+    },
+    "810": {
+      "name": "Electronic Design Lab",
+      "short_name": "Electronic Design L"
+    },
+    "811": {
+      "name": "ESYLUX"
+    },
+    "812": {
+      "name": "NIPPON SMT.CO.,Ltd",
+      "short_name": "NIPPON SMT.CO."
+    },
+    "813": {
+      "name": "BM innovations GmbH",
+      "short_name": "BM innovations"
+    },
+    "814": {
+      "name": "indoormap"
+    },
+    "815": {
+      "name": "OttoQ Inc",
+      "short_name": "OttoQ"
+    },
+    "816": {
+      "name": "North Pole Engineering"
+    },
+    "817": {
+      "name": "3flares Technologies Inc.",
+      "short_name": "3flares Technologies"
+    },
+    "818": {
+      "name": "Electrocompaniet A.S."
+    },
+    "819": {
+      "name": "Mul-T-Lock"
+    },
+    "820": {
+      "name": "Corentium AS"
+    },
+    "821": {
+      "name": "Enlighted Inc",
+      "short_name": "Enlighted"
+    },
+    "822": {
+      "name": "GISTIC"
+    },
+    "823": {
+      "name": "AJP2 Holdings, LLC",
+      "short_name": "AJP2 Holdings"
+    },
+    "824": {
+      "name": "COBI GmbH",
+      "short_name": "COBI"
+    },
+    "825": {
+      "name": "Blue Sky Scientific, LLC",
+      "short_name": "Blue Sky Scientific"
+    },
+    "826": {
+      "name": "Appception, Inc.",
+      "short_name": "Appception"
+    },
+    "827": {
+      "name": "Courtney Thorne Limited"
+    },
+    "828": {
+      "name": "Virtuosys"
+    },
+    "829": {
+      "name": "TPV Technology Limited"
+    },
+    "830": {
+      "name": "Monitra SA",
+      "short_name": "Monitra"
+    },
+    "831": {
+      "name": "Automation Components, Inc.",
+      "short_name": "Automation Components"
+    },
+    "832": {
+      "name": "Letsense s.r.l."
+    },
+    "833": {
+      "name": "Etesian Technologies LLC",
+      "short_name": "Etesian Technologies"
+    },
+    "834": {
+      "name": "GERTEC BRASIL LTDA."
+    },
+    "835": {
+      "name": "Drekker Development Pty. Ltd.",
+      "short_name": "Drekker Development Pty."
+    },
+    "836": {
+      "name": "Whirl Inc",
+      "short_name": "Whirl"
+    },
+    "837": {
+      "name": "Locus Positioning"
+    },
+    "838": {
+      "name": "Acuity Brands Lighting, Inc",
+      "short_name": "Acuity Brands Lighting"
+    },
+    "839": {
+      "name": "Prevent Biometrics"
+    },
+    "840": {
+      "name": "Arioneo"
+    },
+    "841": {
+      "name": "VersaMe"
+    },
+    "842": {
+      "name": "Vaddio"
+    },
+    "843": {
+      "name": "Libratone A/S"
+    },
+    "844": {
+      "name": "HM Electronics, Inc.",
+      "short_name": "HM Electronics"
+    },
+    "845": {
+      "name": "TASER International, Inc.",
+      "short_name": "TASER International"
+    },
+    "846": {
+      "name": "SafeTrust Inc.",
+      "short_name": "SafeTrust"
+    },
+    "847": {
+      "name": "Heartland Payment Systems"
+    },
+    "848": {
+      "name": "Bitstrata Systems Inc.",
+      "short_name": "Bitstrata Systems"
+    },
+    "849": {
+      "name": "Pieps GmbH",
+      "short_name": "Pieps"
+    },
+    "850": {
+      "name": "iRiding(Xiamen)Technology Co.,Ltd.",
+      "short_name": "iRiding(Xiamen)Technology Co."
+    },
+    "851": {
+      "name": "Alpha Audiotronics, Inc.",
+      "short_name": "Alpha Audiotronics"
+    },
+    "852": {
+      "name": "TOPPAN FORMS CO.,LTD.",
+      "short_name": "TOPPAN FORMS CO."
+    },
+    "853": {
+      "name": "Sigma Designs, Inc.",
+      "short_name": "Sigma Designs"
+    },
+    "854": {
+      "name": "Spectrum Brands, Inc.",
+      "short_name": "Spectrum Brands"
+    },
+    "855": {
+      "name": "Polymap Wireless"
+    },
+    "856": {
+      "name": "MagniWare Ltd.",
+      "short_name": "MagniWare"
+    },
+    "857": {
+      "name": "Novotec Medical GmbH",
+      "short_name": "Novotec Medical"
+    },
+    "858": {
+      "name": "Medicom Innovation Partner a/s"
+    },
+    "859": {
+      "name": "Matrix Inc.",
+      "short_name": "Matrix"
+    },
+    "860": {
+      "name": "Eaton Corporation"
+    },
+    "861": {
+      "name": "KYS"
+    },
+    "862": {
+      "name": "Naya Health, Inc.",
+      "short_name": "Naya Health"
+    },
+    "863": {
+      "name": "Acromag",
+      "short_name": "Acrom"
+    },
+    "864": {
+      "name": "Insulet Corporation"
+    },
+    "865": {
+      "name": "Wellinks Inc.",
+      "short_name": "Wellinks"
+    },
+    "866": {
+      "name": "ON Semiconductor"
+    },
+    "867": {
+      "name": "FREELAP SA",
+      "short_name": "FREELAP"
+    },
+    "868": {
+      "name": "Favero Electronics Srl"
+    },
+    "869": {
+      "name": "BioMech Sensor LLC",
+      "short_name": "BioMech Sensor"
+    },
+    "870": {
+      "name": "BOLTT Sports technologies Private limited"
+    },
+    "871": {
+      "name": "Saphe International"
+    },
+    "872": {
+      "name": "Metormote AB",
+      "short_name": "Metormote"
+    },
+    "873": {
+      "name": "littleBits"
+    },
+    "874": {
+      "name": "SetPoint Medical"
+    },
+    "875": {
+      "name": "BRControls Products BV",
+      "short_name": "BRControls Products"
+    },
+    "876": {
+      "name": "Zipcar"
+    },
+    "877": {
+      "name": "AirBolt Pty Ltd",
+      "short_name": "AirBolt Pty"
+    },
+    "878": {
+      "name": "KeepTruckin Inc",
+      "short_name": "KeepTruckin"
+    },
+    "879": {
+      "name": "Motiv, Inc.",
+      "short_name": "Motiv"
+    },
+    "880": {
+      "name": "Wazombi Labs O"
+    },
+    "881": {
+      "name": "ORBCOMM"
+    },
+    "882": {
+      "name": "Nixie Labs, Inc.",
+      "short_name": "Nixie Labs"
+    },
+    "883": {
+      "name": "AppNearMe Ltd",
+      "short_name": "AppNearMe"
+    },
+    "884": {
+      "name": "Holman Industries"
+    },
+    "885": {
+      "name": "Expain AS"
+    },
+    "886": {
+      "name": "Electronic Temperature Instruments Ltd",
+      "short_name": "Electronic Temperature Instruments"
+    },
+    "887": {
+      "name": "Plejd AB",
+      "short_name": "Plejd"
+    },
+    "888": {
+      "name": "Propeller Health"
+    },
+    "889": {
+      "name": "Shenzhen iMCO Electronic Technology Co.,Ltd",
+      "short_name": "Shenzhen iMCO Electronic Technology Co."
+    },
+    "890": {
+      "name": "Algoria"
+    },
+    "891": {
+      "name": "Apption Labs Inc.",
+      "short_name": "Apption Labs"
+    },
+    "892": {
+      "name": "Cronologics Corporation"
+    },
+    "893": {
+      "name": "MICRODIA Ltd.",
+      "short_name": "MICRODIA"
+    },
+    "894": {
+      "name": "lulabytes S.L."
+    },
+    "895": {
+      "name": "Nestec S.A.",
+      "short_name": "Nestec"
+    },
+    "896": {
+      "name": "LLC MEGA - F service"
+    },
+    "897": {
+      "name": "Sharp Corporation"
+    },
+    "898": {
+      "name": "Precision Outcomes Ltd",
+      "short_name": "Precision Outcomes"
+    },
+    "899": {
+      "name": "Kronos Incorporated"
+    },
+    "900": {
+      "name": "OCOSMOS Co., Ltd.",
+      "short_name": "OCOSMOS Co."
+    },
+    "901": {
+      "name": "Embedded Electronic Solutions Ltd. dba e2Solutions"
+    },
+    "902": {
+      "name": "Aterica Inc.",
+      "short_name": "Aterica"
+    },
+    "903": {
+      "name": "BluStor PMC, Inc.",
+      "short_name": "BluStor PMC"
+    },
+    "904": {
+      "name": "Kapsch TrafficCom AB",
+      "short_name": "Kapsch TrafficCom"
+    },
+    "905": {
+      "name": "ActiveBlu Corporation"
+    },
+    "906": {
+      "name": "Kohler Mira Limited"
+    },
+    "907": {
+      "name": "Noke"
+    },
+    "908": {
+      "name": "Appion Inc.",
+      "short_name": "Appion"
+    },
+    "909": {
+      "name": "Resmed Ltd",
+      "short_name": "Resmed"
+    },
+    "910": {
+      "name": "Crownstone B.V.",
+      "short_name": "Crownstone"
+    },
+    "911": {
+      "name": "Xiaomi Inc.",
+      "short_name": "Xiaomi"
+    },
+    "912": {
+      "name": "INFOTECH s.r.o."
+    },
+    "913": {
+      "name": "Thingsquare AB",
+      "short_name": "Thingsquare"
+    },
+    "914": {
+      "name": "T&D"
+    },
+    "915": {
+      "name": "LAVAZZA S.p.A."
+    },
+    "916": {
+      "name": "Netclearance Systems, Inc.",
+      "short_name": "Netclearance Systems"
+    },
+    "917": {
+      "name": "SDATAWAY"
+    },
+    "918": {
+      "name": "BLOKS GmbH",
+      "short_name": "BLOKS"
+    },
+    "919": {
+      "name": "LEGO System A/S"
+    },
+    "920": {
+      "name": "Thetatronics Ltd",
+      "short_name": "Thetatronics"
+    },
+    "921": {
+      "name": "Nikon Corporation"
+    },
+    "922": {
+      "name": "NeST"
+    },
+    "923": {
+      "name": "South Silicon Valley Microelectronics"
+    },
+    "924": {
+      "name": "ALE International"
+    },
+    "925": {
+      "name": "CareView Communications, Inc.",
+      "short_name": "CareView Communications"
+    },
+    "926": {
+      "name": "SchoolBoard Limited"
+    },
+    "927": {
+      "name": "Molex Corporation"
+    },
+    "928": {
+      "name": "IVT Wireless Limited"
+    },
+    "929": {
+      "name": "Alpine Labs LLC",
+      "short_name": "Alpine Labs"
+    },
+    "930": {
+      "name": "Candura Instruments"
+    },
+    "931": {
+      "name": "SmartMovt Technology Co., Ltd",
+      "short_name": "SmartMovt Technology Co."
+    },
+    "932": {
+      "name": "Token Zero Ltd",
+      "short_name": "Token Zero"
+    },
+    "933": {
+      "name": "ACE CAD Enterprise Co., Ltd. (ACECAD)"
+    },
+    "934": {
+      "name": "Medela, Inc",
+      "short_name": "Medela"
+    },
+    "935": {
+      "name": "AeroScout"
+    },
+    "936": {
+      "name": "Esrille Inc.",
+      "short_name": "Esrille"
+    },
+    "937": {
+      "name": "THINKERLY SRL"
+    },
+    "938": {
+      "name": "Exon Sp. z o.o."
+    },
+    "939": {
+      "name": "Meizu Technology Co., Ltd.",
+      "short_name": "Meizu Technology Co."
+    },
+    "940": {
+      "name": "Smablo LTD",
+      "short_name": "Smablo"
+    },
+    "941": {
+      "name": "XiQ"
+    },
+    "942": {
+      "name": "Allswell Inc.",
+      "short_name": "Allswell"
+    },
+    "943": {
+      "name": "Comm-N-Sense Corp DBA Verigo"
+    },
+    "944": {
+      "name": "VIBRADORM GmbH",
+      "short_name": "VIBRADORM"
+    },
+    "945": {
+      "name": "Otodata Wireless Network Inc.",
+      "short_name": "Otodata Wireless Network"
+    },
+    "946": {
+      "name": "Propagation Systems Limited"
+    },
+    "947": {
+      "name": "Midwest Instruments & Controls"
+    },
+    "948": {
+      "name": "Alpha Nodus, inc.",
+      "short_name": "Alpha Nodus"
+    },
+    "949": {
+      "name": "petPOMM, Inc",
+      "short_name": "petPOMM"
+    },
+    "950": {
+      "name": "Mattel"
+    },
+    "951": {
+      "name": "Airbly Inc.",
+      "short_name": "Airbly"
+    },
+    "952": {
+      "name": "A-Safe Limited"
+    },
+    "953": {
+      "name": "FREDERIQUE CONSTANT SA",
+      "short_name": "FREDERIQUE CONSTANT"
+    },
+    "954": {
+      "name": "Maxscend Microelectronics Company Limited"
+    },
+    "955": {
+      "name": "Abbott Diabetes Care"
+    },
+    "956": {
+      "name": "ASB Bank Ltd",
+      "short_name": "ASB Bank"
+    },
+    "957": {
+      "name": "amadas"
+    },
+    "958": {
+      "name": "Applied Science, Inc.",
+      "short_name": "Applied Science"
+    },
+    "959": {
+      "name": "iLumi Solutions Inc.",
+      "short_name": "iLumi Solutions"
+    },
+    "960": {
+      "name": "Arch Systems Inc.",
+      "short_name": "Arch Systems"
+    },
+    "961": {
+      "name": "Ember Technologies, Inc.",
+      "short_name": "Ember Technologies"
+    },
+    "962": {
+      "name": "Snapchat Inc",
+      "short_name": "Snapchat"
+    },
+    "963": {
+      "name": "Casambi Technologies Oy"
+    },
+    "964": {
+      "name": "Pico Technology Inc.",
+      "short_name": "Pico Technology"
+    },
+    "965": {
+      "name": "St. Jude Medical, Inc.",
+      "short_name": "St. Jude Medical"
+    },
+    "966": {
+      "name": "Intricon"
+    },
+    "967": {
+      "name": "Structural Health Systems, Inc.",
+      "short_name": "Structural Health Systems"
+    },
+    "968": {
+      "name": "Avvel International"
+    },
+    "969": {
+      "name": "Gallagher Group"
+    },
+    "970": {
+      "name": "In2things Automation Pvt. Ltd.",
+      "short_name": "In2things Automation Pvt."
+    },
+    "971": {
+      "name": "SYSDEV Srl"
+    },
+    "972": {
+      "name": "Vonkil Technologies Ltd",
+      "short_name": "Vonkil Technologies"
+    },
+    "973": {
+      "name": "Wynd Technologies, Inc.",
+      "short_name": "Wynd Technologies"
+    },
+    "974": {
+      "name": "CONTRINEX S.A.",
+      "short_name": "CONTRINEX"
+    },
+    "975": {
+      "name": "MIRA, Inc.",
+      "short_name": "MIRA"
+    },
+    "976": {
+      "name": "Watteam Ltd",
+      "short_name": "Watteam"
+    },
+    "977": {
+      "name": "Density Inc.",
+      "short_name": "Density"
+    },
+    "978": {
+      "name": "IOT Pot India Private Limited"
+    },
+    "979": {
+      "name": "Sigma Connectivity AB",
+      "short_name": "Sigma Connectivity"
+    },
+    "980": {
+      "name": "PEG PEREGO SPA"
+    },
+    "981": {
+      "name": "Wyzelink Systems Inc.",
+      "short_name": "Wyzelink Systems"
+    },
+    "982": {
+      "name": "Yota Devices LTD",
+      "short_name": "Yota Devices"
+    },
+    "983": {
+      "name": "FINSECUR"
+    },
+    "984": {
+      "name": "Zen-Me Labs Ltd",
+      "short_name": "Zen-Me Labs"
+    },
+    "985": {
+      "name": "3IWare Co., Ltd.",
+      "short_name": "3IWare Co."
+    },
+    "986": {
+      "name": "EnOcean GmbH",
+      "short_name": "EnOcean"
+    },
+    "987": {
+      "name": "Instabeat, Inc",
+      "short_name": "Instabeat"
+    },
+    "988": {
+      "name": "Nima Labs"
+    },
+    "989": {
+      "name": "Andreas Stihl AG & Co. KG"
+    },
+    "990": {
+      "name": "Nathan Rhoades LLC",
+      "short_name": "Nathan Rhoades"
+    },
+    "991": {
+      "name": "Grob Technologies, LLC",
+      "short_name": "Grob Technologies"
+    },
+    "992": {
+      "name": "Actions (Zhuhai) Technology Co., Limited"
+    },
+    "993": {
+      "name": "SPD Development Company Ltd",
+      "short_name": "SPD Development Company"
+    },
+    "994": {
+      "name": "Sensoan Oy"
+    },
+    "995": {
+      "name": "Qualcomm Life Inc",
+      "short_name": "Qualcomm Life"
+    },
+    "996": {
+      "name": "Chip-ing AG",
+      "short_name": "Chip-ing"
+    },
+    "997": {
+      "name": "ffly4u"
+    },
+    "998": {
+      "name": "IoT Instruments Oy"
+    },
+    "999": {
+      "name": "TRUE Fitness Technology"
+    },
+    "1000": {
+      "name": "Reiner Kartengeraete GmbH & Co. KG."
+    },
+    "1001": {
+      "name": "SHENZHEN LEMONJOY TECHNOLOGY CO., LTD.",
+      "short_name": "SHENZHEN LEMONJOY TECHNOLOGY CO."
+    },
+    "1002": {
+      "name": "Hello Inc.",
+      "short_name": "Hello"
+    },
+    "1003": {
+      "name": "Evollve Inc.",
+      "short_name": "Evollve"
+    },
+    "1004": {
+      "name": "Jigowatts Inc.",
+      "short_name": "Jigowatts"
+    },
+    "1005": {
+      "name": "BASIC MICRO.COM,INC.",
+      "short_name": "BASIC MICRO.COM"
+    },
+    "1006": {
+      "name": "CUBE TECHNOLOGIES"
+    },
+    "1007": {
+      "name": "foolography GmbH",
+      "short_name": "foolography"
+    },
+    "1008": {
+      "name": "CLINK"
+    },
+    "1009": {
+      "name": "Hestan Smart Cooking Inc.",
+      "short_name": "Hestan Smart Cooking"
+    },
+    "1010": {
+      "name": "WindowMaster A/S"
+    },
+    "1011": {
+      "name": "Flowscape AB",
+      "short_name": "Flowscape"
+    },
+    "1012": {
+      "name": "PAL Technologies Ltd",
+      "short_name": "PAL Technologies"
+    },
+    "1013": {
+      "name": "WHERE, Inc.",
+      "short_name": "WHERE"
+    },
+    "1014": {
+      "name": "Iton Technology Corp.",
+      "short_name": "Iton Technology"
+    },
+    "1015": {
+      "name": "Owl Labs Inc.",
+      "short_name": "Owl Labs"
+    },
+    "1016": {
+      "name": "Rockford Corp.",
+      "short_name": "Rockford"
+    },
+    "1017": {
+      "name": "Becon Technologies Co.,Ltd.",
+      "short_name": "Becon Technologies Co."
+    },
+    "1018": {
+      "name": "Vyassoft Technologies Inc",
+      "short_name": "Vyassoft Technologies"
+    },
+    "1019": {
+      "name": "Nox Medical"
+    },
+    "1020": {
+      "name": "Kimberly-Clark"
+    },
+    "1021": {
+      "name": "Trimble Navigation Ltd.",
+      "short_name": "Trimble Navigation"
+    },
+    "1022": {
+      "name": "Littelfuse"
+    },
+    "1023": {
+      "name": "Withings"
+    },
+    "1024": {
+      "name": "i-developer IT Beratung UG"
+    },
+    "1026": {
+      "name": "Sears Holdings Corporation"
+    },
+    "1027": {
+      "name": "Gantner Electronic GmbH",
+      "short_name": "Gantner Electronic"
+    },
+    "1028": {
+      "name": "Authomate Inc",
+      "short_name": "Authomate"
+    },
+    "1029": {
+      "name": "Vertex International, Inc.",
+      "short_name": "Vertex International"
+    },
+    "1030": {
+      "name": "Airtago"
+    },
+    "1031": {
+      "name": "Swiss Audio SA",
+      "short_name": "Swiss Audio"
+    },
+    "1032": {
+      "name": "ToGetHome Inc.",
+      "short_name": "ToGetHome"
+    },
+    "1033": {
+      "name": "AXIS"
+    },
+    "1034": {
+      "name": "Openmatics"
+    },
+    "1035": {
+      "name": "Jana Care Inc.",
+      "short_name": "Jana Care"
+    },
+    "1036": {
+      "name": "Senix Corporation"
+    },
+    "1037": {
+      "name": "NorthStar Battery Company, LLC",
+      "short_name": "NorthStar Battery Company"
+    },
+    "1038": {
+      "name": "SKF (U.K.) Limited"
+    },
+    "1039": {
+      "name": "CO-AX Technology, Inc.",
+      "short_name": "CO-AX Technology"
+    },
+    "1040": {
+      "name": "Fender Musical Instruments"
+    },
+    "1041": {
+      "name": "Luidia Inc",
+      "short_name": "Luidia"
+    },
+    "1042": {
+      "name": "SEFAM"
+    },
+    "1043": {
+      "name": "Wireless Cables Inc",
+      "short_name": "Wireless Cables"
+    },
+    "1044": {
+      "name": "Lightning Protection International Pty Ltd",
+      "short_name": "Lightning Protection International Pty"
+    },
+    "1045": {
+      "name": "Uber Technologies Inc",
+      "short_name": "Uber Technologies"
+    },
+    "1046": {
+      "name": "SODA GmbH",
+      "short_name": "SODA"
+    },
+    "1047": {
+      "name": "Fatigue Science"
+    },
+    "1048": {
+      "name": "Alpine Electronics Inc.",
+      "short_name": "Alpine Electronics"
+    },
+    "1049": {
+      "name": "Novalogy LTD",
+      "short_name": "Novalogy"
+    },
+    "1050": {
+      "name": "Friday Labs Limited"
+    },
+    "1051": {
+      "name": "OrthoAccel Technologies"
+    },
+    "1052": {
+      "name": "WaterGuru, Inc.",
+      "short_name": "WaterGuru"
+    },
+    "1053": {
+      "name": "Benning Elektrotechnik und Elektronik GmbH & Co. KG"
+    },
+    "1054": {
+      "name": "Dell Computer Corporation"
+    },
+    "1055": {
+      "name": "Kopin Corporation"
+    },
+    "1056": {
+      "name": "TecBakery GmbH",
+      "short_name": "TecBakery"
+    },
+    "1057": {
+      "name": "Backbone Labs, Inc.",
+      "short_name": "Backbone Labs"
+    },
+    "1058": {
+      "name": "DELSEY SA",
+      "short_name": "DELSEY"
+    },
+    "1059": {
+      "name": "Chargifi Limited"
+    },
+    "1060": {
+      "name": "Trainesense Ltd.",
+      "short_name": "Trainesense"
+    },
+    "1061": {
+      "name": "Unify Software and Solutions GmbH & Co. KG"
+    },
+    "1062": {
+      "name": "Husqvarna AB",
+      "short_name": "Husqvarna"
+    },
+    "1063": {
+      "name": "Focus fleet and fuel management inc",
+      "short_name": "Focus fleet and fuel management"
+    },
+    "1064": {
+      "name": "SmallLoop, LLC",
+      "short_name": "SmallLoop"
+    },
+    "1065": {
+      "name": "Prolon Inc.",
+      "short_name": "Prolon"
+    },
+    "1066": {
+      "name": "BD Medical"
+    },
+    "1067": {
+      "name": "iMicroMed Incorporated"
+    },
+    "1068": {
+      "name": "Ticto N.V."
+    },
+    "1069": {
+      "name": "Meshtech AS"
+    },
+    "1070": {
+      "name": "MemCachier Inc.",
+      "short_name": "MemCachier"
+    },
+    "1071": {
+      "name": "Danfoss A/S"
+    },
+    "1072": {
+      "name": "SnapStyk Inc.",
+      "short_name": "SnapStyk"
+    },
+    "1073": {
+      "name": "Amyway Corporation"
+    },
+    "1074": {
+      "name": "Silk Labs, Inc.",
+      "short_name": "Silk Labs"
+    },
+    "1075": {
+      "name": "Pillsy Inc.",
+      "short_name": "Pillsy"
+    },
+    "1076": {
+      "name": "Hatch Baby, Inc.",
+      "short_name": "Hatch Baby"
+    },
+    "1077": {
+      "name": "Blocks Wearables Ltd.",
+      "short_name": "Blocks Wearables"
+    },
+    "1078": {
+      "name": "Drayson Technologies (Europe) Limited"
+    },
+    "1079": {
+      "name": "eBest IOT Inc.",
+      "short_name": "eBest IOT"
+    },
+    "1080": {
+      "name": "Helvar Ltd",
+      "short_name": "Helvar"
+    },
+    "1081": {
+      "name": "Radiance Technologies"
+    },
+    "1082": {
+      "name": "Nuheara Limited"
+    },
+    "1083": {
+      "name": "Appside co., ltd.",
+      "short_name": "Appside co."
+    },
+    "1084": {
+      "name": "DeLaval"
+    },
+    "1085": {
+      "name": "Coiler Corporation"
+    },
+    "1086": {
+      "name": "Thermomedics, Inc.",
+      "short_name": "Thermomedics"
+    },
+    "1087": {
+      "name": "Tentacle Sync GmbH",
+      "short_name": "Tentacle Sync"
+    },
+    "1088": {
+      "name": "Valencell, Inc.",
+      "short_name": "Valencell"
+    },
+    "1089": {
+      "name": "iProtoXi Oy"
+    },
+    "1090": {
+      "name": "SECOM CO., LTD.",
+      "short_name": "SECOM CO."
+    },
+    "1091": {
+      "name": "Tucker International LLC",
+      "short_name": "Tucker International"
+    },
+    "1092": {
+      "name": "Metanate Limited"
+    },
+    "1093": {
+      "name": "Kobian Canada Inc.",
+      "short_name": "Kobian Canada"
+    },
+    "1094": {
+      "name": "NETGEAR, Inc.",
+      "short_name": "NETGEAR"
+    },
+    "1095": {
+      "name": "Fabtronics Australia Pty Ltd",
+      "short_name": "Fabtronics Australia Pty"
+    },
+    "1096": {
+      "name": "Grand Centrix GmbH",
+      "short_name": "Grand Centrix"
+    },
+    "1097": {
+      "name": "1UP USA.com llc",
+      "short_name": "1UP USA.com"
+    },
+    "1098": {
+      "name": "SHIMANO INC.",
+      "short_name": "SHIMANO"
+    },
+    "1099": {
+      "name": "Nain Inc.",
+      "short_name": "Nain"
+    },
+    "1100": {
+      "name": "LifeStyle Lock, LLC",
+      "short_name": "LifeStyle Lock"
+    },
+    "1101": {
+      "name": "VEGA Grieshaber KG"
+    },
+    "1102": {
+      "name": "Xtrava Inc.",
+      "short_name": "Xtrava"
+    },
+    "1103": {
+      "name": "TTS Tooltechnic Systems AG & Co. KG"
+    },
+    "1104": {
+      "name": "Teenage Engineering AB",
+      "short_name": "Teenage Engineering"
+    },
+    "1105": {
+      "name": "Tunstall Nordic AB",
+      "short_name": "Tunstall Nordic"
+    },
+    "1106": {
+      "name": "Svep Design Center AB",
+      "short_name": "Svep Design Center"
+    },
+    "1107": {
+      "name": "GreenPeak Technologies BV",
+      "short_name": "GreenPeak Technologies"
+    },
+    "1108": {
+      "name": "Sphinx Electronics GmbH & Co KG"
+    },
+    "1109": {
+      "name": "Atomation"
+    },
+    "1110": {
+      "name": "Nemik Consulting Inc",
+      "short_name": "Nemik Consulting"
+    },
+    "1111": {
+      "name": "RF INNOVATION"
+    },
+    "1112": {
+      "name": "Mini Solution Co., Ltd.",
+      "short_name": "Mini Solution Co."
+    },
+    "1113": {
+      "name": "Lumenetix, Inc",
+      "short_name": "Lumenetix"
+    },
+    "1114": {
+      "name": "2048450 Ontario Inc",
+      "short_name": "2048450 Ontario"
+    },
+    "1115": {
+      "name": "SPACEEK LTD",
+      "short_name": "SPACEEK"
+    },
+    "1116": {
+      "name": "Delta T Corporation"
+    },
+    "1117": {
+      "name": "Boston Scientific Corporation"
+    },
+    "1118": {
+      "name": "Nuviz, Inc.",
+      "short_name": "Nuviz"
+    },
+    "1119": {
+      "name": "Real Time Automation, Inc.",
+      "short_name": "Real Time Automation"
+    },
+    "1120": {
+      "name": "Kolibree"
+    },
+    "1121": {
+      "name": "vhf elektronik GmbH",
+      "short_name": "vhf elektronik"
+    },
+    "1122": {
+      "name": "Bonsai Systems GmbH",
+      "short_name": "Bonsai Systems"
+    },
+    "1123": {
+      "name": "Fathom Systems Inc.",
+      "short_name": "Fathom Systems"
+    },
+    "1124": {
+      "name": "Bellman & Symfon"
+    },
+    "1125": {
+      "name": "International Forte Group LLC",
+      "short_name": "International Forte Group"
+    },
+    "1126": {
+      "name": "CycleLabs Solutions inc.",
+      "short_name": "CycleLabs Solutions"
+    },
+    "1127": {
+      "name": "Codenex Oy"
+    },
+    "1128": {
+      "name": "Kynesim Ltd",
+      "short_name": "Kynesim"
+    },
+    "1129": {
+      "name": "Palago AB",
+      "short_name": "Palago"
+    },
+    "1130": {
+      "name": "INSIGMA INC.",
+      "short_name": "INSIGMA"
+    },
+    "1131": {
+      "name": "PMD Solutions"
+    },
+    "1132": {
+      "name": "Qingdao Realtime Technology Co., Ltd.",
+      "short_name": "Qingdao Realtime Technology Co."
+    },
+    "1133": {
+      "name": "BEGA Gantenbrink-Leuchten KG"
+    },
+    "1134": {
+      "name": "Pambor Ltd.",
+      "short_name": "Pambor"
+    },
+    "65535": {
+      "name": "SPECIAL USE/DEFAULT"
+    }
+  }
+}

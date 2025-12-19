@@ -1,0 +1,61 @@
+# HeckSec .gitignore
+# Sensitive data that should never be committed
+
+# Database (contains device info, logs, etc.)
+data/hecksec.db
+data/hecksec.db-journal
+
+# Vault files (encrypted but still sensitive)
+data/vault.json
+data/.vault-meta.json
+
+# Device manifests
+data/device_manifests/*.json
+
+# Logs
+data/logs/*.log
+
+# Journal entries (may contain sensitive info)
+data/journal/*.md
+
+# AI context exports
+data/netpet-context.json
+data/ai-context-export.md
+data/vault-references.txt
+
+# Filesystem maps
+data/fs_maps/*.json
+
+# Process IDs
+data/*.pid
+
+# SecLists (too large for git)
+data/seclists/SecLists/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+

@@ -1,0 +1,278 @@
+{
+  "signatures": [
+    {
+      "type": "phone",
+      "os": "ios",
+      "indicators": {
+        "vendor": ["Apple"],
+        "hostname_patterns": ["iPhone", "iPad", "iPod"],
+        "ports": [62078, 5353],
+        "services": ["airplay", "homekit"],
+        "dhcp_fingerprint": "1,3,6,15,119,252"
+      }
+    },
+    {
+      "type": "phone",
+      "os": "android",
+      "indicators": {
+        "vendor": ["Samsung", "Google", "OnePlus", "Xiaomi", "Huawei", "LG"],
+        "hostname_patterns": ["android-", "Galaxy", "Pixel"],
+        "ports": [5353, 8009],
+        "services": ["chromecast"]
+      }
+    },
+    {
+      "type": "laptop",
+      "os": "macos",
+      "indicators": {
+        "vendor": ["Apple"],
+        "hostname_patterns": ["MacBook", "iMac", "Mac-", "Macmini"],
+        "ports": [88, 548, 5000, 7000],
+        "services": ["afp", "smb"]
+      }
+    },
+    {
+      "type": "laptop",
+      "os": "windows",
+      "indicators": {
+        "vendor": ["Dell", "HP", "Lenovo", "Asus", "Microsoft"],
+        "hostname_patterns": ["DESKTOP-", "LAPTOP-", "PC-"],
+        "ports": [135, 139, 445, 3389],
+        "services": ["smb", "rdp"]
+      }
+    },
+    {
+      "type": "laptop",
+      "os": "linux",
+      "indicators": {
+        "hostname_patterns": ["ubuntu", "debian", "fedora", "arch", "kali"],
+        "ports": [22],
+        "services": ["ssh"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "camera",
+      "indicators": {
+        "vendor": ["Hikvision", "Dahua", "Axis", "Nest", "Ring", "Wyze", "Arlo"],
+        "ports": [80, 554, 8000, 8080, 9000],
+        "services": ["rtsp", "http", "onvif"],
+        "hostname_patterns": ["camera", "ipcam", "dvr", "nvr"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "smart_home",
+      "indicators": {
+        "vendor": ["Amazon", "Google", "Philips", "TP-Link", "Sonos"],
+        "hostname_patterns": ["echo", "alexa", "google-home", "hue", "sonos"],
+        "ports": [5353, 8008, 8009, 1400]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "smart_tv",
+      "indicators": {
+        "vendor": ["Samsung", "LG", "Sony", "Vizio", "TCL"],
+        "hostname_patterns": ["tv", "smarttv", "roku"],
+        "ports": [8001, 8002, 9080, 9197]
+      }
+    },
+    {
+      "type": "infrastructure",
+      "category": "router",
+      "indicators": {
+        "vendor": ["Netgear", "TP-Link", "Asus", "Linksys", "Ubiquiti", "Mikrotik"],
+        "hostname_patterns": ["router", "gateway", "openwrt", "ddwrt"],
+        "ports": [80, 443, 22, 23, 8080, 8291],
+        "services": ["http", "https", "ssh", "telnet"]
+      }
+    },
+    {
+      "type": "infrastructure",
+      "category": "access_point",
+      "indicators": {
+        "vendor": ["Ubiquiti", "Cisco", "Aruba", "Ruckus"],
+        "hostname_patterns": ["ap", "unifi", "cisco", "aruba"],
+        "ports": [22, 443, 8443, 8880]
+      }
+    },
+    {
+      "type": "infrastructure",
+      "category": "switch",
+      "indicators": {
+        "vendor": ["Cisco", "Netgear", "TP-Link", "Ubiquiti"],
+        "hostname_patterns": ["switch", "sw-"],
+        "ports": [22, 23, 80, 443]
+      }
+    },
+    {
+      "type": "gaming",
+      "indicators": {
+        "vendor": ["Microsoft", "Sony", "Nintendo", "Valve"],
+        "hostname_patterns": ["Xbox", "PlayStation", "PS4", "PS5", "Switch", "SteamDeck"],
+        "ports": [3074, 3478, 3479, 9987]
+      }
+    },
+    {
+      "type": "netpet",
+      "indicators": {
+        "vendor": ["Raspberry Pi", "Libre Computer"],
+        "hostname_patterns": ["lepotato", "pizero", "netpet", "potato"],
+        "ports": [22, 53, 5055, 5678]
+      }
+    },
+    {
+      "type": "pentest",
+      "indicators": {
+        "vendor": ["Hak5"],
+        "hostname_patterns": ["kali", "parrot", "pwnagotchi", "flipper", "wifi-pineapple", "bruce"],
+        "ports": [22, 8080, 1471]
+      }
+    },
+    {
+      "type": "printer",
+      "indicators": {
+        "vendor": ["HP", "Canon", "Epson", "Brother"],
+        "hostname_patterns": ["printer", "print", "hp-"],
+        "ports": [9100, 631, 515],
+        "services": ["ipp", "lpd"]
+      }
+    },
+    {
+      "type": "nas",
+      "indicators": {
+        "vendor": ["Synology", "QNAP", "Western Digital", "Seagate"],
+        "hostname_patterns": ["nas", "diskstation", "mycloud"],
+        "ports": [5000, 5001, 445, 548, 2049],
+        "services": ["smb", "afp", "nfs"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "esp_device",
+      "indicators": {
+        "vendor": ["Espressif", "Espressif Inc."],
+        "hostname_patterns": ["esp32", "esp8266", "esp-"],
+        "ports": [80, 443, 1883, 8883, 8080, 8266, 8888],
+        "services": ["http", "https", "mqtt", "websocket"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "microcontroller",
+      "indicators": {
+        "vendor": ["Raspberry Pi", "Raspberry Pi Foundation", "Raspberry Pi Trading"],
+        "hostname_patterns": ["raspberrypi", "raspberry", "rpi", "pi-"],
+        "ports": [22, 80, 443, 5900],
+        "services": ["ssh", "vnc"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "dev_board",
+      "indicators": {
+        "vendor": ["Arduino", "Adafruit", "SparkFun", "Seeed", "Teensy"],
+        "hostname_patterns": ["arduino", "teensy", "feather"],
+        "ports": [80, 8080, 3000],
+        "services": ["http"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "lora_device",
+      "indicators": {
+        "vendor": ["Heltec", "TTGO", "Lilygo", "RAK Wireless"],
+        "hostname_patterns": ["heltec", "ttgo", "lilygo", "lora"],
+        "ports": [80, 8080],
+        "services": ["http"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "sensor",
+      "indicators": {
+        "vendor": ["Shelly", "Tasmota", "Tuya", "Xiaomi", "Aqara"],
+        "hostname_patterns": ["shelly", "tasmota", "sensor", "temp", "motion"],
+        "ports": [80, 1883, 8883],
+        "services": ["http", "mqtt"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "smart_plug",
+      "indicators": {
+        "vendor": ["TP-Link", "Wemo", "Kasa", "Tuya", "Shelly"],
+        "hostname_patterns": ["plug", "switch", "outlet", "kasa", "wemo"],
+        "ports": [9999, 80, 443],
+        "services": ["http"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "thermostat",
+      "indicators": {
+        "vendor": ["Nest", "Ecobee", "Honeywell", "Emerson"],
+        "hostname_patterns": ["nest", "ecobee", "thermostat"],
+        "ports": [80, 443, 5353],
+        "services": ["http", "https"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "doorbell",
+      "indicators": {
+        "vendor": ["Ring", "Nest", "Arlo", "Eufy"],
+        "hostname_patterns": ["doorbell", "ring"],
+        "ports": [80, 443, 554],
+        "services": ["http", "rtsp"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "vacuum",
+      "indicators": {
+        "vendor": ["iRobot", "Roborock", "Xiaomi", "Eufy"],
+        "hostname_patterns": ["roomba", "roborock", "vacuum"],
+        "ports": [80, 443, 8080],
+        "services": ["http"]
+      }
+    },
+    {
+      "type": "iot",
+      "category": "hub",
+      "indicators": {
+        "vendor": ["Samsung", "Hubitat", "Home Assistant", "Zigbee"],
+        "hostname_patterns": ["hub", "smartthings", "hubitat", "homeassistant"],
+        "ports": [8123, 39500, 80, 443],
+        "services": ["http", "https"]
+      }
+    },
+    {
+      "type": "mobile",
+      "os": "ios",
+      "vendor_inferred": "Apple",
+      "description": "Apple device with randomized MAC",
+      "indicators": {
+        "locally_administered_mac": true,
+        "dhcp_hostname_patterns": ["iPhone", "iPad", "iPod"],
+        "dhcp_fingerprint_patterns": ["1,121,3,6,15,108,114,119,252", "1,3,6,15,119,252"],
+        "ports": [62078, 49152]
+      },
+      "confidence": 0.90
+    },
+    {
+      "type": "computer",
+      "os": "macos",
+      "vendor_inferred": "Apple",
+      "description": "Apple Mac with randomized MAC",
+      "indicators": {
+        "locally_administered_mac": true,
+        "dhcp_hostname_patterns": ["MacBook", "iMac", "Mac-", "Macmini"],
+        "ports": [88, 548, 5000, 7000, 49152]
+      },
+      "confidence": 0.85
+    }
+  ]
+}
+

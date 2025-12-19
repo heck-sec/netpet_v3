@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunar Dropdown Test</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0a0e1a;
+      color: #e2e8f0;
+      font-family: 'Courier New', monospace;
+      min-height: 100vh;
+    }
+    
+    .test-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      margin: 0;
+      color: #00f5ff;
+      font-size: 24px;
+    }
+    
+    .info-box {
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid rgba(51, 65, 85, 0.3);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    
+    .info-box h2 {
+      color: #ff00ff;
+      margin-top: 0;
+      font-size: 18px;
+    }
+    
+    .info-box pre {
+      background: rgba(10, 14, 26, 0.8);
+      padding: 10px;
+      border-radius: 4px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #00ff9f;
+    }
+    
+    .status {
+      padding: 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    
+    .status.success {
+      background: rgba(0, 255, 159, 0.1);
+      border: 1px solid rgba(0, 255, 159, 0.3);
+      color: #00ff9f;
+    }
+    
+    .status.error {
+      background: rgba(255, 0, 85, 0.1);
+      border: 1px solid rgba(255, 0, 85, 0.3);
+      color: #ff0055;
+    }
+    
+    button {
+      padding: 10px 20px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      color: #00f5ff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    
+    button:hover {
+      background: rgba(0, 245, 255, 0.2);
+      border-color: rgba(0, 245, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <div class="header">
+      <div>
+        <h1>🌙 Lunar Dropdown Test</h1>
+        <p style="margin: 5px 0 0 0; color: #94a3b8;">Testing HeckSec 2.0 Lunar Components</p>
+      </div>
+      <div id="lunarDropdownContainer"></div>
+    </div>
+    
+    <div class="info-box">
+      <h2>📊 Component Status</h2>
+      <div id="statusContainer"></div>
+      <button onclick="runTests()">🔄 Run Tests</button>
+    </div>
+    
+    <div class="info-box">
+      <h2>🌙 Current Lunar Data</h2>
+      <div id="lunarDataContainer"></div>
+    </div>
+    
+    <div class="info-box">
+      <h2>🪐 Planetary Hour Data</h2>
+      <div id="planetaryDataContainer"></div>
+    </div>
+    
+    <div class="info-box">
+      <h2>♈ Zodiac & Planetary Positions</h2>
+      <div id="zodiacDataContainer"></div>
+    </div>
+    
+    <div class="info-box">
+      <h2>📝 Console Logs</h2>
+      <pre id="consoleOutput"></pre>
+    </div>
+  </div>
+  
+  <script type="module">
+    import { 
+      getMoonPhase, 
+      getUpcomingMoonPhases,
+      getPlanetaryHour,
+      fetchPlanetaryHourAPI,
+      getCurrentZodiacSign,
+      getPlanetaryPositions,
+      PLANET_COLORS,
+      ZODIAC_COLORS
+    } from './utils/lunar-utils.js';
+    import { initLunarDropdown } from './components/lunar-dropdown.js';
+    
+    // Capture console logs
+    const originalLog = console.log;
+    const originalError = console.error;
+    const originalWarn = console.warn;
+    const logs = [];
+    
+    function captureLog(type, ...args) {
+      logs.push(`[${type}] ${args.join(' ')}`);
+      updateConsoleOutput();
+    }
+    
+    console.log = (...args) => {
+      originalLog(...args);
+      captureLog('LOG', ...args);
+    };
+    
+    console.error = (...args) => {
+      originalError(...args);
+      captureLog('ERROR', ...args);
+    };
+    
+    console.warn = (...args) => {
+      originalWarn(...args);
+      captureLog('WARN', ...args);
+    };
+    
+    function updateConsoleOutput() {
+      const output = document.getElementById('consoleOutput');
+      output.textContent = logs.slice(-20).join('\n');
+      output.scrollTop = output.scrollHeight;
+    }
+    
+    // Initialize lunar dropdown
+    let lunarDropdown;
+    window.addEventListener('DOMContentLoaded', () => {
+      console.log('[Test] Initializing lunar dropdown...');
+      lunarDropdown = initLunarDropdown('lunarDropdownContainer');
+      console.log('[Test] Lunar dropdown initialized');
+      
+      // Run initial tests
+      setTimeout(() => runTests(), 1000);
+    });
+    
+    // Test functions
+    window.runTests = async function() {
+      const statusContainer = document.getElementById('statusContainer');
+      statusContainer.innerHTML = '<p style="color: #94a3b8;">Running tests...</p>';
+      
+      const results = [];
+      
+      // Test 1: Moon Phase
+      try {
+        const moonPhase = getMoonPhase();
+        results.push({
+          name: 'getMoonPhase()',
+          success: true,
+          data: moonPhase
+        });
+        displayLunarData(moonPhase);
+      } catch (err) {
+        results.push({
+          name: 'getMoonPhase()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Test 2: Planetary Hour (calculated)
+      try {
+        const planetaryHour = getPlanetaryHour();
+        results.push({
+          name: 'getPlanetaryHour()',
+          success: true,
+          data: planetaryHour
+        });
+        displayPlanetaryData(planetaryHour, null);
+      } catch (err) {
+        results.push({
+          name: 'getPlanetaryHour()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Test 3: Planetary Hour (API)
+      try {
+        const apiHour = await fetchPlanetaryHourAPI(29.7601, -95.3701);
+        results.push({
+          name: 'fetchPlanetaryHourAPI()',
+          success: apiHour !== null,
+          data: apiHour
+        });
+        displayPlanetaryData(getPlanetaryHour(), apiHour);
+      } catch (err) {
+        results.push({
+          name: 'fetchPlanetaryHourAPI()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Test 4: Zodiac Sign
+      try {
+        const zodiacSign = getCurrentZodiacSign();
+        results.push({
+          name: 'getCurrentZodiacSign()',
+          success: true,
+          data: zodiacSign
+        });
+      } catch (err) {
+        results.push({
+          name: 'getCurrentZodiacSign()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Test 5: Planetary Positions
+      try {
+        const positions = getPlanetaryPositions();
+        results.push({
+          name: 'getPlanetaryPositions()',
+          success: true,
+          data: positions
+        });
+        displayZodiacData(getCurrentZodiacSign(), positions);
+      } catch (err) {
+        results.push({
+          name: 'getPlanetaryPositions()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Test 6: Upcoming Moon Phases
+      try {
+        const upcomingPhases = getUpcomingMoonPhases();
+        results.push({
+          name: 'getUpcomingMoonPhases()',
+          success: true,
+          data: `${upcomingPhases.length} phases`
+        });
+      } catch (err) {
+        results.push({
+          name: 'getUpcomingMoonPhases()',
+          success: false,
+          error: err.message
+        });
+      }
+      
+      // Display results
+      statusContainer.innerHTML = results.map(result => `
+        <div class="status ${result.success ? 'success' : 'error'}">
+          <strong>${result.success ? '✓' : '✗'} ${result.name}</strong>
+          ${result.success ? 
+            `<div style="margin-top: 5px; font-size: 12px;">${typeof result.data === 'object' ? JSON.stringify(result.data, null, 2) : result.data}</div>` :
+            `<div style="margin-top: 5px; font-size: 12px;">Error: ${result.error}</div>`
+          }
+        </div>
+      `).join('');
+    };
+    
+    function displayLunarData(moonPhase) {
+      const container = document.getElementById('lunarDataContainer');
+      container.innerHTML = `
+        <p><strong>Phase:</strong> ${moonPhase.name}</p>
+        <p><strong>Illumination:</strong> ${moonPhase.percentage}%</p>
+        <p><strong>Phase Value:</strong> ${moonPhase.phase.toFixed(4)}</p>
+      `;
+    }
+    
+    function displayPlanetaryData(calculated, api) {
+      const container = document.getElementById('planetaryDataContainer');
+      container.innerHTML = `
+        <h3 style="color: #00f5ff; font-size: 14px; margin-bottom: 10px;">Calculated (Chaldean Order)</h3>
+        <p><strong>Planet:</strong> ${calculated.symbol} ${calculated.planet}</p>
+        <p><strong>Color:</strong> <span style="color: ${calculated.color};">●</span> ${calculated.color}</p>
+        <p><strong>Time:</strong> ${calculated.startTime.toLocaleTimeString()} - ${calculated.endTime.toLocaleTimeString()}</p>
+        
+        ${api ? `
+          <h3 style="color: #ff00ff; font-size: 14px; margin: 15px 0 10px 0;">API Data</h3>
+          <p><strong>Planet:</strong> ${api.symbol} ${api.planet}</p>
+          <p><strong>Color:</strong> <span style="color: ${api.color};">●</span> ${api.color}</p>
+          <p><strong>Time:</strong> ${api.startTime.toLocaleTimeString()} - ${api.endTime.toLocaleTimeString()}</p>
+        ` : '<p style="color: #ff0055; margin-top: 15px;">API data not available</p>'}
+      `;
+    }
+    
+    function displayZodiacData(zodiacSign, positions) {
+      const container = document.getElementById('zodiacDataContainer');
+      const zodiacColor = ZODIAC_COLORS[zodiacSign] || '#00f5ff';
+      
+      container.innerHTML = `
+        <p><strong>Current Sign:</strong> <span style="color: ${zodiacColor};">${zodiacSign}</span></p>
+        <h3 style="color: #00ff00; font-size: 14px; margin: 15px 0 10px 0;">Planetary Positions</h3>
+        ${positions.map(planet => `
+          <p>
+            <span style="color: ${planet.color};">${planet.symbol}</span>
+            <strong>${planet.planet}:</strong> ${planet.degree}° ${planet.sign}
+          </p>
+        `).join('')}
+      `;
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,179 @@
+{
+  "rules": [
+    {
+      "rule_name": "Apple MacBook Detection",
+      "pattern": {
+        "vendor_contains": "Apple",
+        "hostname_pattern": ".*[Mm]ac[Bb]ook.*"
+      },
+      "classification": {
+        "device_type": "laptop",
+        "ownership": "personal"
+      },
+      "confidence": 0.9,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Apple iMac Detection",
+      "pattern": {
+        "vendor_contains": "Apple",
+        "hostname_pattern": ".*[Ii][Mm]ac.*"
+      },
+      "classification": {
+        "device_type": "desktop",
+        "ownership": "personal"
+      },
+      "confidence": 0.9,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Apple iPhone Detection",
+      "pattern": {
+        "vendor_contains": "Apple",
+        "hostname_pattern": ".*[Ii][Pp]hone.*"
+      },
+      "classification": {
+        "device_type": "mobile",
+        "ownership": "personal"
+      },
+      "confidence": 0.95,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Apple iPad Detection",
+      "pattern": {
+        "vendor_contains": "Apple",
+        "hostname_pattern": ".*[Ii][Pp]ad.*"
+      },
+      "classification": {
+        "device_type": "tablet",
+        "ownership": "personal"
+      },
+      "confidence": 0.95,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Espressif IoT Detection",
+      "pattern": {
+        "vendor_contains": "Espressif"
+      },
+      "classification": {
+        "device_type": "iot"
+      },
+      "confidence": 0.8,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Raspberry Pi Detection",
+      "pattern": {
+        "vendor_contains": "Raspberry"
+      },
+      "classification": {
+        "device_type": "iot",
+        "purpose": "development"
+      },
+      "confidence": 0.75,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Gateway IP Detection (.254)",
+      "pattern": {
+        "ip_pattern": ".*\\.254$"
+      },
+      "classification": {
+        "device_type": "network",
+        "ownership": "personal",
+        "purpose": "gateway"
+      },
+      "confidence": 0.7,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Gateway IP Detection (.1)",
+      "pattern": {
+        "ip_pattern": ".*\\.1$"
+      },
+      "classification": {
+        "device_type": "network",
+        "ownership": "personal",
+        "purpose": "gateway"
+      },
+      "confidence": 0.65,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Humax Router Detection",
+      "pattern": {
+        "vendor_contains": "Humax"
+      },
+      "classification": {
+        "device_type": "network",
+        "ownership": "personal",
+        "purpose": "router"
+      },
+      "confidence": 0.85,
+      "source": "seed"
+    },
+    {
+      "rule_name": "AzureWave Gaming Console",
+      "pattern": {
+        "vendor_contains": "AzureWave"
+      },
+      "classification": {
+        "device_type": "gaming",
+        "purpose": "console"
+      },
+      "confidence": 0.75,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Heltec IoT Device",
+      "pattern": {
+        "hostname_pattern": ".*[Hh]eltec.*"
+      },
+      "classification": {
+        "device_type": "iot",
+        "purpose": "netpet"
+      },
+      "confidence": 0.8,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Docker Container Detection",
+      "pattern": {
+        "hostname_pattern": ".*docker.*"
+      },
+      "classification": {
+        "device_type": "virtual",
+        "purpose": "container"
+      },
+      "confidence": 0.9,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Le Potato Detection",
+      "pattern": {
+        "hostname_pattern": ".*potato.*"
+      },
+      "classification": {
+        "device_type": "computer",
+        "purpose": "netpet"
+      },
+      "confidence": 0.85,
+      "source": "seed"
+    },
+    {
+      "rule_name": "Pi Zero Detection",
+      "pattern": {
+        "hostname_pattern": ".*pizero.*"
+      },
+      "classification": {
+        "device_type": "iot",
+        "purpose": "netpet"
+      },
+      "confidence": 0.85,
+      "source": "seed"
+    }
+  ]
+}
+

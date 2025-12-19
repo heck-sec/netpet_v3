@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""
+NetPet Multi-Candidate Device Classifier
+Returns ALL possible device types with confidence scores
+Learns from user corrections over time
+"""
+
+import sqlite3
+import json
+import re
+from typing import Dict, Optional, Tuple, List
+from datetime import datetime
+
+class DeviceClassifier:
+    """
+    Multi-candidate device classification with learning
+    Returns ranked list of ALL possibilities, not just best guess
+    """
+
+    def __init__(self, db_path: str = "/opt/netpet/db/grimoire.db"):
+        self.db_path = db_path
+
+    def classify_multi(self, mac: str, vendor: str = None, hostname: str = None,
+                      ip: str = None, open_ports: List[int] = None) -> List[Dict]:
+        """
+        Classify device and return ALL possibilities with confidence scores
+
+        Returns:
+            [
+                {'type': 'mobile', 'confidence': 0.85, 'signals': ['vendor', 'hostname']},
+                {'type': 'iot', 'confidence': 0.45, 'signals': ['vendor']},
+                ...
+            ]
+        """
+        candidates = self._get_all_candidates(mac, vendor, hostname, ip, open_ports)
+
+        # Sort by confidence (highest first)
+        candidates.sort(key=lambda x: x['confidence'], reverse=True)
+
+        return candidates
+
+    def auto_classify_device(self, device: Dict) -> Tuple[Optional[Dict], float, str]:
+        """
+        Automatically classify a device (legacy single-result method)
+
+        Args:
+            device: Device data
+
+        Returns:
+            (classification, confidence, reasoning)
+        """
+        # Try DNS-based classification first (for randomized MACs)
+        dns_classification = self._classify_by_dns(device.get('mac'))
+        if dns_classification:
+            return dns_classification
+
+        # Get multi-candidate results
+        candidates = self.classify_multi(
+            mac=device.get('mac'),
+            vendor=device.get('vendor'),
+            hostname=device.get('hostname'),
+            ip=device.get('ip')
+        )
+
+        if candidates:
+            best = candidates[0]
+            return (
+                {'type': best['type']},
+                best['confidence'],
+                f"Matched signals: {', '.join(best['signals'])}"
+            )
+
+        return None, 0.0, "No classification patterns matched"
+
+    def _classify_by_dns(self, mac: str) -> Optional[Tuple[Dict, float, str]]:
+        """
+        Classify device by DNS query patterns
+        Useful for devices with randomized MACs (iOS/Android privacy)
+        """
+        if not mac:
+            return None
+
+        try:
+            conn = sqlite3.connect(self.db_path)
+            cursor = conn.cursor()
+
+            # Get device ID
+            cursor.execute("SELECT id FROM devices WHERE mac = ?", (mac,))
+            device = cursor.fetchone()
+            if not device:
+                conn.close()
+                return None
+
+            device_id = device[0]
+
+            # Get top DNS domains
+            cursor.execute("""
+                SELECT domain, COUNT(*) as count
+                FROM dns_queries
+                WHERE device_id = ?
+                GROUP BY domain
+                ORDER BY count DESC
+                LIMIT 20
+            """, (device_id,))
+
+            domains = [row[0] for row in cursor.fetchall()]
+            conn.close()
+
+            if not domains:
+                return None
+
+            # DNS pattern matching
+            domains_str = ' '.join(domains).lower()
+
+            # Apple device patterns
+            apple_patterns = ['apple.com', 'icloud.com', 'apple-dns.net', 'mzstatic.com', 'itunes.com']
+            if any(p in domains_str for p in apple_patterns):
+                return ({'type': 'mobile'}, 0.85, "DNS pattern: Apple device")
+
+            # Android patterns
+            android_patterns = ['google.com', 'android.com', 'gstatic.com', 'googleapis.com']
+            if any(p in domains_str for p in android_patterns):
+                return ({'type': 'mobile'}, 0.80, "DNS pattern: Android device")
+
+            # IoT patterns
+            iot_patterns = ['mqtt', 'iot.', 'smartthings', 'nest.com']
+            if any(p in domains_str for p in iot_patterns):
+                return ({'type': 'iot'}, 0.75, "DNS pattern: IoT device")
+
+        except Exception as e:
+            print(f"DNS classification error: {e}")
+
+        return None
+    
+    def _apply_rules(self, device: Dict) -> Optional[Tuple[Dict, float, str]]:
+        """Apply classification rules from database"""
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        
+        try:
+            cursor.execute("""
+                SELECT * FROM classification_rules
+                WHERE enabled = 1
+                ORDER BY confidence DESC
+            """)
+            
+            rules = cursor.fetchall()
+            
+            for rule in rules:
+                pattern = json.loads(rule['pattern'])
+                
+                # Check if device matches pattern
+                if self._matches_pattern(device, pattern):
+                    classification = json.loads(rule['classification'])
+                    confidence = rule['confidence']
+                    reasoning = f"Matched rule: {rule['rule_name']}"
+                    
+                    return classification, confidence, reasoning
+        
+        finally:
+            conn.close()
+        
+        return None
+    
+    def _matches_pattern(self, device: Dict, pattern: Dict) -> bool:
+        """Check if device matches a pattern"""
+        # Vendor match
+        if 'vendor_contains' in pattern:
+            vendor = (device.get('vendor') or '').lower()
+            if pattern['vendor_contains'].lower() not in vendor:
+                return False
+        
+        # Hostname pattern
+        if 'hostname_pattern' in pattern:
+            hostname = device.get('hostname', '')
+            if not re.search(pattern['hostname_pattern'], hostname, re.IGNORECASE):
+                return False
+        
+        # IP pattern
+        if 'ip_pattern' in pattern:
+            ip = device.get('ip', '')
+            if not re.match(pattern['ip_pattern'], ip):
+                return False
+        
+        return True
+    
+    def _heuristic_classify(self, device: Dict) -> Optional[Tuple[Dict, float, str]]:
+        """Classify using heuristics"""
+        vendor = (device.get('vendor') or '').lower()
+        hostname = (device.get('hostname') or '').lower()
+        ip = device.get('ip', '')
+        
+        # Virtual/Container detection
+        if self._is_virtual(vendor, hostname):
+            return {'device_type': 'virtual'}, 0.8, "Virtual machine detected"
+
+        # Network device detection (home routers, switches, APs)
+        if self._is_network(vendor, hostname, ip):
+            return {'device_type': 'network', 'ownership': 'personal'}, 0.7, "Network device detected"
+
+        # Public infrastructure detection (Flock cameras, traffic lights, etc.)
+        if self._is_infrastructure(vendor, hostname):
+            return {'device_type': 'infrastructure', 'ownership': 'public'}, 0.7, "Public infrastructure detected"
+        
+        # Mobile detection
+        if self._is_mobile(vendor, hostname):
+            return {'device_type': 'mobile'}, 0.7, "Mobile device detected"
+        
+        # Computer detection
+        if self._is_computer(vendor, hostname):
+            return {'device_type': 'computer'}, 0.7, "Computer detected"
+        
+        # IoT detection
+        if self._is_iot(vendor, hostname):
+            return {'device_type': 'iot'}, 0.6, "IoT device detected"
+        
+        # Gaming detection
+        if self._is_gaming(vendor, hostname):
+            return {'device_type': 'gaming'}, 0.7, "Gaming device detected"
+        
+        return None
+    
+    def _is_virtual(self, vendor: str, hostname: str) -> bool:
+        """Detect virtual machines and containers"""
+        virtual_keywords = ['docker', 'vm', 'virtual', 'qemu', 'vmware', 'virtualbox', 'kvm']
+        return any(kw in vendor or kw in hostname for kw in virtual_keywords)
+    
+    def _is_network(self, vendor: str, hostname: str, ip: str) -> bool:
+        """Detect network devices (YOUR home routers, switches, APs) - NOT public infrastructure"""
+        network_vendors = ['cisco', 'netgear', 'tp-link', 'ubiquiti', 'mikrotik', 'humax', 'arris', 'linksys', 'asus']
+        network_keywords = ['router', 'gateway', 'switch', 'ap', 'access-point']
+        gateway_ips = ['.1', '.254']
+
+        if any(v in vendor for v in network_vendors):
+            return True
+        if any(kw in hostname for kw in network_keywords):
+            return True
+        if any(ip.endswith(gw) for gw in gateway_ips):
+            return True
+
+        return False
+
+    def _is_infrastructure(self, vendor: str, hostname: str) -> bool:
+        """Detect PUBLIC infrastructure (Flock cameras, traffic lights, public WiFi) - NOT home routers!"""
+        infrastructure_vendors = ['flock', 'axis', 'hikvision', 'dahua', 'pelco', 'bosch']
+        infrastructure_keywords = ['flock', 'traffic', 'public-wifi', 'city-cam', 'street-light']
+
+        if any(v in vendor for v in infrastructure_vendors):
+            return True
+        if any(kw in hostname for kw in infrastructure_keywords):
+            return True
+
+        return False
+    
+    def _is_mobile(self, vendor: str, hostname: str) -> bool:
+        """Detect phones and tablets"""
+        mobile_vendors = ['apple', 'samsung', 'google', 'oneplus', 'xiaomi', 'huawei']
+        mobile_keywords = ['iphone', 'ipad', 'android', 'phone', 'tablet', 'mobile']
+        
+        if any(v in vendor for v in mobile_vendors) and any(kw in hostname for kw in mobile_keywords):
+            return True
+        
+        return False
+    
+    def _is_computer(self, vendor: str, hostname: str) -> bool:
+        """Detect laptops and desktops"""
+        computer_keywords = ['macbook', 'imac', 'mac-mini', 'laptop', 'desktop', 'pc', 'workstation']
+
+    def _get_all_candidates(self, mac: str, vendor: str = None, hostname: str = None,
+                           ip: str = None, open_ports: List[int] = None) -> List[Dict]:
+        """
+        Get ALL possible device type candidates with confidence scores
+        """
+        patterns = {
+            'mobile': {
+                'vendors': ['Apple', 'Samsung', 'Google', 'OnePlus', 'Xiaomi'],
+                'hostname': [r'iphone', r'ipad', r'android', r'galaxy', r'pixel'],
+                'base': 0.3
+            },
+            'laptop': {
+                'vendors': ['Apple', 'Dell', 'HP', 'Lenovo', 'Asus'],
+                'hostname': [r'macbook', r'laptop', r'notebook', r'thinkpad'],
+                'base': 0.3
+            },
+            'iot': {
+                'vendors': ['Espressif', 'Raspberry Pi', 'Arduino', 'Texas Instruments'],
+                'hostname': [r'esp', r'heltec', r'sensor', r'mqtt'],
+                'base': 0.4
+            },
+            'gaming': {
+                'vendors': ['Sony', 'Microsoft', 'Nintendo', 'AzureWave'],
+                'hostname': [r'playstation', r'ps[345]', r'xbox'],
+                'base': 0.5
+            },
+            'camera': {
+                'vendors': ['Hikvision', 'Ring', 'Nest', 'Wyze'],
+                'hostname': [r'camera', r'cam-', r'ipcam'],
+                'base': 0.5
+            },
+            'network': {
+                'vendors': ['Cisco', 'Netgear', 'TP-Link', 'Ubiquiti', 'Humax'],
+                'hostname': [r'router', r'switch', r'ap-', r'gateway'],
+                'base': 0.4
+            },
+            'netpet': {
+                'vendors': ['Raspberry Pi Trading'],  # REMOVED 'Unknown' - too broad!
+                'hostname': [r'lepotato', r'pi-?zero', r'netpet', r'scout'],
+                'base': 0.6
+            }
+        }
+
+        candidates = []
+        vendor_lower = vendor.lower() if vendor else ''
+        hostname_lower = hostname.lower() if hostname else ''
+
+        for device_type, pattern in patterns.items():
+            confidence = pattern['base']
+            signals = []
+
+            # Vendor match
+            if vendor:
+                for v in pattern['vendors']:
+                    if v.lower() in vendor_lower:
+                        confidence += 0.3
+                        signals.append('vendor')
+                        break
+
+            # Hostname match
+            if hostname and hostname != 'unknown':
+                for h in pattern['hostname']:
+                    if re.search(h, hostname_lower):
+                        confidence += 0.4
+                        signals.append('hostname')
+                        break
+
+            # Gateway IP (router detection)
+            if ip and device_type == 'network':
+                if ip.endswith('.1') or ip.endswith('.254'):
+                    confidence += 0.3
+                    signals.append('gateway_ip')
+
+            # Only include if we have evidence
+            if signals:
+                candidates.append({
+                    'type': device_type,
+                    'confidence': min(confidence, 1.0),
+                    'signals': signals
+                })
+
+        return candidates
+        return any(kw in hostname for kw in computer_keywords)
+    
+    def _is_iot(self, vendor: str, hostname: str) -> bool:
+        """Detect IoT devices"""
+        iot_vendors = ['espressif', 'raspberry', 'arduino', 'heltec', 'lilygo']
+        iot_keywords = ['esp32', 'esp8266', 'sensor', 'camera', 'smart', 'iot']
+        
+        if any(v in vendor for v in iot_vendors):
+            return True
+        if any(kw in hostname for kw in iot_keywords):
+            return True
+        
+        return False
+    
+    def _is_gaming(self, vendor: str, hostname: str) -> bool:
+        """Detect gaming consoles"""
+        gaming_vendors = ['sony', 'microsoft', 'nintendo', 'azurewave']
+        gaming_keywords = ['playstation', 'xbox', 'nintendo', 'ps5', 'ps4', 'switch']
+        
+        if any(v in vendor for v in gaming_vendors):
+            return True
+        if any(kw in hostname for kw in gaming_keywords):
+            return True
+        
+        return False
+

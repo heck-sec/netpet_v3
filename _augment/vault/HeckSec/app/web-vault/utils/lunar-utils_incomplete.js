@@ -1,0 +1,180 @@
+// Lunar and planetary calculation utilities
+// Converted from TypeScript for HeckSec 2.0
+
+// Planetary colors
+export const PLANET_COLORS = {
+  Sun: "#ffd700",
+  Moon: "#c0c0ff",
+  Mercury: "#ff6b35",
+  Venus: "#ff00ff",
+  Mars: "#ff3333",
+  Jupiter: "#9d4edd",
+  Saturn: "#4361ee",
+  Uranus: "#00f5ff",
+  Neptune: "#00ffaa",
+  Pluto: "#7209b7",
+};
+
+// Zodiac colors
+export const ZODIAC_COLORS = {
+  Aries: "#ff4757",
+  Taurus: "#26de81",
+  Gemini: "#fed330",
+  Cancer: "#45aaf2",
+  Leo: "#ffa502",
+  Virgo: "#7bed9f",
+  Libra: "#ff6b81",
+  Scorpio: "#ee5a6f",
+  Sagittarius: "#a29bfe",
+  Capricorn: "#4bcffa",
+  Aquarius: "#00d2d3",
+  Pisces: "#c7b8ea",
+};
+
+const PLANET_SYMBOLS = {
+  Sun: "☉",
+  Moon: "☾",
+  Mars: "♂",
+  Mercury: "☿",
+  Jupiter: "♃",
+  Venus: "♀",
+  Saturn: "♄",
+  Uranus: "♅",
+  Neptune: "♆",
+  Pluto: "♇",
+};
+
+// Calculate current moon phase
+export function getMoonPhase() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+
+  // Calculate Julian date
+  const a = Math.floor((14 - month) / 12);
+  const y = year + 4800 - a;
+  const m = month + 12 * a - 3;
+  const jd =
+    day +
+    Math.floor((153 * m + 2) / 5) +
+    365 * y +
+    Math.floor(y / 4) -
+    Math.floor(y / 100) +
+    Math.floor(y / 400) -
+    32045;
+
+  // Calculate moon phase (0 = new moon, 0.5 = full moon, 1 = new moon)
+  const phase = ((jd - 2451550.1) / 29.530588853) % 1;
+  const illumination = (1 - Math.cos(phase * 2 * Math.PI)) / 2;
+
+  // Determine phase name
+  let name = "";
+  if (phase < 0.0625 || phase >= 0.9375) name = "New Moon";
+  else if (phase < 0.1875) name = "Waxing Crescent";
+  else if (phase < 0.3125) name = "First Quarter";
+  else if (phase < 0.4375) name = "Waxing Gibbous";
+  else if (phase < 0.5625) name = "Full Moon";
+  else if (phase < 0.6875) name = "Waning Gibbous";
+  else if (phase < 0.8125) name = "Last Quarter";
+  else name = "Waning Crescent";
+
+  return {
+    name,
+    percentage: Math.round(illumination * 100),
+    illumination,
+    phase,
+  };
+}
+
+// Get planetary hour (simplified Chaldean order)
+export function getPlanetaryHour() {
+  const now = new Date();
+  const hour = now.getUTCHours();
+  const dayOfWeek = now.getUTCDay();
+  
+  // Traditional Chaldean order
+  const chaldeanOrder = ["Saturn", "Jupiter", "Mars", "Sun", "Venus", "Mercury", "Moon"];
+  
+  // Each day starts with its ruler
+  const dayRulers = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
+  const dayRuler = dayRulers[dayOfWeek];
+  
+  // Find starting position in Chaldean order
+  const dayStart = chaldeanOrder.indexOf(dayRuler);
+  
+  // Calculate which planetary hour we're in (0-23)
+  const planetIndex = (dayStart + hour) % 7;
+  const planet = chaldeanOrder[planetIndex];
+  
+  const startTime = new Date(now);
+  startTime.setUTCMinutes(0, 0, 0);
+  
+  const endTime = new Date(startTime);
+  endTime.setUTCHours(endTime.getUTCHours() + 1);
+  
+  return {
+    planet,
+    symbol: PLANET_SYMBOLS[planet],
+    color: PLANET_COLORS[planet],
+    startTime,
+    endTime,
+  };
+}
+
+// Get current zodiac sign (simplified - based on date)
+export function getCurrentZodiacSign() {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+
+  if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return "Aries";
+  if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return "Taurus";
+  if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return "Gemini";
+  if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return "Cancer";
+  if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return "Leo";
+  if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return "Virgo";
+  if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return "Libra";
+  if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return "Scorpio";
+  if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return "Sagittarius";
+  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return "Capricorn";
+  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return "Aquarius";
+  return "Pisces";
+}
+
+// Get full lunar context for vault metadata
+export function getLunarContext() {
+  const moonPhase = getMoonPhase();
+  const planetaryHour = getPlanetaryHour();
+  const zodiacSign = getCurrentZodiacSign();
+  
+  return {
+    moonPhase: moonPhase.name,
+    moonIllumination: moonPhase.percentage,
+    planetaryHour: planetaryHour.planet,
+    planetarySymbol: planetaryHour.symbol,
+    zodiacSign,
+    timestamp: new Date().toISOString(),
+  };
+}
+
+// Format lunar context for display
+export function formatLunarBanner() {
+  const context = getLunarContext();
+  const hour = getPlanetaryHour();
+  
+  return `${context.moonPhase} ${context.moonIllumination}% ☾ | ${hour.symbol} ${context.planetaryHour} Hour | ${context.zodiacSign}`;
+}
+
+// Get color for current planetary hour
+export function getCurrentPlanetaryColor() {
+  const hour = getPlanetaryHour();
+  return hour.color;
+}
+
+// Get color for current zodiac sign
+export function getCurrentZodiacColor() {
+  const sign = getCurrentZodiacSign();
+  return ZODIAC_COLORS[sign];
+}
+

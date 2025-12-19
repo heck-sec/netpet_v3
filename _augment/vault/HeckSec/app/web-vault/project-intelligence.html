@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Intelligence - HeckSec v3.7</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <style>
+    :root {
+      --color-bg-primary: #0a0e27;
+      --color-bg-secondary: #0f1429;
+      --color-bg-tertiary: #1a1f3a;
+      --color-accent: #00ff9f;
+      --color-text-primary: #e0e0e0;
+      --color-text-secondary: #a0a0a0;
+      --color-border: #2a2f4a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+    }
+
+    .header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg-secondary);
+    }
+
+    .header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--color-accent) 0%, #00cc7f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+      font-size: 1.125rem;
+    }
+
+    .search-bar {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .search-container {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      background: var(--color-bg-secondary);
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      color: var(--color-text-primary);
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(0, 255, 159, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.25rem;
+      color: var(--color-text-secondary);
+    }
+
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 0.5rem;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      max-height: 400px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+
+    .search-results.show {
+      display: block;
+    }
+
+    .search-result {
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-result:last-child {
+      border-bottom: none;
+    }
+
+    .search-result:hover {
+      background: var(--color-bg-tertiary);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-icon {
+      font-size: 1.5rem;
+    }
+
+    .result-type {
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .result-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.75rem;
+      background: rgba(0, 255, 159, 0.1);
+      border: 1px solid var(--color-accent);
+      border-radius: 12px;
+      font-size: 0.7rem;
+      color: var(--color-accent);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .dashboard-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 2rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .dashboard-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 255, 159, 0.15);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.5rem;
+      color: var(--color-text-primary);
+    }
+
+    .card-description {
+      margin: 0;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    .card-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat {
+      flex: 1;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .quick-actions {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+    }
+
+    .quick-actions h2 {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.25rem;
+      color: var(--color-text-primary);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .action-btn {
+      padding: 1rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      color: var(--color-text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: var(--color-border);
+      border-color: var(--color-accent);
+      transform: translateX(4px);
+    }
+
+    .action-icon {
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🧠 Project Intelligence</h1>
+    <p>Unified dashboard for schemas, context, vault, and project management</p>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        class="search-input" 
+        id="global-search" 
+        placeholder="Search everything by tags... (e.g., 'lumino-api', 'production', 'auth')"
+      >
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="dashboard-grid">
+      <!-- Schemas Card -->
+      <a href="./mermaid-viewer.html" class="dashboard-card">
+        <div class="card-icon">📊</div>
+        <h2 class="card-title">Database Schemas</h2>
+        <p class="card-description">
+          Visualize and manage database schemas with Mermaid diagrams. 
+          Paste Supabase JSON or PostgreSQL schemas for instant visualization.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="schemas-count">0</div>
+            <div class="stat-label">Schemas</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="tables-count">0</div>
+            <div class="stat-label">Tables</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Context Map Card -->
+      <a href="./context-map.html" class="dashboard-card">
+        <div class="card-icon">🗺️</div>
+        <h2 class="card-title">Context Map</h2>
+        <p class="card-description">
+          View project context, human and AI summaries, and linked entities. 
+          Track project relationships and dependencies.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="projects-count">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="contexts-count">0</div>
+            <div class="stat-label">Contexts</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Vault Card -->
+      <a href="./index.html" class="dashboard-card">
+        <div class="card-icon">🔐</div>
+        <h2 class="card-title">Secure Vault</h2>
+        <p class="card-description">
+          Access encrypted passwords, API keys, TOTP codes, files, and more. 
+          AES-GCM-256 encryption with PBKDF2 key derivation.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="entries-count">0</div>
+            <div class="stat-label">Entries</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="files-count">0</div>
+            <div class="stat-label">Files</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Kanban Boards Card -->
+      <a href="./kanban.html" class="dashboard-card">
+        <div class="card-icon">📋</div>
+        <h2 class="card-title">Kanban Boards</h2>
+        <p class="card-description">
+          Manage tasks with standalone Kanban boards or sync with Linear and GitHub. 
+          Drag-and-drop cards with WIP limits.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="boards-count">0</div>
+            <div class="stat-label">Boards</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="cards-count">0</div>
+            <div class="stat-label">Cards</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Linear Integration Card -->
+      <a href="./linear.html" class="dashboard-card">
+        <div class="card-icon">🎯</div>
+        <h2 class="card-title">Linear Projects</h2>
+        <p class="card-description">
+          Sync Linear issues and visualize them in Kanban boards. 
+          Track sprints, cycles, and team velocity.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="linear-projects-count">0</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="linear-issues-count">0</div>
+            <div class="stat-label">Issues</div>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Integration Card -->
+      <a href="./github.html" class="dashboard-card">
+        <div class="card-icon">🐙</div>
+        <h2 class="card-title">GitHub Projects</h2>
+        <p class="card-description">
+          Sync GitHub repositories, issues, and PRs. 
+          Track commits and link to vault entries.
+        </p>
+        <div class="card-stats">
+          <div class="stat">
+            <div class="stat-value" id="github-repos-count">0</div>
+            <div class="stat-label">Repos</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="github-issues-count">0</div>
+            <div class="stat-label">Issues</div>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="quick-actions">
+      <h2>⚡ Quick Actions</h2>
+      <div class="actions-grid">
+        <a href="./mermaid-viewer.html" class="action-btn">
+          <span class="action-icon">📊</span>
+          <span>New Schema</span>
+        </a>
+        <a href="./context-map.html" class="action-btn">
+          <span class="action-icon">📁</span>
+          <span>New Project</span>
+        </a>
+        <a href="./index.html#add-entry" class="action-btn">
+          <span class="action-icon">🔐</span>
+          <span>Add Vault Entry</span>
+        </a>
+        <a href="./kanban.html#new-board" class="action-btn">
+          <span class="action-icon">📋</span>
+          <span>Create Board</span>
+        </a>
+        <a href="#" class="action-btn" id="rebuild-index-btn">
+          <span class="action-icon">🔄</span>
+          <span>Rebuild Tag Index</span>
+        </a>
+        <a href="#" class="action-btn" id="export-data-btn">
+          <span class="action-icon">💾</span>
+          <span>Export Data</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getEntitiesByTags, searchTags, rebuildTagIndex } from './features/tagging.js';
+
+    // Global search
+    const searchInput = document.getElementById('global-search');
+    const searchResults = document.getElementById('search-results');
+    let searchTimeout;
+
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      const query = e.target.value.trim();
+
+      if (query.length < 2) {
+        searchResults.classList.remove('show');
+        return;
+      }
+
+      searchTimeout = setTimeout(async () => {
+        const tags = await searchTags(query);
+        if (tags.length === 0) {
+          searchResults.classList.remove('show');
+          return;
+        }
+
+        const tagNames = tags.map(t => t.tag);
+        const entities = await getEntitiesByTags(tagNames);
+
+        renderSearchResults(entities);
+      }, 300);
+    });
+
+    function renderSearchResults(entities) {
+      if (entities.length === 0) {
+        searchResults.classList.remove('show');
+        return;
+      }
+
+      searchResults.innerHTML = entities.slice(0, 10).map(entity => `
+        <div class="search-result" data-entity-id="${entity.id}">
+          <div class="result-header">
+            <span class="result-icon">${getEntityIcon(entity.type)}</span>
+            <div>
+              <div>${entity.id}</div>
+              <div class="result-type">${entity.type}</div>
+            </div>
+          </div>
+          <div class="result-tags">
+            ${entity.matchedTags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      searchResults.classList.add('show');
+    }
+
+    function getEntityIcon(type) {
+      const icons = {
+        vault_entry: '🔐',
+        schema: '📊',
+        project: '📁',
+        device: '💻',
+        note: '📝',
+        context: '🗺️',
+        kanban_board: '📋',
+        linear_project: '🎯',
+        github_project: '🐙'
+      };
+      return icons[type] || '📄';
+    }
+
+    // Load dashboard stats
+    async function loadStats() {
+      try {
+        const response = await fetch('/api/dashboard/stats');
+        const stats = await response.json();
+
+        document.getElementById('schemas-count').textContent = stats.schemas || 0;
+        document.getElementById('tables-count').textContent = stats.tables || 0;
+        document.getElementById('projects-count').textContent = stats.projects || 0;
+        document.getElementById('contexts-count').textContent = stats.contexts || 0;
+        document.getElementById('entries-count').textContent = stats.entries || 0;
+        document.getElementById('files-count').textContent = stats.files || 0;
+        document.getElementById('boards-count').textContent = stats.boards || 0;
+        document.getElementById('cards-count').textContent = stats.cards || 0;
+        document.getElementById('linear-projects-count').textContent = stats.linear_projects || 0;
+        document.getElementById('linear-issues-count').textContent = stats.linear_issues || 0;
+        document.getElementById('github-repos-count').textContent = stats.github_repos || 0;
+        document.getElementById('github-issues-count').textContent = stats.github_issues || 0;
+      } catch (error) {
+        console.error('Failed to load stats:', error);
+      }
+    }
+
+    // Rebuild tag index
+    document.getElementById('rebuild-index-btn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      if (confirm('Rebuild the entire tag index? This may take a moment.')) {
+        try {
+          await rebuildTagIndex();
+          alert('Tag index rebuilt successfully!');
+        } catch (error) {
+          alert('Failed to rebuild index: ' + error.message);
+        }
+      }
+    });
+
+    // Export data
+    document.getElementById('export-data-btn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      try {
+        const response = await fetch('/api/export/all');
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `hecksec-export-${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        alert('Failed to export data: ' + error.message);
+      }
+    });
+
+    // Close search results when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.remove('show');
+      }
+    });
+
+    // Load stats on page load
+    loadStats();
+  </script>
+</body>
+</html>
+

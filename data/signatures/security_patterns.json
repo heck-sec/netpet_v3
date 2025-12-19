@@ -1,0 +1,110 @@
+{
+  "suspicious_hostnames": [
+    "android-dhcp",
+    "espressif",
+    "esp32",
+    "esp8266",
+    "nodemcu",
+    "wemos",
+    "tasmota",
+    "homie",
+    "mqtt",
+    "unknown",
+    "localhost"
+  ],
+  "suspicious_vendors": [
+    "Espressif",
+    "Shenzhen",
+    "Hangzhou",
+    "Generic",
+    "Unknown"
+  ],
+  "high_risk_ports": {
+    "21": {
+      "service": "ftp",
+      "risk": "high",
+      "reason": "Unencrypted file transfer"
+    },
+    "23": {
+      "service": "telnet",
+      "risk": "high",
+      "reason": "Unencrypted admin access"
+    },
+    "445": {
+      "service": "smb",
+      "risk": "high",
+      "reason": "SMB vulnerabilities (EternalBlue)"
+    },
+    "3389": {
+      "service": "rdp",
+      "risk": "medium",
+      "reason": "Remote desktop access"
+    },
+    "5900": {
+      "service": "vnc",
+      "risk": "medium",
+      "reason": "Remote desktop (often unencrypted)"
+    },
+    "8080": {
+      "service": "http-proxy",
+      "risk": "medium",
+      "reason": "Common backdoor port"
+    },
+    "1433": {
+      "service": "mssql",
+      "risk": "high",
+      "reason": "Database should not be exposed"
+    },
+    "3306": {
+      "service": "mysql",
+      "risk": "high",
+      "reason": "Database should not be exposed"
+    },
+    "5432": {
+      "service": "postgresql",
+      "risk": "high",
+      "reason": "Database should not be exposed"
+    },
+    "6379": {
+      "service": "redis",
+      "risk": "high",
+      "reason": "Database should not be exposed"
+    },
+    "27017": {
+      "service": "mongodb",
+      "risk": "high",
+      "reason": "Database should not be exposed"
+    },
+    "9200": {
+      "service": "elasticsearch",
+      "risk": "high",
+      "reason": "Search engine should not be exposed"
+    }
+  },
+  "iot_patterns": {
+    "camera_ports": [554, 8000, 8080, 9000, 37777],
+    "smart_home_ports": [8883, 1883, 8123, 1400],
+    "printer_ports": [9100, 631, 515],
+    "nas_ports": [5000, 5001, 8080]
+  },
+  "default_credentials": {
+    "common": [
+      {"username": "admin", "password": "admin"},
+      {"username": "admin", "password": "password"},
+      {"username": "admin", "password": "12345"},
+      {"username": "root", "password": "root"},
+      {"username": "root", "password": "admin"},
+      {"username": "admin", "password": ""}
+    ],
+    "cameras": [
+      {"username": "admin", "password": "12345"},
+      {"username": "admin", "password": ""},
+      {"username": "root", "password": "12345"}
+    ],
+    "routers": [
+      {"username": "admin", "password": "admin"},
+      {"username": "admin", "password": "password"},
+      {"username": "root", "password": "admin"}
+    ]
+  }
+}

@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""
+WiFi Protocol Handler
+Handles WiFi scanning, sniffing, and attacks (deauth, jam)
+"""
+
+import subprocess
+import json
+import re
+from typing import List, Dict, Optional
+from datetime import datetime
+
+
+class WiFiHandler:
+    """Handles WiFi protocol operations"""
+    
+    def __init__(self, db_path: str = "/opt/netpet/db/grimoire.db"):
+        self.db_path = db_path
+        self.interface = self._detect_interface()
+    
+    def _detect_interface(self) -> str:
+        """Detect wireless interface"""
+        try:
+            result = subprocess.run(
+                ["iw", "dev"],
+                capture_output=True,
+                text=True,
+                timeout=5
+            )
+            
+            # Parse interface name from iw dev output
+            match = re.search(r'Interface\s+(\w+)', result.stdout)
+            if match:
+                return match.group(1)
+            
+            # Fallback to common names
+            for iface in ['wlan0', 'wlan1', 'wlp2s0']:
+                check = subprocess.run(
+                    ["ip", "link", "show", iface],
+                    capture_output=True,
+                    timeout=2
+                )
+                if check.returncode == 0:
+                    return iface
+            
+            return "wlan0"  # default
+        
+        except Exception:
+            return "wlan0"
+    
+    def scan(self, target_mac: Optional[str] = None) -> List[Dict]:
+        """
+        Perform WiFi scan using arp-scan
+        
+        Args:
+            target_mac: Optional MAC to filter for
+        
+        Returns:
+            List of discovered devices
+        """
+        try:
+            cmd = ["sudo", "arp-scan", "--localnet", "--plain"]
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=30
+            )
+            
+            devices = []
+            for line in result.stdout.split('\n'):
+                match = re.match(
+                    r'([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\s+([0-9a-fA-F:]+)\s+(.*)',
+                    line
+                )
+                if match:
+                    ip, mac, vendor = match.groups()
+                    mac = mac.upper()
+                    
+                    # Filter by target if specified
+                    if target_mac and mac != target_mac.upper():
+                        continue
+                    
+                    devices.append({
+                        "mac": mac,
+                        "ip": ip,
+                        "vendor": vendor.strip(),
+                        "protocol": "wifi",
+                        "timestamp": datetime.now().isoformat(),
+                        "interface": self.interface
+                    })
+            
+            return devices
+        
+        except subprocess.TimeoutExpired:
+            print("WiFi scan timed out")
+            return []
+        except Exception as e:
+            print(f"WiFi scan error: {e}")
+            return []
+    
+    def scan_detailed(self) -> List[Dict]:
+        """
+        Detailed WiFi scan using iwlist or iw
+        Returns SSIDs, channels, encryption, etc.
+        """
+        try:
+            # Try iw scan first (modern)
+            result = subprocess.run(
+                ["sudo", "iw", self.interface, "scan"],
+                capture_output=True,
+                text=True,
+                timeout=30
+            )
+            
+            networks = []
+            current_network = {}
+            
+            for line in result.stdout.split('\n'):
+                line = line.strip()
+                
+                if line.startswith('BSS '):
+                    if current_network:
+                        networks.append(current_network)
+                    # Extract BSSID
+                    bssid = line.split()[1].rstrip('(').upper()
+                    current_network = {
+                        "bssid": bssid,
+                        "mac": bssid,
+                        "protocol": "wifi",
+                        "timestamp": datetime.now().isoformat()
+                    }
+                
+                elif 'SSID:' in line:
+                    current_network['ssid'] = line.split('SSID:')[1].strip()
+                
+                elif 'freq:' in line:
+                    freq = re.search(r'freq: (\d+)', line)
+                    if freq:
+                        current_network['frequency'] = int(freq.group(1))
+                
+                elif 'signal:' in line:
+                    sig = re.search(r'signal: ([-\d.]+)', line)
+                    if sig:
+                        current_network['signal_strength'] = float(sig.group(1))
+                
+                elif 'WPA' in line or 'WEP' in line or 'RSN' in line:
+                    if 'encryption' not in current_network:
+                        current_network['encryption'] = []
+                    if 'WPA2' in line or 'RSN' in line:
+                        current_network['encryption'].append('WPA2')
+                    elif 'WPA' in line:
+                        current_network['encryption'].append('WPA')
+                    elif 'WEP' in line:
+                        current_network['encryption'].append('WEP')
+            
+            if current_network:
+                networks.append(current_network)
+            
+            # Convert encryption list to string
+            for net in networks:
+                if 'encryption' in net:
+                    net['encryption'] = ','.join(set(net['encryption']))
+                else:
+                    net['encryption'] = 'Open'
+            
+            return networks
+        
+        except Exception as e:
+            print(f"Detailed WiFi scan error: {e}")
+            return []
+    
+    def sniff(self, duration: int = 60, target_mac: Optional[str] = None, 
+              output_file: Optional[str] = None) -> Dict:
+        """
+        Capture WiFi packets using tcpdump
+        
+        Args:
+            duration: Capture duration in seconds
+            target_mac: Optional MAC to filter
+            output_file: Path to save pcap file
+        
+        Returns:
+            Capture metadata
+        """
+        if not output_file:
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            output_file = f"/opt/netpet/captures/wifi_{timestamp}.pcap"
+        
+        try:
+            cmd = ["sudo", "tcpdump", "-i", self.interface, "-w", output_file]
+            
+            if target_mac:
+                cmd.extend(["ether", "host", target_mac])
+            
+            # Run for specified duration
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                timeout=duration + 5
+            )
+            
+            # Get file size
+            import os
+            file_size = os.path.getsize(output_file) if os.path.exists(output_file) else 0
+            
+            return {
+                "status": "complete",
+                "file_path": output_file,
+                "file_size_bytes": file_size,
+                "duration_seconds": duration,
+                "target_mac": target_mac,
+                "interface": self.interface
+            }
+        
+        except subprocess.TimeoutExpired:
+            return {
+                "status": "timeout",
+                "file_path": output_file,
+                "duration_seconds": duration
+            }
+        except Exception as e:
+            return {
+                "status": "error",
+                "error": str(e)
+            }
+    
+    def deauth(self, target_mac: str, ap_mac: str, count: int = 10) -> Dict:
+        """
+        Send deauth packets (requires monitor mode)
+        
+        Args:
+            target_mac: Target device MAC
+            ap_mac: Access Point MAC
+            count: Number of deauth packets
+        
+        Returns:
+            Result dict
+        """
+        # This requires aircrack-ng suite and monitor mode
+        # Placeholder for now
+        return {
+            "status": "not_implemented",
+            "message": "Deauth requires aircrack-ng and monitor mode setup"
+        }
+    
+    def jam(self, channel: int, duration: int = 60) -> Dict:
+        """
+        Jam WiFi channel (requires specialized hardware)
+        
+        Args:
+            channel: WiFi channel to jam
+            duration: Duration in seconds
+        
+        Returns:
+            Result dict
+        """
+        return {
+            "status": "not_implemented",
+            "message": "Jamming requires specialized hardware (e.g., Flipper Zero)"
+        }
+

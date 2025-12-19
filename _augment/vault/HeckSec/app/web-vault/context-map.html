@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Context Map - HeckSec v3.7</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <style>
+    :root {
+      --color-bg-primary: #0a0e27;
+      --color-bg-secondary: #0f1429;
+      --color-bg-tertiary: #1a1f3a;
+      --color-accent: #00ff9f;
+      --color-text-primary: #e0e0e0;
+      --color-text-secondary: #a0a0a0;
+      --color-border: #2a2f4a;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-bg-primary);
+      color: var(--color-text-primary);
+    }
+
+    .header {
+      padding: 2rem;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-bg-secondary);
+    }
+
+    .header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 2rem;
+      color: var(--color-accent);
+    }
+
+    .header p {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 255, 159, 0.1);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1rem;
+    }
+
+    .project-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--color-text-primary);
+    }
+
+    .project-status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: rgba(0, 255, 159, 0.1);
+      color: var(--color-accent);
+    }
+
+    .status-archived {
+      background: rgba(160, 160, 160, 0.1);
+      color: var(--color-text-secondary);
+    }
+
+    .project-description {
+      color: var(--color-text-secondary);
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      color: var(--color-text-secondary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      padding: 0.25rem 0.75rem;
+      background: rgba(0, 255, 159, 0.1);
+      border: 1px solid var(--color-accent);
+      border-radius: 12px;
+      font-size: 0.7rem;
+      color: var(--color-accent);
+    }
+
+    .project-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--color-accent);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .context-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .context-modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: var(--color-accent);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--color-text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      color: var(--color-text-primary);
+    }
+
+    .context-section {
+      margin-bottom: 2rem;
+    }
+
+    .context-section h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-text-secondary);
+    }
+
+    .context-content {
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      padding: 1rem;
+      line-height: 1.6;
+    }
+
+    .context-content textarea {
+      width: 100%;
+      min-height: 150px;
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .context-content textarea:focus {
+      outline: none;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      background: var(--color-accent);
+      border: none;
+      border-radius: 4px;
+      color: var(--color-bg-primary);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: #00cc7f;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--color-bg-tertiary);
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-border);
+    }
+
+    .linked-entities {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .entity-link {
+      padding: 0.75rem;
+      background: var(--color-bg-tertiary);
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .entity-link:hover {
+      border-color: var(--color-accent);
+    }
+
+    .entity-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .entity-icon {
+      font-size: 1.25rem;
+    }
+
+    .entity-type {
+      font-size: 0.7rem;
+      color: var(--color-text-secondary);
+      text-transform: uppercase;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--color-text-secondary);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🗺️ Context Map</h1>
+    <p>View and manage project context, summaries, and linked entities</p>
+  </div>
+
+  <div class="container">
+    <div class="projects-grid" id="projects-grid">
+      <!-- Projects will be loaded here -->
+    </div>
+  </div>
+
+  <!-- Context Modal -->
+  <div class="context-modal" id="context-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Project Context</h2>
+        <button class="close-btn" id="close-modal">×</button>
+      </div>
+
+      <div class="context-section">
+        <h3>Human Summary</h3>
+        <div class="context-content">
+          <textarea id="human-summary" placeholder="Write a human-readable summary of this project..."></textarea>
+        </div>
+      </div>
+
+      <div class="context-section">
+        <h3>AI Summary</h3>
+        <div class="context-content">
+          <textarea id="ai-summary" placeholder="AI-generated summary will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="context-section">
+        <h3>Linked Entities</h3>
+        <div class="linked-entities" id="linked-entities">
+          <!-- Linked entities will be loaded here -->
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+        <button class="btn" id="save-context-btn">💾 Save Context</button>
+        <button class="btn btn-secondary" id="generate-ai-btn">🤖 Generate AI Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getEntitiesByTags, getTags } from './features/tagging.js';
+
+    let currentProject = null;
+
+    // Load projects
+    async function loadProjects() {
+      try {
+        const response = await fetch('/api/projects');
+        const projects = await response.json();
+        renderProjects(projects);
+      } catch (error) {
+        console.error('Failed to load projects:', error);
+        document.getElementById('projects-grid').innerHTML = `
+          <div class="empty-state">
+            <h3>No projects found</h3>
+            <p>Create your first project to get started</p>
+          </div>
+        `;
+      }
+    }
+
+    // Render projects
+    function renderProjects(projects) {
+      const grid = document.getElementById('projects-grid');
+      
+      if (projects.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No projects found</h3>
+            <p>Create your first project to get started</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = projects.map(project => `
+        <div class="project-card" data-project-id="${project.id}">
+          <div class="project-header">
+            <h3>${project.name}</h3>
+            <span class="project-status status-${project.status || 'active'}">
+              ${project.status || 'active'}
+            </span>
+          </div>
+          
+          <p class="project-description">${project.description || 'No description'}</p>
+          
+          <div class="project-meta">
+            <span>📅 ${formatDate(project.created_at)}</span>
+            <span>🔄 ${formatDate(project.updated_at)}</span>
+          </div>
+          
+          <div class="project-tags">
+            ${(project.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+          
+          <div class="project-stats">
+            <div class="stat">
+              <div class="stat-value">${project.stats?.schemas || 0}</div>
+              <div class="stat-label">Schemas</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${project.stats?.entries || 0}</div>
+              <div class="stat-label">Entries</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${project.stats?.notes || 0}</div>
+              <div class="stat-label">Notes</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Add click handlers
+      grid.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const projectId = card.dataset.projectId;
+          const project = projects.find(p => p.id === projectId);
+          openContextModal(project);
+        });
+      });
+    }
+
+    // Open context modal
+    async function openContextModal(project) {
+      currentProject = project;
+      document.getElementById('modal-title').textContent = project.name;
+      document.getElementById('human-summary').value = project.context?.human_summary || '';
+      document.getElementById('ai-summary').value = project.context?.ai_summary || '';
+      
+      // Load linked entities
+      const tags = await getTags(project.id);
+      const entities = await getEntitiesByTags(tags);
+      renderLinkedEntities(entities.filter(e => e.id !== project.id));
+      
+      document.getElementById('context-modal').classList.add('show');
+    }
+
+    // Render linked entities
+    function renderLinkedEntities(entities) {
+      const container = document.getElementById('linked-entities');
+      
+      if (entities.length === 0) {
+        container.innerHTML = '<p style="color: var(--color-text-secondary); text-align: center;">No linked entities found</p>';
+        return;
+      }
+
+      container.innerHTML = entities.map(entity => `
+        <div class="entity-link" data-entity-id="${entity.id}">
+          <div class="entity-info">
+            <span class="entity-icon">${getEntityIcon(entity.type)}</span>
+            <div>
+              <div>${entity.id}</div>
+              <div class="entity-type">${entity.type}</div>
+            </div>
+          </div>
+          <div class="project-tags">
+            ${entity.matchedTags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Get entity icon
+    function getEntityIcon(type) {
+      const icons = {
+        vault_entry: '🔐',
+        schema: '📊',
+        project: '📁',
+        device: '💻',
+        note: '📝',
+        context: '🗺️',
+        kanban_board: '📋',
+        linear_project: '🎯',
+        github_project: '🐙'
+      };
+      return icons[type] || '📄';
+    }
+
+    // Format date
+    function formatDate(dateString) {
+      if (!dateString) return 'N/A';
+      const date = new Date(dateString);
+      return date.toLocaleDateString();
+    }
+
+    // Close modal
+    document.getElementById('close-modal').addEventListener('click', () => {
+      document.getElementById('context-modal').classList.remove('show');
+    });
+
+    // Save context
+    document.getElementById('save-context-btn').addEventListener('click', async () => {
+      if (!currentProject) return;
+
+      const context = {
+        human_summary: document.getElementById('human-summary').value,
+        ai_summary: document.getElementById('ai-summary').value
+      };
+
+      try {
+        await fetch(`/api/projects/${currentProject.id}/context`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(context)
+        });
+        alert('Context saved successfully!');
+      } catch (error) {
+        alert('Failed to save context: ' + error.message);
+      }
+    });
+
+    // Generate AI summary
+    document.getElementById('generate-ai-btn').addEventListener('click', async () => {
+      if (!currentProject) return;
+
+      try {
+        const response = await fetch(`/api/projects/${currentProject.id}/generate-summary`, {
+          method: 'POST'
+        });
+        const data = await response.json();
+        document.getElementById('ai-summary').value = data.summary;
+      } catch (error) {
+        alert('Failed to generate AI summary: ' + error.message);
+      }
+    });
+
+    // Load projects on page load
+    loadProjects();
+  </script>
+</body>
+</html>
+

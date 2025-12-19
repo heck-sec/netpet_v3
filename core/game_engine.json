@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "description": "NetPet Game Engine - Spells, Rituals, Ceremonies, Daemons",
+    "updated": "2024-11-30"
+  },
+  
+  "terminology": {
+    "spell": {
+      "meaning": "A command - an immediate action that produces a result",
+      "examples": ["/scan", "/investigate", "/zigbee scan 15"],
+      "occult": "A directed intention manifest through word and gesture"
+    },
+    "ritual": {
+      "meaning": "A service or scheduled task that runs continuously or periodically",
+      "examples": ["stance_scanner", "netpet_monitor", "daily_report"],
+      "occult": "A repeated practice that maintains connection to the unseen"
+    },
+    "ceremony": {
+      "meaning": "Multiple devices synchronized, performing rituals together",
+      "examples": ["coordinated_scan", "mesh_sync", "fleet_pentest"],
+      "occult": "A gathering of practitioners amplifying collective power"
+    },
+    "daemon": {
+      "meaning": "A background helper process - NOT evil, but a guardian spirit",
+      "examples": ["netpet-telegram", "netpet-monitor", "mqtt_bridge"],
+      "occult": "Greek daimon - a guiding spirit between mortals and gods, keeper of knowledge"
+    },
+    "grimoire": {
+      "meaning": "The database - a book of accumulated magical knowledge",
+      "occult": "A magician's book of spells, rituals, and summoning instructions"
+    }
+  },
+  
+  "spells": {
+    "reconnaissance": [
+      {"name": "/scan", "element": "air", "xp": 5},
+      {"name": "/devices", "element": "air", "xp": 2},
+      {"name": "/investigate", "element": "air", "xp": 15},
+      {"name": "/wifi scan", "element": "air", "xp": 5},
+      {"name": "/ble scan", "element": "air", "xp": 5},
+      {"name": "/zigbee scan", "element": "air", "xp": 10},
+      {"name": "/zwave scan", "element": "air", "xp": 10}
+    ],
+    "divination": [
+      {"name": "/gps", "element": "earth", "xp": 3},
+      {"name": "/astro", "element": "water", "xp": 5},
+      {"name": "/morning", "element": "water", "xp": 10},
+      {"name": "/evening", "element": "water", "xp": 10}
+    ],
+    "protection": [
+      {"name": "/stance", "element": "fire", "xp": 5},
+      {"name": "/trust", "element": "earth", "xp": 8},
+      {"name": "/block", "element": "fire", "xp": 10}
+    ],
+    "transmutation": [
+      {"name": "/classify", "element": "earth", "xp": 10},
+      {"name": "/name", "element": "earth", "xp": 5},
+      {"name": "/link", "element": "water", "xp": 15}
+    ]
+  },
+  
+  "rituals": {
+    "active": [
+      {"name": "stance_scanner", "daemon": "netpet-stance", "interval": "variable", "purpose": "Continuous network monitoring based on alertness level"},
+      {"name": "telegram_polling", "daemon": "netpet-telegram", "interval": "2s", "purpose": "Listen for commands from the practitioner"},
+      {"name": "mqtt_listener", "daemon": "crown-mqtt", "interval": "continuous", "purpose": "Receive messages from the mesh"}
+    ],
+    "scheduled": [
+      {"name": "morning_report", "time": "08:00", "purpose": "Daily briefing via AI"},
+      {"name": "evening_report", "time": "20:00", "purpose": "Daily summary via AI"},
+      {"name": "weekly_sync", "day": "sunday", "purpose": "Full database synchronization"}
+    ]
+  },
+  
+  "ceremonies": {
+    "available": [
+      {
+        "name": "fleet_awakening",
+        "description": "All NetPet devices come online and sync",
+        "participants": ["potato", "pizero"],
+        "trigger": "pizero returns home",
+        "steps": ["detect_home", "announce_presence", "sync_data", "merge_discoveries"]
+      },
+      {
+        "name": "coordinated_recon", 
+        "description": "Multiple devices scan simultaneously from different vantage points",
+        "participants": ["potato", "pizero", "flipper"],
+        "trigger": "manual /ceremony recon",
+        "steps": ["sync_stance", "assign_frequencies", "simultaneous_scan", "merge_results"]
+      },
+      {
+        "name": "guardian_handoff",
+        "description": "Pi leaves home, Potato takes over as primary guardian",
+        "participants": ["potato", "pizero"],
+        "trigger": "pizero disconnects from home network",
+        "steps": ["detect_departure", "transfer_pihole", "increase_potato_scans", "enable_pizero_mobile_mode"]
+      }
+    ]
+  },
+  
+  "daemons": {
+    "explanation": "In ancient Greek, 'daimon' meant a divine power or spirit - not evil, but a guiding presence. Socrates spoke of his daimon as an inner voice. In computing, daemons are background processes that serve without direct interaction - faithful servants working in the shadows.",
+    "active": [
+      {"name": "netpet-telegram", "port": null, "role": "Command receiver - listens for spells"},
+      {"name": "netpet-monitor", "port": null, "role": "Watchful eye - continuous scanning"},
+      {"name": "crown-mqtt", "port": 1883, "role": "Message carrier - inter-device communication"},
+      {"name": "n8n", "port": 5678, "role": "Orchestrator - AI workflows and automation"}
+    ]
+  },
+  
+  "friend_connections": {
+    "flipper_zero": {
+      "connection_methods": ["usb_serial", "ble"],
+      "usb_baud": 115200,
+      "ble_name_pattern": "Flipper*",
+      "protocol": "flipper_cli",
+      "points_for_linking": 50
+    },
+    "bruce": {
+      "connection_methods": ["usb_serial"],
+      "usb_baud": 115200,
+      "protocol": "esp32_serial",
+      "points_for_linking": 50
+    },
+    "hackrf": {
+      "connection_methods": ["usb"],
+      "protocol": "hackrf_tools",
+      "points_for_linking": 75
+    }
+  },
+  
+  "sync_config": {
+    "master_device": "potato",
+    "sync_port": 5055,
+    "socketio_port": 5056,
+    "protocols": ["http_api", "mqtt", "socketio", "meshtastic"],
+    "offline_behavior": {
+      "pi_away": "store locally, sync on return",
+      "potato_down": "pi becomes temporary master"
+    }
+  }
+}
+

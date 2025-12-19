@@ -1,0 +1,75 @@
+# NetPet .gitignore
+
+# Environment & Secrets
+.env
+.env.local
+*.env
+secrets/
+vault.json
+*.key
+*.pem
+
+# Database (local copies)
+*.db
+*.sqlite
+*.sqlite3
+db/*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# Logs & Captures
+logs/
+*.log
+captures/*.pcap
+captures/*.cap
+raw/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if any web UI)
+node_modules/
+npm-debug.log
+
+# Temp files
+*.tmp
+*.temp
+*.bak
+*~
+
+# Test outputs
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+
+# Large data files
+data/geoip/*.mmdb
+data/oui/manuf
+
+# Keep structure but ignore contents
+!logs/.gitkeep
+!captures/.gitkeep
+!raw/.gitkeep
+

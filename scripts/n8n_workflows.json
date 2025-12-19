@@ -1,0 +1,313 @@
+{
+  "name": "NetPet Device Scanning Workflows (n8n-lite compatible)",
+  "workflows": [
+    {
+      "name": "NetPet - Scan Ingest",
+      "nodes": [
+        {
+          "parameters": {
+            "path": "netpet_scan_ingest",
+            "method": "POST",
+            "responseMode": "responseNode",
+            "options": {}
+          },
+          "name": "Webhook - Scan Ingest",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 1,
+          "position": [250, 300],
+          "webhookId": "netpet-scan-ingest"
+        },
+        {
+          "parameters": {
+            "url": "http://lepotato.local:5055/api/scan/ingest",
+            "method": "POST",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "X-API-Key",
+                  "value": "netpet_ritual_key_2025"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "bodyParameters": {
+              "parameters": []
+            },
+            "jsonParameters": true,
+            "options": {},
+            "bodyParametersJson": "={{ JSON.stringify($json) }}"
+          },
+          "name": "POST to API",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 3,
+          "position": [450, 300]
+        },
+        {
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ $json }}"
+          },
+          "name": "Respond",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1,
+          "position": [650, 300]
+        }
+      ],
+      "connections": {
+        "Webhook - Scan Ingest": {
+          "main": [[{ "node": "POST to API", "type": "main", "index": 0 }]]
+        },
+        "POST to API": {
+          "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+        }
+      },
+      "active": true,
+      "settings": {},
+      "id": "netpet-scan-ingest"
+    },
+    {
+      "name": "NetPet - Heartbeat",
+      "nodes": [
+        {
+          "parameters": {
+            "path": "netpet_heartbeat",
+            "method": "POST",
+            "responseMode": "responseNode",
+            "options": {}
+          },
+          "name": "Webhook - Heartbeat",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 1,
+          "position": [250, 300],
+          "webhookId": "netpet-heartbeat"
+        },
+        {
+          "parameters": {
+            "url": "http://lepotato.local:5055/api/heartbeat",
+            "method": "POST",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "X-API-Key",
+                  "value": "netpet_ritual_key_2025"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "jsonParameters": true,
+            "options": {},
+            "bodyParametersJson": "={{ JSON.stringify($json) }}"
+          },
+          "name": "POST to API",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 3,
+          "position": [450, 300]
+        },
+        {
+          "parameters": {
+            "respondWith": "json",
+            "responseBody": "={{ $json }}"
+          },
+          "name": "Respond",
+          "type": "n8n-nodes-base.respondToWebhook",
+          "typeVersion": 1,
+          "position": [650, 300]
+        }
+      ],
+      "connections": {
+        "Webhook - Heartbeat": {
+          "main": [[{ "node": "POST to API", "type": "main", "index": 0 }]]
+        },
+        "POST to API": {
+          "main": [[{ "node": "Respond", "type": "main", "index": 0 }]]
+        }
+      },
+      "active": true,
+      "settings": {},
+      "id": "netpet-heartbeat"
+    },
+    {
+      "name": "NetPet - Queue Manager",
+      "nodes": [
+        {
+          "parameters": {
+            "rule": {
+              "interval": [{ "field": "minutes", "minutesInterval": 5 }]
+            }
+          },
+          "name": "Schedule - Every 5 min",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1,
+          "position": [250, 300]
+        },
+        {
+          "parameters": {
+            "url": "http://lepotato.local:5055/api/devices/unknown?limit=10",
+            "method": "GET",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "X-API-Key",
+                  "value": "netpet_ritual_key_2025"
+                }
+              ]
+            },
+            "options": {}
+          },
+          "name": "Get Unknown Devices",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 3,
+          "position": [450, 300]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "number": [{ "value1": "={{ $json.count }}", "operation": "larger", "value2": 0 }]
+            }
+          },
+          "name": "Has New Devices?",
+          "type": "n8n-nodes-base.if",
+          "typeVersion": 1,
+          "position": [650, 300]
+        },
+        {
+          "parameters": {
+            "functionCode": "// Split devices array into individual items\nconst devices = $json.devices || [];\nreturn devices.map(device => ({ json: device }));"
+          },
+          "name": "Split Devices",
+          "type": "n8n-nodes-base.function",
+          "typeVersion": 1,
+          "position": [850, 200]
+        },
+        {
+          "parameters": {
+            "url": "http://lepotato.local:5055/api/device/investigate",
+            "method": "POST",
+            "sendHeaders": true,
+            "headerParameters": {
+              "parameters": [
+                {
+                  "name": "X-API-Key",
+                  "value": "netpet_ritual_key_2025"
+                },
+                {
+                  "name": "Content-Type",
+                  "value": "application/json"
+                }
+              ]
+            },
+            "sendBody": true,
+            "jsonParameters": true,
+            "options": {},
+            "bodyParametersJson": "={{ JSON.stringify({ mac: $json.mac, priority: 50 }) }}"
+          },
+          "name": "Enqueue Device",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 3,
+          "position": [1050, 200]
+        },
+        {
+          "parameters": {
+            "functionCode": "// Build Telegram message from all devices\nconst allItems = $items();\nconst devices = allItems[0].json.devices || [];\n\nlet message = `📡 <b>New Devices Detected (${devices.length})</b>\\n\\n`;\n\ndevices.forEach((d, index) => {\n  message += `${index + 1}. <code>${d.mac}</code>\\n`;\n  message += `   Vendor: ${d.vendor || 'Unknown'}\\n`;\n  message += `   Host: ${d.hostname || 'unknown'} (${d.ip || 'N/A'})\\n`;\n  message += `   Last seen: ${d.last_seen}\\n\\n`;\n});\n\nmessage += `\\n<i>Use /devices to review</i>`;\n\nreturn [{ json: { message } }];"
+          },
+          "name": "Build Message",
+          "type": "n8n-nodes-base.function",
+          "typeVersion": 1,
+          "position": [850, 400]
+        },
+        {
+          "parameters": {
+            "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+            "text": "={{ $json.message }}",
+            "additionalFields": {
+              "parse_mode": "HTML"
+            }
+          },
+          "name": "Send Telegram",
+          "type": "n8n-nodes-base.telegram",
+          "typeVersion": 1,
+          "position": [1050, 400],
+          "credentials": {
+            "telegramApi": {
+              "name": "NetPet Telegram Bot"
+            }
+          }
+        }
+      ],
+      "connections": {
+        "Schedule - Every 5 min": {
+          "main": [[{ "node": "Get Unknown Devices", "type": "main", "index": 0 }]]
+        },
+        "Get Unknown Devices": {
+          "main": [[{ "node": "Has New Devices?", "type": "main", "index": 0 }]]
+        },
+        "Has New Devices?": {
+          "main": [
+            [
+              { "node": "Split Devices", "type": "main", "index": 0 },
+              { "node": "Build Message", "type": "main", "index": 0 }
+            ]
+          ]
+        },
+        "Split Devices": {
+          "main": [[{ "node": "Enqueue Device", "type": "main", "index": 0 }]]
+        },
+        "Build Message": {
+          "main": [[{ "node": "Send Telegram", "type": "main", "index": 0 }]]
+        }
+      },
+      "active": true,
+      "settings": {},
+      "id": "netpet-queue-manager"
+    },
+    {
+      "name": "NetPet - Telegram Commands",
+      "nodes": [
+        {
+          "parameters": {
+            "updates": ["message"]
+          },
+          "name": "Telegram Trigger",
+          "type": "n8n-nodes-base.telegramTrigger",
+          "typeVersion": 1,
+          "position": [250, 300],
+          "webhookId": "netpet-telegram-commands",
+          "credentials": {
+            "telegramApi": {
+              "name": "NetPet Telegram Bot"
+            }
+          }
+        },
+        {
+          "parameters": {
+            "command": "/opt/netpet/scripts/telegram_bot.py '{{ $json.message.text }}'"
+          },
+          "name": "Execute Command",
+          "type": "n8n-nodes-base.executeCommand",
+          "typeVersion": 1,
+          "position": [450, 300]
+        }
+      ],
+      "connections": {
+        "Telegram Trigger": {
+          "main": [[{ "node": "Execute Command", "type": "main", "index": 0 }]]
+        }
+      },
+      "active": true,
+      "settings": {},
+      "id": "netpet-telegram-commands"
+    }
+  ]
+}
+

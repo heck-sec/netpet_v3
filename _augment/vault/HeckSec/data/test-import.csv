@@ -1,0 +1,12 @@
+name,url,username,password,note
+Amazon,https://amazon.com,user@email.com,AmazonPass123!,Primary shopping account
+Netflix,https://netflix.com,user@email.com,NetflixSecure456,Family plan
+GitHub,https://github.com,devuser,GitHubToken789!,Work repos
+Google,https://google.com,user@gmail.com,GooglePass321,Main account - MIGRATE AWAY
+Chase Bank,https://chase.com,bankuser,ChaseSecure999!,Checking account
+Spotify,https://spotify.com,musicfan,SpotifyTunes222,Premium subscription
+Discord,https://discord.com,gamer123,DiscordChat555,Gaming server
+LinkedIn,https://linkedin.com,professional,LinkedInPro777,Job hunting
+Twitter,https://twitter.com,tweeter,TwitterX888,Personal microblog
+Instagram,https://instagram.com,photolover,InstaGram444,Photography account
+

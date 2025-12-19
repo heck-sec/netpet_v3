@@ -1,0 +1,183 @@
+#!/bin/bash
+# NetPet AI Plugin - Telegram Bot Patch
+# This script adds AI assistant support to telegram_bot_v4.py
+# Only 20 lines of code added!
+
+cat << 'EOF'
+================================================================================
+NetPet AI Plugin - Telegram Bot Integration
+================================================================================
+
+This patch adds AI assistant support to telegram_bot_v4.py with minimal changes.
+
+Changes:
+1. Import AI plugin (lines 51-58)
+2. Add command handlers (lines 1407-1420)
+3. Add to command router (lines 1501-1504)
+
+Total: ~20 lines added
+
+================================================================================
+EOF
+
+# Check if we're on Le Potato
+if [ ! -f "/opt/netpet/scripts/telegram_bot_v4.py" ]; then
+    echo "❌ Error: /opt/netpet/scripts/telegram_bot_v4.py not found"
+    echo "   This script must be run on Le Potato"
+    exit 1
+fi
+
+# Backup original
+echo "📦 Creating backup..."
+cp /opt/netpet/scripts/telegram_bot_v4.py /opt/netpet/scripts/telegram_bot_v4.py.backup-$(date +%Y%m%d-%H%M%S)
+
+# Create the patch
+cat > /tmp/ai_plugin.patch << 'PATCH'
+--- telegram_bot_v4.py.orig	2025-01-15 00:00:00.000000000 +0000
++++ telegram_bot_v4.py	2025-01-15 00:00:00.000000000 +0000
+@@ -48,6 +48,15 @@
+     print("⚠️  Core modules not found, location/presence features disabled")
+     CORE_MODULES_AVAILABLE = False
+ 
++# AI Plugin (optional - graceful degradation)
++try:
++    from core.ai_plugin import AIPlugin
++    ai_plugin = AIPlugin(DB_PATH, send_message_func=None)  # Will set later
++    AI_PLUGIN_AVAILABLE = ai_plugin.is_available()
++except ImportError as e:
++    print(f"⚠️  AI Plugin not available: {e}")
++    AI_PLUGIN_AVAILABLE = False
++    ai_plugin = None
++
+ # =====================================================
+ #  CONFIGURATION
+ # =====================================================
+@@ -1404,6 +1413,23 @@
+     except Exception as e:
+         send_telegram_message(f"❌ Report generation failed: {str(e)}")
+ 
++# =====================================================
++#  AI ASSISTANT COMMANDS
++# =====================================================
++
++def handle_ai_command(args: List[str]):
++    """Handle /ai command - AI assistant"""
++    if AI_PLUGIN_AVAILABLE and ai_plugin:
++        ai_plugin.handle_ai_command(args)
++    else:
++        send_telegram_message("❌ AI Assistant not available. Check logs for details.")
++
++def handle_profile_command(args: List[str]):
++    """Handle /profile command - Profile management"""
++    if AI_PLUGIN_AVAILABLE and ai_plugin:
++        ai_plugin.handle_profile_command(args)
++    else:
++        send_telegram_message("❌ Profile management not available. Check logs for details.")
+ 
+ # =====================================================
+ #  MAIN COMMAND ROUTER
+@@ -1498,6 +1524,10 @@
+         handle_journal_command(args)
+     elif command == '/report':
+         handle_report_command(args)
++    # AI ASSISTANT
++    elif command == '/ai':
++        handle_ai_command(args)
++    elif command == '/profile':
++        handle_profile_command(args)
+     else:
+         send_telegram_message(
+             f"❌ Unknown command: {command}\n"
+PATCH
+
+echo ""
+echo "📝 Patch file created at /tmp/ai_plugin.patch"
+echo ""
+echo "To apply the patch:"
+echo "  cd /opt/netpet/scripts"
+echo "  patch -p0 < /tmp/ai_plugin.patch"
+echo ""
+echo "Or manually add the following changes:"
+echo ""
+echo "================================================================================
+1. ADD AFTER LINE 50 (after core module imports):
+================================================================================
+"
+
+cat << 'CODE1'
+# AI Plugin (optional - graceful degradation)
+try:
+    from core.ai_plugin import AIPlugin
+    ai_plugin = AIPlugin(DB_PATH, send_message_func=None)  # Will set later
+    AI_PLUGIN_AVAILABLE = ai_plugin.is_available()
+except ImportError as e:
+    print(f"⚠️  AI Plugin not available: {e}")
+    AI_PLUGIN_AVAILABLE = False
+    ai_plugin = None
+CODE1
+
+echo ""
+echo "================================================================================
+2. ADD AFTER LINE 1405 (after handle_report_command function):
+================================================================================
+"
+
+cat << 'CODE2'
+# =====================================================
+#  AI ASSISTANT COMMANDS
+# =====================================================
+
+def handle_ai_command(args: List[str]):
+    """Handle /ai command - AI assistant"""
+    if AI_PLUGIN_AVAILABLE and ai_plugin:
+        ai_plugin.handle_ai_command(args)
+    else:
+        send_telegram_message("❌ AI Assistant not available. Check logs for details.")
+
+def handle_profile_command(args: List[str]):
+    """Handle /profile command - Profile management"""
+    if AI_PLUGIN_AVAILABLE and ai_plugin:
+        ai_plugin.handle_profile_command(args)
+    else:
+        send_telegram_message("❌ Profile management not available. Check logs for details.")
+CODE2
+
+echo ""
+echo "================================================================================
+3. ADD AFTER LINE 1500 (in the command router, after /report):
+================================================================================
+"
+
+cat << 'CODE3'
+    # AI ASSISTANT
+    elif command == '/ai':
+        handle_ai_command(args)
+    elif command == '/profile':
+        handle_profile_command(args)
+CODE3
+
+echo ""
+echo "================================================================================
+4. UPDATE send_message_func AFTER LINE 130 (in send_telegram_message):
+================================================================================
+"
+
+cat << 'CODE4'
+# After send_telegram_message is defined, update ai_plugin
+if AI_PLUGIN_AVAILABLE and ai_plugin:
+    ai_plugin.send_message_func = send_telegram_message
+CODE4
+
+echo ""
+echo "================================================================================"
+echo "✅ Patch ready!"
+echo ""
+echo "After applying, restart the telegram bot:"
+echo "  sudo systemctl restart netpet-telegram"
+echo ""
+echo "Test with:"
+echo "  /profile set username=phenomenaut birth_month=10 birth_day=15"
+echo "  /ai horoscope"
+echo "================================================================================"
+EOF
+

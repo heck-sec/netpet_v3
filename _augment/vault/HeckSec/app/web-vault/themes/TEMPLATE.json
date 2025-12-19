@@ -1,0 +1,50 @@
+{
+  "name": "My Custom Theme",
+  "description": "A custom theme for HeckSec Vault",
+  "author": "Your Name",
+  "version": "2.0",
+  "colors": {
+    "bg-primary": "#000000",
+    "bg-secondary": "#111111",
+    "bg-tertiary": "#0a0a0a",
+    "accent-primary": "#00ff00",
+    "accent-secondary": "#00aa00",
+    "accent-danger": "#ff0000",
+    "text-primary": "#ffffff",
+    "text-secondary": "#cccccc",
+    "text-accent": "#00ff00",
+    "border-color": "#00ff00"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true
+  },
+  "_instructions": {
+    "colors": {
+      "bg-primary": "Main background color",
+      "bg-secondary": "Secondary background (containers, modals)",
+      "bg-tertiary": "Tertiary background (inputs, cards)",
+      "accent-primary": "Primary accent color (buttons, highlights)",
+      "accent-secondary": "Secondary accent color (hover states)",
+      "accent-danger": "Danger/warning color (delete, errors)",
+      "text-primary": "Primary text color",
+      "text-secondary": "Secondary text color (labels, hints)",
+      "text-accent": "Accent text color (links, highlights)",
+      "border-color": "Border and outline color"
+    },
+    "effects": {
+      "glow": "Enable/disable glow effects on borders",
+      "scanlines": "Enable/disable scanline animation",
+      "animations": "Enable/disable all animations"
+    },
+    "usage": [
+      "1. Edit the colors above using hex color codes (#RRGGBB)",
+      "2. Set effects to true or false",
+      "3. Save this file with a new name (e.g., my-theme.json)",
+      "4. Import it in HeckSec Vault using the Theme tab",
+      "5. Delete this _instructions section before importing"
+    ]
+  }
+}
+

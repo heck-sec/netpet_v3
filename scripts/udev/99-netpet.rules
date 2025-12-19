@@ -1,0 +1,88 @@
+# NetPet USB Hardware Auto-Detection
+# Install: sudo cp 99-netpet.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules
+#
+# When hardware is plugged in, registers in grimoire.db and notifies the bot
+
+# === PENTEST FRIENDS (standalone devices with their own UI) ===
+
+# Flipper Zero
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh flipper_zero %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh flipper_zero %k remove"
+
+# HackRF One
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6089", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh hackrf_one %k add"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="6089", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh hackrf_one %k remove"
+
+# === APPENDAGES (USB tools that extend NetPet capabilities) ===
+
+# YARD Stick One (sub-GHz RF)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="605b", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh yardstick_one %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="605b", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh yardstick_one %k remove"
+
+# CC2531 Zigbee Sniffer
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0451", ATTRS{idProduct}=="16ae", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh cc2531_zigbee %k add"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0451", ATTRS{idProduct}=="16ae", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh cc2531_zigbee %k remove"
+
+# HomeSeer Z-Wave (SmartStick+)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="8a2a", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh homeseer_zwave %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="8a2a", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh homeseer_zwave %k remove"
+
+# Adafruit BLE Sniffer (nRF51822)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="239a", ATTRS{idProduct}=="0002", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh adafruit_ble_sniffer %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="239a", ATTRS{idProduct}=="0002", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh adafruit_ble_sniffer %k remove"
+
+# U-blox GPS
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a7", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh ublox_gps %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1546", ATTRS{idProduct}=="01a7", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh ublox_gps %k remove"
+
+# === WIFI ADAPTERS ===
+
+# Panda PAU09 (RT5572)  
+SUBSYSTEM=="net", ATTRS{idVendor}=="148f", ATTRS{idProduct}=="5572", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh panda_pau09 %k add"
+
+# TP-Link (MT7601U)
+SUBSYSTEM=="net", ATTRS{idVendor}=="148f", ATTRS{idProduct}=="7601", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh mt7601u_wifi %k add"
+
+# Alfa AWUS036ACH (RTL8812AU)
+SUBSYSTEM=="net", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="8812", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh alfa_awus036ach %k add"
+
+# === BLUETOOTH ADAPTERS ===
+
+# TP-Link UB500/UB54 (Cambridge Silicon Radio)
+SUBSYSTEM=="bluetooth", ATTRS{idVendor}=="0a12", ATTRS{idProduct}=="0001", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh tplink_ub500 %k add"
+
+# === SPRITE DEVICES (T-Dongle, etc) ===
+
+# T-Dongle S3 (ESP32-S3)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ACTION=="add", \
+    RUN+="/opt/netpet/scripts/device_connected.sh tdongle_s3 %k add"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ACTION=="remove", \
+    RUN+="/opt/netpet/scripts/device_connected.sh tdongle_s3 %k remove"
+
+# Heltec V3 (ESP32-S3 LoRa)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", ACTION=="add", \
+    ATTRS{serial}=="*HELTEC*", RUN+="/opt/netpet/scripts/device_connected.sh heltec_v3 %k add"
+
+# === MESHTASTIC ===
+
+# T-Echo, T-Beam, etc (common ESP32 serial)
+# These need BLE pairing for proper identification since USB IDs overlap
+

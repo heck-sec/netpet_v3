@@ -1,0 +1,24 @@
+{
+  "name": "Neon Night",
+  "description": "Purple and pink neon aesthetic",
+  "author": "HeckSec",
+  "version": "2.0",
+  "colors": {
+    "bg-primary": "#0f0520",
+    "bg-secondary": "#1a0f2e",
+    "bg-tertiary": "#120828",
+    "accent-primary": "#ff00ff",
+    "accent-secondary": "#ff00aa",
+    "accent-danger": "#ff0055",
+    "text-primary": "#e0d0ff",
+    "text-secondary": "#a090c0",
+    "text-accent": "#ff00ff",
+    "border-color": "#ff00ff"
+  },
+  "effects": {
+    "glow": true,
+    "scanlines": true,
+    "animations": true
+  }
+}
+

@@ -1,0 +1,188 @@
+{
+  "version": "0.3",
+  "commands": {
+    "/devices": {
+      "file": "scripts/devices_command.py",
+      "handler": "handle_devices_command",
+      "description": "List and manage devices",
+      "usage": "/devices [-a] [-r]",
+      "flags": {
+        "-a": "Show all including containers",
+        "-r": "Refresh/rescan"
+      }
+    },
+    "/investigate": {
+      "file": "scripts/investigate_command.py",
+      "handler": "handle_investigate_command",
+      "description": "Deep investigation of a device",
+      "usage": "/investigate <uid> [flags] [duration]",
+      "flags": {
+        "-d": "Deauth attack",
+        "-w": "WiFi pcap capture",
+        "-b": "BLE pcap capture",
+        "-p": "Port scan",
+        "-v": "Vulnerability scan",
+        "-x": "External fingerprinting",
+        "-a": "Advanced output"
+      }
+    },
+    "/sniff": {
+      "file": "scripts/sniff_command.py",
+      "handler": "handle_sniff_command",
+      "description": "Capture network/RF traffic",
+      "usage": "/sniff [-a] [-t type] [duration]",
+      "flags": {
+        "-a": "All hardware",
+        "-t": "Type (wifi, ble, rf, zigbee, zwave)"
+      },
+      "subcommands": {
+        "list": "Show saved captures",
+        "help": "Show usage"
+      }
+    },
+    "/analyze": {
+      "file": "scripts/ai_command.py",
+      "handler": "handle_analyze",
+      "description": "AI analysis of device/capture/network",
+      "usage": "/analyze <target> [-d]",
+      "targets": {
+        "<uid>": "Device by UID",
+        "capture": "Most recent capture",
+        "capture <id>": "Specific capture by ID",
+        "network": "Full network analysis",
+        "<domain>": "OSINT on domain"
+      },
+      "flags": {
+        "-d": "Deep analysis"
+      }
+    },
+    "/rf": {
+      "file": "scripts/rf_command.py",
+      "handler": "handle_rf_command",
+      "description": "YardStick One sub-GHz operations",
+      "usage": "/rf <subcommand> [args]",
+      "subcommands": {
+        "status": "Check hardware",
+        "scan [freq]": "Scan frequency (MHz, default 315)",
+        "listen [freq] [secs]": "Capture signals",
+        "replay": "Replay last signal",
+        "freqs": "Show common frequencies",
+        "reset": "Force release USB",
+        "flash": "Update firmware"
+      }
+    },
+    "/classify": {
+      "file": "scripts/classify_command.py",
+      "handler": "handle_classify_command",
+      "description": "Classify a device",
+      "usage": "/classify <uid> <type> [flags]",
+      "flags": {
+        "-p": "Personal device",
+        "-w": "Work device",
+        "-g": "Guest device"
+      }
+    },
+    "/stance": {
+      "file": "scripts/stance_command.py",
+      "handler": "handle_stance_command",
+      "description": "Set security stance",
+      "usage": "/stance [name]",
+      "stances": ["dormant", "ambient", "attentive", "vigilant", "guardian", "paranoid (hidden)"]
+    },
+    "/link": {
+      "file": "scripts/link_command.py",
+      "handler": "handle_link",
+      "description": "Link device signals (WiFi+BLE=same device)",
+      "usage": "/link <primary> <secondary>",
+      "subcommands": {
+        "show <uid>": "Show linked signals",
+        "candidates": "Find auto-linkable devices",
+        "unlink <uid>": "Remove link"
+      }
+    },
+    "/q": {
+      "file": "scripts/ai_command.py",
+      "handler": "handle_q",
+      "description": "Ask Oracle AI a question",
+      "usage": "/q [-a provider] <question>",
+      "flags": {
+        "-a": "Provider (anthropic, openai)"
+      }
+    },
+    "/journal": {
+      "file": "scripts/journal_command.py",
+      "handler": "handle_journal_command",
+      "description": "Daily journal entries",
+      "usage": "/journal [note]"
+    },
+    "/network": {
+      "file": "scripts/network_command.py",
+      "handler": "handle_network_command",
+      "description": "WiFi network operations",
+      "usage": "/network [subcommand]"
+    },
+    "/wifi": {
+      "file": "scripts/wifi_command.py",
+      "handler": "handle_wifi_command",
+      "description": "WiFi scanning and attacks",
+      "usage": "/wifi [subcommand]"
+    },
+    "/ble": {
+      "file": "scripts/ble_command.py", 
+      "handler": "handle_ble_command",
+      "description": "BLE scanning",
+      "usage": "/ble [subcommand]"
+    },
+    "/zigbee": {
+      "file": "scripts/zigbee_command.py",
+      "handler": "handle_zigbee_command",
+      "description": "Zigbee operations (CC2531)",
+      "usage": "/zigbee [subcommand]"
+    },
+    "/zwave": {
+      "file": "scripts/zwave_command.py",
+      "handler": "handle_zwave_command",
+      "description": "Z-Wave operations",
+      "usage": "/zwave [subcommand]"
+    },
+    "/find": {
+      "file": "scripts/find_command.py",
+      "handler": "handle_find_command",
+      "description": "Category-based device search (surveillance, trackers, etc.)",
+      "usage": "/find [category]",
+      "categories": {
+        "surveillance": "All surveillance devices",
+        "alpr": "License plate readers (Flock)",
+        "bodycam": "Body cameras (Axon)",
+        "tracker": "GPS trackers, AirTags, Tiles",
+        "skimmer": "Credit card skimmers",
+        "phone": "Smartphones",
+        "laptop": "Laptops"
+      },
+      "aliases": {
+        "flock": "surveillance/alpr",
+        "airtag": "surveillance/tracking",
+        "cop": "surveillance/bodycam"
+      }
+    },
+    "/target": {
+      "file": "scripts/target_command.py",
+      "handler": "handle_target",
+      "description": "Hunt mode - find and act on device categories",
+      "usage": "/target <category> [action]",
+      "actions": ["find", "jam", "track", "deauth", "classify"]
+    }
+  },
+  "flag_conventions": {
+    "-a": "all or advanced",
+    "-t": "type",
+    "-d": "deep/deauth",
+    "-p": "personal/port",
+    "-w": "work/wifi",
+    "-b": "ble",
+    "-r": "refresh",
+    "-v": "vulnerability/verbose",
+    "-x": "external"
+  }
+}
+

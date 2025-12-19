@@ -1,0 +1,24 @@
+{
+  "name": "Stealth",
+  "description": "Minimal grayscale theme for stealth mode",
+  "author": "HeckSec",
+  "version": "2.0",
+  "colors": {
+    "bg-primary": "#1a1a1a",
+    "bg-secondary": "#2a2a2a",
+    "bg-tertiary": "#222222",
+    "accent-primary": "#666666",
+    "accent-secondary": "#888888",
+    "accent-danger": "#999999",
+    "text-primary": "#cccccc",
+    "text-secondary": "#999999",
+    "text-accent": "#aaaaaa",
+    "border-color": "#666666"
+  },
+  "effects": {
+    "glow": false,
+    "scanlines": false,
+    "animations": false
+  }
+}
+

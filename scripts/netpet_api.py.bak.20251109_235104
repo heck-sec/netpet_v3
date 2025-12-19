@@ -1,0 +1,441 @@
+#!/usr/bin/env python3
+"""
+NetPet Database API
+Lightweight Flask API for n8n-lite to interact with grimoire.db
+Runs on Le Potato at http://lepotato.local:5055
+"""
+
+import os
+import sys
+import sqlite3
+import json
+from datetime import datetime
+from typing import List, Dict, Optional
+from flask import Flask, request, jsonify
+from functools import wraps
+
+# =====================================================
+#  CONFIGURATION
+# =====================================================
+DB_PATH = "/opt/netpet/db/grimoire.db"
+API_PORT = 5055
+API_HOST = "0.0.0.0"
+
+# Simple API key for basic security
+API_KEY = os.getenv("NETPET_API_KEY", "netpet_ritual_key_2025")
+
+app = Flask(__name__)
+
+# =====================================================
+#  AUTHENTICATION
+# =====================================================
+def require_api_key(f):
+    """Decorator to require API key"""
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        api_key = request.headers.get('X-API-Key') or request.args.get('api_key')
+        
+        if api_key != API_KEY:
+            return jsonify({"error": "Invalid API key"}), 401
+        
+        return f(*args, **kwargs)
+    return decorated_function
+
+# =====================================================
+#  DATABASE HELPERS
+# =====================================================
+def get_db():
+    """Get database connection"""
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+def dict_from_row(row):
+    """Convert sqlite3.Row to dict"""
+    return dict(zip(row.keys(), row))
+
+# =====================================================
+#  SCAN INGESTION ENDPOINTS
+# =====================================================
+@app.route('/api/scan/ingest', methods=['POST'])
+@require_api_key
+def ingest_scan():
+    """
+    Ingest scan data from Pi Zero or Le Potato scanner
+    
+    Expected JSON:
+    {
+        "source": "pizero",
+        "timestamp": "2025-11-03T12:00:00Z",
+        "scans": [
+            {
+                "mac": "AA:BB:CC:DD:EE:FF",
+                "ip": "192.168.1.100",
+                "vendor": "Apple",
+                "hostname": "iPhone",
+                "oui": "AA:BB:CC"
+            }
+        ]
+    }
+    """
+    try:
+        data = request.get_json()
+        source = data.get('source', 'unknown')
+        timestamp = data.get('timestamp', datetime.utcnow().isoformat())
+        scans = data.get('scans', [])
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        inserted = 0
+        device_ids = []
+        
+        for scan in scans:
+            mac = scan.get('mac', '').upper()
+            ip = scan.get('ip', '')
+            vendor = scan.get('vendor', 'Unknown')
+            hostname = scan.get('hostname', 'unknown')
+            oui = scan.get('oui', mac[:8] if len(mac) >= 8 else '')
+            
+            if not mac:
+                continue
+            
+            # Upsert device
+            cursor.execute("""
+                INSERT INTO devices (mac, ip, vendor, hostname, oui, last_seen, first_seen)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(mac) DO UPDATE SET
+                    ip=excluded.ip,
+                    vendor=excluded.vendor,
+                    hostname=excluded.hostname,
+                    oui=excluded.oui,
+                    last_seen=excluded.last_seen
+            """, (mac, ip, vendor, hostname, oui, timestamp, timestamp))
+            
+            # Get device ID
+            device_id = cursor.execute("SELECT id FROM devices WHERE mac=?", (mac,)).fetchone()[0]
+            device_ids.append(device_id)
+            
+            # Insert sighting
+            cursor.execute("""
+                INSERT INTO sightings (device_id, mac, seen_at, interface, raw_json, source, processed)
+                VALUES (?, ?, ?, 'ethernet', ?, ?, 0)
+            """, (device_id, mac, timestamp, json.dumps(scan), source))
+            
+            inserted += 1
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({
+            "ok": True,
+            "inserted": inserted,
+            "device_ids": device_ids,
+            "source": source
+        }), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# =====================================================
+#  HEARTBEAT ENDPOINTS
+# =====================================================
+@app.route('/api/heartbeat', methods=['POST'])
+@require_api_key
+def update_heartbeat():
+    """
+    Update device heartbeat
+    
+    Expected JSON:
+    {
+        "device": "pizero",
+        "timestamp": "2025-11-03T12:00:00Z",
+        "ip": "192.168.1.83",
+        "status": "online"
+    }
+    """
+    try:
+        data = request.get_json()
+        device = data.get('device', 'unknown')
+        timestamp = data.get('timestamp', datetime.utcnow().isoformat())
+        ip = data.get('ip', '')
+        status = data.get('status', 'online')
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            INSERT INTO heartbeats (device_name, last_seen, ip_address, status)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(device_name) DO UPDATE SET
+                last_seen=excluded.last_seen,
+                ip_address=excluded.ip_address,
+                status=excluded.status
+        """, (device, timestamp, ip, status))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({"ok": True, "device": device}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/heartbeat/<device>', methods=['GET'])
+@require_api_key
+def get_heartbeat(device):
+    """Get heartbeat status for a device"""
+    try:
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        row = cursor.execute("""
+            SELECT device_name, last_seen, ip_address, status
+            FROM heartbeats
+            WHERE device_name = ?
+        """, (device,)).fetchone()
+        
+        conn.close()
+        
+        if row:
+            return jsonify(dict_from_row(row)), 200
+        else:
+            return jsonify({"error": "Device not found"}), 404
+            
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# =====================================================
+#  DEVICE QUERY ENDPOINTS
+# =====================================================
+@app.route('/api/devices/unknown', methods=['GET'])
+@require_api_key
+def get_unknown_devices():
+    """Get unknown devices that need review"""
+    try:
+        limit = request.args.get('limit', 10, type=int)
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        rows = cursor.execute("""
+            SELECT 
+                d.id,
+                d.mac,
+                d.ip,
+                d.vendor,
+                d.hostname,
+                d.first_seen,
+                d.last_seen,
+                COUNT(s.id) as sighting_count
+            FROM devices d
+            LEFT JOIN sightings s ON d.id = s.device_id
+            WHERE d.classification = 'unknown'
+            GROUP BY d.id
+            ORDER BY d.last_seen DESC
+            LIMIT ?
+        """, (limit,)).fetchall()
+        
+        conn.close()
+        
+        devices = [dict_from_row(row) for row in rows]
+        
+        return jsonify({"devices": devices, "count": len(devices)}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/devices/all', methods=['GET'])
+@require_api_key
+def get_all_devices():
+    """Get all devices, optionally filtered by classification"""
+    try:
+        classification = request.args.get('classification')
+        limit = request.args.get('limit', 20, type=int)
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        if classification:
+            rows = cursor.execute("""
+                SELECT id, mac, ip, vendor, hostname, classification, last_seen
+                FROM devices
+                WHERE classification = ?
+                ORDER BY last_seen DESC
+                LIMIT ?
+            """, (classification, limit)).fetchall()
+        else:
+            rows = cursor.execute("""
+                SELECT id, mac, ip, vendor, hostname, classification, last_seen
+                FROM devices
+                ORDER BY last_seen DESC
+                LIMIT ?
+            """, (limit,)).fetchall()
+        
+        conn.close()
+        
+        devices = [dict_from_row(row) for row in rows]
+        
+        return jsonify({"devices": devices, "count": len(devices)}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# =====================================================
+#  DEVICE ACTION ENDPOINTS
+# =====================================================
+@app.route('/api/device/trust', methods=['POST'])
+@require_api_key
+def trust_device():
+    """
+    Mark device as trusted
+    
+    Expected JSON:
+    {
+        "mac": "AA:BB:CC:DD:EE:FF",
+        "label": "My iPhone"
+    }
+    """
+    try:
+        data = request.get_json()
+        mac = data.get('mac', '').upper()
+        label = data.get('label')
+        
+        if not mac:
+            return jsonify({"error": "MAC address required"}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            UPDATE devices
+            SET classification = 'trusted', label = ?
+            WHERE mac = ?
+        """, (label, mac))
+        
+        device_id = cursor.execute("SELECT id FROM devices WHERE mac = ?", (mac,)).fetchone()
+        
+        if device_id:
+            cursor.execute("""
+                INSERT INTO actions (device_id, mac, action, actor, created_at)
+                VALUES (?, ?, 'trust', 'api', CURRENT_TIMESTAMP)
+            """, (device_id[0], mac))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({"ok": True, "mac": mac, "label": label}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/device/block', methods=['POST'])
+@require_api_key
+def block_device():
+    """Mark device as blocked"""
+    try:
+        data = request.get_json()
+        mac = data.get('mac', '').upper()
+        
+        if not mac:
+            return jsonify({"error": "MAC address required"}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        cursor.execute("""
+            UPDATE devices
+            SET classification = 'blocked'
+            WHERE mac = ?
+        """, (mac,))
+        
+        device_id = cursor.execute("SELECT id FROM devices WHERE mac = ?", (mac,)).fetchone()
+        
+        if device_id:
+            cursor.execute("""
+                INSERT INTO actions (device_id, mac, action, actor, created_at)
+                VALUES (?, ?, 'block', 'api', CURRENT_TIMESTAMP)
+            """, (device_id[0], mac))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({"ok": True, "mac": mac}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/device/investigate', methods=['POST'])
+@require_api_key
+def investigate_device():
+    """Add device to investigation queue"""
+    try:
+        data = request.get_json()
+        mac = data.get('mac', '').upper()
+        priority = data.get('priority', 50)
+        
+        if not mac:
+            return jsonify({"error": "MAC address required"}), 400
+        
+        conn = get_db()
+        cursor = conn.cursor()
+        
+        device = cursor.execute("SELECT id FROM devices WHERE mac = ?", (mac,)).fetchone()
+        
+        if not device:
+            conn.close()
+            return jsonify({"error": "Device not found"}), 404
+        
+        cursor.execute("""
+            INSERT INTO review_queue (device_id, mac, priority, status, enqueued_at)
+            VALUES (?, ?, ?, 'pending', CURRENT_TIMESTAMP)
+        """, (device[0], mac, priority))
+        
+        cursor.execute("""
+            INSERT INTO actions (device_id, mac, action, actor, created_at)
+            VALUES (?, ?, 'investigate', 'api', CURRENT_TIMESTAMP)
+        """, (device[0], mac))
+        
+        conn.commit()
+        conn.close()
+        
+        return jsonify({"ok": True, "mac": mac}), 200
+        
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# =====================================================
+#  HEALTH CHECK
+# =====================================================
+@app.route('/health', methods=['GET'])
+def health_check():
+    """Health check endpoint (no auth required)"""
+    try:
+        # Test database connection
+        conn = get_db()
+        cursor = conn.cursor()
+        cursor.execute("SELECT COUNT(*) FROM devices")
+        device_count = cursor.fetchone()[0]
+        conn.close()
+        
+        return jsonify({
+            "status": "healthy",
+            "database": "connected",
+            "device_count": device_count
+        }), 200
+    except Exception as e:
+        return jsonify({
+            "status": "unhealthy",
+            "error": str(e)
+        }), 500
+
+# =====================================================
+#  MAIN
+# =====================================================
+if __name__ == '__main__':
+    print(f"🚀 NetPet API starting on {API_HOST}:{API_PORT}")
+    print(f"📊 Database: {DB_PATH}")
+    print(f"🔑 API Key: {API_KEY[:10]}...")
+    
+    app.run(host=API_HOST, port=API_PORT, debug=False)
+

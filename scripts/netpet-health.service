@@ -1,0 +1,13 @@
+[Unit]
+Description=NetPet Health Check
+After=network.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/netpet/.env
+ExecStart=/usr/bin/python3 /opt/netpet/scripts/health_monitor.py
+WorkingDirectory=/opt/netpet
+
+[Install]
+WantedBy=multi-user.target
+
